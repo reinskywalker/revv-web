@@ -322,7 +322,7 @@ export function RichTextEditor({
             type="url"
             value={linkUrl}
             onChange={(e) => setLinkUrl(e.target.value)}
-            placeholder="https://revv.asteralabs.digital/..."
+            placeholder="https://revv.one/..."
             className="min-w-[220px] flex-1 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs text-foreground focus:border-primary focus:outline-none"
           />
           <button

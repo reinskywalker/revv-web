@@ -1,8 +1,8 @@
 # REVV- Web — Full Technical & Product Context
 
 ## System Architecture
-- **Web App**: Built with TanStack Start, React 19, Tailwind CSS v4, and Nitro. Hosted on Vercel under the subdomain `revv.asteralabs.digital`.
-- **Backend API**: High-performance Axum/Rust backend service providing endpoints for Authentication (`/api/v1/auth/*`), News Articles (`/api/v1/news`), Garage Management (`/api/v1/me/garage`), Social Feed (`/api/v1/feed/*`), and WebSocket telemetry (`/api/v1/ws`).
+- **Web App**: Built with TanStack Start, React 19, Tailwind CSS v4, and Nitro. Hosted on Vercel at `https://revv.one`.
+- **Backend API**: High-performance Axum/Rust backend service hosted at `https://api.revv.one` providing endpoints for Authentication (`/api/v1/auth/*`), News Articles (`/api/v1/news`), Garage Management (`/api/v1/me/garage`), Social Feed (`/api/v1/feed/*`), WebSocket telemetry (`/api/v1/ws`), and AES-128-GCM encrypted UDP voice intercom (`voice.revv.one:9000`).
 - **Mobile Companion**: Flutter application for iOS and Android with OpenStreetMap tile integration and live GPS tracking.
 
 ## Core Philosophies

@@ -51,15 +51,12 @@ export function SiteHeader() {
           <Link to="/news" className={navLinkClass} activeProps={{ className: "text-foreground" }}>
             {t("nav.news")}
           </Link>
-          <Link to="/plans" className={navLinkClass} activeProps={{ className: "text-foreground" }}>
-            {t("nav.plans")}
-          </Link>
           <Link
-            to="/register"
+            to="/security"
             className={navLinkClass}
             activeProps={{ className: "text-foreground" }}
           >
-            {t("nav.joinBeta")}
+            {t("nav.security")}
           </Link>
         </nav>
 
@@ -105,8 +102,7 @@ export function SiteHeader() {
               { to: "/leaderboard", label: t("nav.leaderboard") },
               { to: "/clubs", label: t("nav.clubs") },
               { to: "/news", label: t("nav.news") },
-              { to: "/plans", label: t("nav.plans") },
-              { to: "/register", label: t("nav.joinBeta") },
+              { to: "/security", label: t("nav.security") },
             ].map((item) => (
               <Link
                 key={item.to}
@@ -152,11 +148,8 @@ export function SiteFooter() {
             <Link to="/news" className={navLinkClass}>
               {t("nav.news")}
             </Link>
-            <Link to="/plans" className={navLinkClass}>
-              {t("nav.plans")}
-            </Link>
-            <Link to="/register" className={navLinkClass}>
-              {t("nav.joinBeta")}
+            <Link to="/security" className={navLinkClass}>
+              {t("nav.security")}
             </Link>
             <Link to="/privacy" className={navLinkClass}>
               {t("nav.privacy")}
@@ -166,7 +159,7 @@ export function SiteFooter() {
             </Link>
           </div>
           <p className="font-mono text-xs text-muted-foreground">
-            © 2026 REVV- Web · revv.asteralabs.digital
+            © 2026 REVV · revv.one
           </p>
         </div>
       </div>

@@ -349,7 +349,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
       return;
     }
     if (notif.notif_type === "system") {
-      navigate({ to: "/plans" });
+      navigate({ to: "/" });
       return;
     }
     if (notif.notif_type === "direct_message" || rawRoute.startsWith("chat/")) {
@@ -651,7 +651,6 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
         { id: "garage", label: "Garage", to: "/garage", icon: Wrench },
         { id: "rides", label: "Routes & Radar", to: "/rides", icon: Compass },
         { id: "trip-planner", label: "Trip Planner", to: "/trip-planner", icon: MapPin },
-        { id: "plans", label: "Plans & Wardrobe", to: "/plans", icon: Crown },
       ],
     },
     {

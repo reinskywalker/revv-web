@@ -1,6 +1,6 @@
 # REVV- Web
 
-> REVV- Web is the official web portal and technical motorcycle hub for REVV – Riding Companion, hosted at https://revv.asteralabs.digital.
+> REVV is the official web portal and technical motorcycle hub for REVV – Riding Companion, hosted at https://revv.one.
 
 ## Overview
 REVV is designed for two-wheel riders and neighborhood motorcycle crews. It combines turn-by-turn navigation tailored for motorcycles, live squad telemetry, helmet intercom integration, digital garage maintenance logs, community feeds, and motorcycle journalism.
@@ -18,7 +18,9 @@ REVV is designed for two-wheel riders and neighborhood motorcycle crews. It comb
 - **Mobile Registration**: Rider registration is exclusively performed via the REVV mobile app (iOS & Android). Account creation is disabled on the web portal.
 
 ## Key Links
-- Home: https://revv.asteralabs.digital/
-- Motorcycle News: https://revv.asteralabs.digital/news
-- Rider Sign-In: https://revv.asteralabs.digital/login
-- Full Context: https://revv.asteralabs.digital/llms-full.txt
+- Home: https://revv.one/
+- Motorcycle News: https://revv.one/news
+- Security & Compliance: https://revv.one/security
+- Leaderboard: https://revv.one/leaderboard
+- Rider Sign-In: https://revv.one/login
+- Full Context: https://revv.one/llms-full.txt

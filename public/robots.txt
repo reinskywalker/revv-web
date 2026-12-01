@@ -1,6 +1,6 @@
 # REVV- Web Robots Directives
-# Host: https://revv.asteralabs.digital
-# App: REVV- Web (Friendly Neighborhood Riding Companion)
+# Host: https://revv.one
+# App: REVV (Friendly Neighborhood Riding Companion)
 
 # ----------------------------------------------------
 # Global Directives
@@ -117,4 +117,4 @@ Disallow: /login
 # ----------------------------------------------------
 # Sitemap Reference
 # ----------------------------------------------------
-Sitemap: https://revv.asteralabs.digital/sitemap.xml
+Sitemap: https://revv.one/sitemap.xml

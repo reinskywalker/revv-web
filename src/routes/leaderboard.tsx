@@ -181,7 +181,8 @@ function LeaderboardPage() {
     );
   }, [data?.entries, metric, search]);
 
-  const topThree = sortedEntries.slice(0, 3);
+  const visibleEntries = sortedEntries.slice(0, 5);
+  const topThree = visibleEntries.slice(0, 3);
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
@@ -202,11 +203,11 @@ function LeaderboardPage() {
                 <span>Updated Daily at 00:00 UTC</span>
               </div>
               <h1 className="font-display text-2xl sm:text-4xl font-black uppercase tracking-tight">
-                REVV Rider Leaderboard
+                REVV Top 5 Riders
               </h1>
               <p className="text-sm text-muted-foreground max-w-2xl">
-                Ranked across verified rides (0.3 km or longer). Rankings update automatically every
-                night at 00:00 UTC.
+                Featuring the Top 5 riders across verified rides (0.3 km or longer). Rankings refresh
+                automatically every night at 00:00 UTC.
               </p>
             </div>
 
@@ -378,7 +379,7 @@ function LeaderboardPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/60 text-sm">
-                    {sortedEntries.map((item, idx) => {
+                    {visibleEntries.map((item, idx) => {
                       return (
                         <tr key={item.user_id} className="transition-colors hover:bg-secondary/30">
                           <td className="py-3.5 px-4 font-mono font-black text-xs">

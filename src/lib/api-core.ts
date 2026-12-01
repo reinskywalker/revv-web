@@ -21,14 +21,14 @@ export function getApiBaseUrl(): string {
     if (host === "localhost" || host === "127.0.0.1") {
       return "http://localhost:8000/api/v1";
     }
-    return "https://revv.asteralabs.digital/api/v1";
+    return "https://api.revv.one/api/v1";
   }
 
   // On SSR in production/preview (Vercel / NODE_ENV=production), default to production API
   const isProd =
     import.meta.env.PROD ||
     (typeof process !== "undefined" && process.env?.["NODE_ENV"] === "production");
-  return isProd ? "https://revv.asteralabs.digital/api/v1" : "http://localhost:8000/api/v1";
+  return isProd ? "https://api.revv.one/api/v1" : "http://localhost:8000/api/v1";
 }
 
 const SAFE_RASTER_DATA_IMAGE_RE = /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i;

@@ -29,6 +29,13 @@ export interface CapabilityCardCopy {
   body: string;
 }
 
+export interface SecurityPillarCopy {
+  key: "encryption" | "voice" | "compliance" | "iso27001";
+  badge: string;
+  title: string;
+  body: string;
+}
+
 export interface LandingCopy {
   heroBadgeLabel: string;
   heroBadgeSub: string;
@@ -60,6 +67,12 @@ export interface LandingCopy {
   capabilitiesTitle: string;
   capabilitiesSubtitle: string;
   capabilities: CapabilityCardCopy[];
+  securityEyebrow: string;
+  securityTitle: string;
+  securitySubtitle: string;
+  securityBadges: string[];
+  securityPillars: SecurityPillarCopy[];
+  securityCta: string;
   newsEyebrow: string;
   newsTitle: string;
   newsBody: string;
@@ -141,175 +154,212 @@ export const SHOWCASE_PROFILE = {
 export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
   en: {
     heroBadgeLabel: "OPEN BETA",
-    heroBadgeSub: "Live on Android & Web Portal",
-    heroEyebrow: "Friendly Neighborhood Riding Companion",
+    heroBadgeSub: "Now riding on Android & Web",
+    heroEyebrow: "Your Friendly Neighborhood Riding Companion",
     heroStep: "01 / 03 · Ride Together",
     heroTitle: "Every road has a story.",
     heroSubtitle:
-      "Start rides, talk hands-free over loud exhausts, share live routes, and keep your whole crew synced — wherever the road takes you next.",
-    heroCtaPrimary: "Open Rider Cockpit",
+      "Roll out with friends, chat clearly even past loud exhausts, share live routes in a tap, and keep your whole crew together from meetup to coffee stop.",
+    heroCtaPrimary: "Open Your Cockpit",
     heroCtaSecondary: "Leaderboard",
     pillars: [
       {
         number: "01",
         title: "Ride Together",
-        body: "Launch a Ride Session, sync multi-stop routes straight to your crew, and stay on one exhaust-resistant voice intercom from meetup to last stop.",
+        body: "Start a Ride Session in seconds, share multi-stop routes straight to your friends, and stay on one clear voice channel from the first rev to the last stop.",
       },
       {
         number: "02",
         title: "Navigate",
-        body: "Two-wheel turn-by-turn HUD & Free Roam cockpit. Pause for coffee and resume without splitting your mileage, lean angles, or ride logs.",
+        body: "A clean two-wheel HUD and Free Roam screen made for real rides. Take a coffee break and jump right back in without splitting your mileage or ride log.",
       },
       {
         number: "03",
         title: "Belong",
-        body: "Join real motorcycle clubs, RSVP for Sunday rides, climb seasonal leaderboards, and customize your profile with animated frames & badges.",
+        body: "Meet local motorcycle clubs, RSVP for Sunday rides, have fun on the leaderboard, and make your profile yours with animated frames and badges.",
       },
     ],
-    garageTag: "Digital Garage & Telemetry",
-    garageTitle: "Maintain your machine like a pro.",
+    garageTag: "Digital Garage & Care",
+    garageTitle: "Take great care of every bike you own.",
     garageBody:
-      "Keep a complete service ledger for every bike in your stable. Track oil change intervals, brake pad wear, chain lube, and tire mileage with automated reminders before ride day.",
-    garageCta: "Explore Garage",
+      "Keep all your maintenance notes in one tidy place. Track oil changes, brake pads, chain care, and tire mileage — with gentle reminders before your next big ride.",
+    garageCta: "Open Your Garage",
     navTag: "Two-Wheel Navigation",
-    navTitle: "Built for motorcycle cockpits.",
+    navTitle: "Made to feel right on your handlebars.",
     navBody:
-      "High-contrast night HUD, multi-waypoint canyon routing, live Road Captain controls, and coffee-stop pause/resume without fragmenting your ride stats.",
-    showcaseEyebrow: "Inside the mobile app",
+      "Easy-to-read night maps, multi-stop routes across town or up the hills, simple Road Captain controls, and pause/resume stops that keep your whole ride in one clean log.",
+    showcaseEyebrow: "Peek inside the app",
     showcaseTitle: "The cockpit, up close.",
     showcaseSubtitle:
-      "Built 1:1 from the real REVV mobile experience using @reinskywalker's rider setup. Explore all five tabs to see how navigation, voice intercom, clubs, chat, and animated profile cosmetics work together.",
+      "Explore a live 1:1 preview of the REVV mobile app featuring @reinskywalker's real setup. Click through all five tabs to see how navigation, intercom, clubs, chat, and profile cosmetics fit together.",
     desktopInteractiveHint: "Interactive preview · Click tabs, scroll inside, try animated frames & tap badges",
-    mobileStaticHint: "Tap any tab below to preview each mobile screen",
-    tryFrameLabel: "Preview Animated Frame",
-    tapBadgeHint: "Tap any badge to inspect",
+    mobileStaticHint: "Tap any tab below to peek at each mobile screen",
+    tryFrameLabel: "Try an Animated Frame",
+    tapBadgeHint: "Tap any badge to peek inside",
     tapAnywhereToClose: "Tap anywhere to close",
-    achievedOnPrefix: "Achieved on",
+    achievedOnPrefix: "Earned on",
     tabs: {
       feed: {
         id: "feed",
         number: "01",
         navLabel: "Feed",
-        eyebrow: "01 · Rider Feed & Tools",
-        title: "Weather, 3D replays & crew stories in one glance.",
+        eyebrow: "01 · Rider Feed & Shortcuts",
+        title: "Weather, 3D ride replays & crew moments in one spot.",
         summary:
-          "Start your ride day with live local riding weather, jump straight into 3D REVV.PLAY replays or your Digital Garage, and browse posts filtered by Friends (Relevant) or Public (Recent).",
+          "Check your local riding weather before grabbing your helmet, hop straight into 3D REVV.PLAY replays or your Digital Garage, and switch smoothly between Friends (Relevant) and Public (Recent) stories.",
         highlights: [
-          "Live city-level Rider Weather chip with rain risk & hourly forecast",
-          "One-tap tiles for REVV.PLAY 3D Replay, REVV.STORY cards, Garage & Inventory",
-          "Relevant (friends) & Recent (public) feed with clear friend badges",
+          "Local Rider Weather chip with rain risk and hourly forecasts at a glance",
+          "Quick shortcuts to REVV.PLAY 3D Replay, REVV.STORY cards, Garage & Inventory",
+          "Relevant (friends) and Recent (public) feeds with clear friend tags",
         ],
-        tryHint: "Try clicking the Weather chip, toggling Relevant/Recent, or liking a post.",
+        tryHint: "Go ahead — tap the Weather chip, switch Relevant/Recent, or drop a like.",
       },
       community: {
         id: "community",
         number: "02",
         navLabel: "Community",
         eyebrow: "02 · Clubs, Events & Leaderboard",
-        title: "Find your neighborhood crew and ride every weekend.",
+        title: "Find your local crew and make every weekend count.",
         summary:
-          "Discover verified public & private motorcycle clubs, RSVP to convoy events, manage your friends list, and check who leads total distance on the Rider Leaderboard.",
+          "Browse public and private motorcycle clubs, RSVP to weekend Sunmori rides, stay close with your friends list, and cheer on the top riders on the Leaderboard.",
         highlights: [
-          "Instant join for Public clubs or approval queue for Private crews",
-          "Club channels, voice rooms, custom roles, and Gold Crest prestige",
-          "Live Rider Leaderboard tracking distance, top speed & active streaks",
+          "One-tap join for Public clubs and tidy approval queues for Private crews",
+          "Club channels, voice rooms, custom roles, and Gold Crest club badges",
+          "Live Leaderboard celebrating distance, streaks, and friendly competition",
         ],
-        tryHint: "Try switching Friends, Clubs & Events, and Leaderboard — or tapping Join.",
+        tryHint: "Switch between Friends, Clubs & Events, and Leaderboard — or tap Join Club.",
       },
       navigate: {
         id: "navigate",
         number: "03",
         navLabel: "Navigate",
         eyebrow: "03 · REVV.NAVIGATE & Free Roam",
-        title: "Turn-by-turn GPS, Free Roam telemetry & Voice Intercom.",
+        title: "Motorcycle GPS, Free Roam gauges & Voice Intercom.",
         summary:
-          "Plan multi-stop routes with inline map pin picking & Saved Places (Home, Office, custom spots), lead a synced convoy as Road Captain, or flip to Free Roam for live lean angle & nearby rider radar.",
+          "Pick stops right on the map or tap Saved Places like Home and Office, lead a group ride as Road Captain, or flip over to Free Roam for live speed, lean angle, and nearby riders.",
         highlights: [
-          "Road Captain controls: start, pause, resume & sync stops to every follower",
-          "Exhaust-resistant Voice Intercom with Open Mic, Push-to-Talk & BT helmet support",
-          "Free Roam speedometer, lean-angle gauge, 2–5 km Nearby Radar & Stealth Mode",
+          "Road Captain tools: start, pause, resume, and keep everyone on the same route",
+          "Clear Voice Intercom tuned to cut exhaust noise on Open Mic, PTT & Bluetooth headsets",
+          "Free Roam speedometer, lean-angle readout, 2–5 km Radar & Stealth Mode",
         ],
-        tryHint: "Try flipping between REVV.NAVIGATE and FREE ROAM or toggling Radar share.",
+        tryHint: "Flip between REVV.NAVIGATE and FREE ROAM, or tap the GPS Radar button.",
       },
       chat: {
         id: "chat",
         number: "04",
         navLabel: "Chat",
         eyebrow: "04 · Direct & Club Messaging",
-        title: "Plan meetups and talk shop without leaving REVV.",
+        title: "Coordinate meetups and catch up without switching apps.",
         summary:
-          "Keep direct rider messages and club channels cleanly separated with granular privacy controls (Everyone vs Friends Only) and instant push notifications.",
+          "Keep one-on-one messages and club channels neatly organized, choose whether Everyone or Friends Only can reach you, and get instant alerts when the crew is rolling out.",
         highlights: [
-          "Separate Direct Messages & Club Channels inbox for zero clutter",
-          "Privacy controls for who can message you or view your garage",
-          "Instant meetup coordination before jumping into a live Ride Session",
+          "Clean split between Direct Messages and Club Channels so nothing gets buried",
+          "Simple privacy controls for who can message you or comment on your bikes",
+          "Fast meetup check-ins right before you launch a live Ride Session",
         ],
-        tryHint: "Try clicking any conversation row inside the phone to preview the chat thread.",
+        tryHint: "Click any chat row inside the phone to open a live thread preview.",
       },
       profile: {
         id: "profile",
         number: "05",
         navLabel: "Profile",
         eyebrow: "05 · Rider Profile, Cosmetics & Garage",
-        title: "Your riding identity, animated frames & digital stable.",
+        title: "Your riding story, animated frames & digital stable.",
         summary:
-          "Show off your verified badge, Steam-style animated squircle avatar frames, earned Badge Showcase with translucent detail popups, lifetime riding stats, and full motorcycle maintenance logs.",
+          "Show your verified rider badge, swap animated avatar frames, share earned badges with tap-to-inspect popups, and keep your mileage and bike service notes close at hand.",
         highlights: [
-          "Animated Avatar Frames & Verified Rider check synced across app & web",
-          "Tap-to-inspect Badge Showcase showing title, description & achieved date",
-          "Digital Garage with primary/secondary bikes, odometer & service reminders",
+          "Animated Avatar Frames & Verified check synced across mobile and web",
+          "Tap any badge in your showcase to see its story and when you earned it",
+          "Digital Garage with primary and secondary bikes, odometer & oil reminders",
         ],
-        tryHint: "Try switching @reinskywalker's animated frame or tapping any badge in the showcase!",
+        tryHint: "Try swapping @reinskywalker's animated frame or tapping any badge!",
       },
     },
     capabilitiesEyebrow: "What REVV can do",
-    capabilitiesTitle: "Built from the saddle up — for solo commuters and 60-bike convoys.",
+    capabilitiesTitle: "Built from the saddle up — whether you ride solo or with 60 friends.",
     capabilitiesSubtitle:
-      "Every feature is tuned for real riding conditions: gloves, sunlight, tunnels, loud aftermarket exhausts, and unpredictable rain.",
+      "Thoughtfully tuned for real-world riding: gloved hands, bright sunlight, tunnels, throaty exhausts, and surprise rainstorms.",
     capabilities: [
       {
         key: "intercom",
-        badge: "Custom DSP Audio",
+        badge: "Clear DSP Audio",
         title: "Exhaust-Proof Voice Intercom",
-        body: "135 Hz high-pass filter, spectral noise suppression, Bluetooth helmet headset routing, and Road Captain priority controls keep voices crisp even at highway RPM.",
+        body: "Smart 135 Hz high-pass filtering, noise suppression, Bluetooth helmet support, and Road Captain priority keep your crew sounding crystal clear at highway speed.",
       },
       {
         key: "navigation",
         badge: "Convoy Sync",
         title: "Road Captain Navigation & Pause/Resume",
-        body: "Sync waypoints to every follower, get smart Left-Behind alerts, and pause at coffee stops without splitting anyone's individual leg distance or trip logs.",
+        body: "Share waypoints with every rider, get helpful Left-Behind nudges, and pause at coffee stops without splitting anyone's trip log or mileage.",
       },
       {
         key: "replay",
         badge: "REVV.PLAY & STORY",
-        title: "3D Ride Replays & Telemetry Cards",
-        body: "Turn every recorded ride into a 3D map flyover with live speed graphs, max lean angles, and ready-to-share vertical story cards.",
+        title: "3D Ride Replays & Story Cards",
+        body: "Turn every ride into a smooth 3D map flyover complete with speed curves, max lean angles, and vertical story cards ready to share with friends.",
       },
       {
         key: "radar",
         badge: "Free Roam Cockpit",
         title: "Nearby Rider Radar & Stealth Mode",
-        body: "Spot fellow riders within 2–5 km, filter the map by motorcycle brand, navigate directly to a moving friend, or ride incognito with Stealth Mode.",
+        body: "Spot nearby riders within 2–5 km, filter the map by bike brand, ride straight to a moving friend, or keep your location hidden anytime with Stealth Mode.",
       },
       {
         key: "garage",
         badge: "Digital Garage",
-        title: "Service Logs & Maintenance Alerts",
-        body: "Log oil changes, tires, brakes, and mods for every bike in your garage with automatic kilometer-based reminders synced from your recorded trips.",
+        title: "Service Logs & Care Reminders",
+        body: "Track oil changes, tires, brakes, and upgrades for your bikes with friendly kilometer-based reminders synced straight from your rides.",
       },
       {
         key: "community",
         badge: "Clubs & Cosmetics",
         title: "Clubs, Events, Badges & Animated Frames",
-        body: "Create or join clubs up to 500 riders, schedule ride events, unlock 100 achievements, and flex animated frames & badge showcases on your profile.",
+        body: "Start or join clubs of up to 500 riders, plan weekend rides, unlock 100 achievements, and personalize your profile with animated frames and badge showcases.",
       },
     ],
-    newsEyebrow: "Motorcycle news",
-    newsTitle: "Stories from the garage desk.",
-    newsBody: "Maintenance, safety, and riding craft — written for riders.",
-    newsCta: "Go to news",
-    ctaTitle: "Ready to ride?",
-    ctaBody: "Grab your rider ID and join the neighborhood. Passwordless, no nonsense — just the road.",
+    securityEyebrow: "Security, Privacy & Compliance",
+    securityTitle: "Your rides, your voice, and your data stay yours.",
+    securitySubtitle:
+      "Unlike apps that quietly trade your location or leave group audio exposed, REVV encrypts your personal data and voice intercom end-to-end — engineered in line with Indonesia's UU PDP (Komdigi), EU GDPR, and ISO/IEC 27001 security controls.",
+    securityBadges: [
+      "TLS 1.3 + Encrypted at Rest",
+      "AES-128-GCM Encrypted Voice",
+      "UU PDP (Komdigi) & GDPR Ready",
+      "ISO/IEC 27001 Control Aligned",
+    ],
+    securityPillars: [
+      {
+        key: "encryption",
+        badge: "End-to-End Protection",
+        title: "Encrypted in Transit & at Rest",
+        body: "Every API call runs over HTTPS/TLS 1.3 while sensitive rider fields and credentials are protected at rest with modern cryptography and redacted server logs.",
+      },
+      {
+        key: "voice",
+        badge: "AES-128-GCM Audio",
+        title: "Encrypted Voice Intercom",
+        body: "Group ride voice packets are encrypted with per-session AES-128-GCM keys — so only riders inside your active ride room can hear your conversation.",
+      },
+      {
+        key: "compliance",
+        badge: "UU PDP · GDPR · EULA",
+        title: "Built Around Komdigi UU PDP & GDPR",
+        body: "Clear EULA, explicit privacy choices from day one, guest-locked web profiles, zero third-party location resale, and a full 30-day account deletion right.",
+      },
+      {
+        key: "iso27001",
+        badge: "ISO/IEC 27001 Ready",
+        title: "Engineered for ISO/IEC 27001 Standards",
+        body: "Structured access control, JWT revocation, rate limiting, data minimization, and security audit trails built to support ISO/IEC 27001 security controls.",
+      },
+    ],
+    securityCta: "See more",
+    newsEyebrow: "Motorcycle stories",
+    newsTitle: "Fresh notes from the garage desk.",
+    newsBody: "Bike care tips, road safety, and real riding stories — written by riders, for riders.",
+    newsCta: "Read stories",
+    ctaTitle: "Ready to roll?",
+    ctaBody: "Claim your rider ID and join the neighborhood. Passwordless, friendly, and built for the open road.",
     ctaSignIn: "Rider Sign In",
     ctaLeaderboard: "View Leaderboard",
     phoneUi: {
@@ -349,7 +399,7 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
       chatDirect: "Direct Messages",
       chatClubs: "Club Channels",
       chatBack: "Back",
-      chatTypingHint: "Message @madekhrisna...",
+      chatTypingHint: "Message @vermillion_zx...",
       profileOverview: "RIDER OVERVIEW",
       profileTotalDist: "Total Distance",
       profileTopSpeed: "Top Speed",
@@ -560,6 +610,43 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
         body: "Buat atau gabung klub hingga 500 rider, jadwalkan Sunmori/touring, buka 100 pencapaian, dan pamerkan frame animasi serta badge di profilmu.",
       },
     ],
+    securityEyebrow: "Keamanan, Privasi & Kepatuhan",
+    securityTitle: "Perjalanan, suara intercom, dan datamu tetap milikmu.",
+    securitySubtitle:
+      "Berbeda dari aplikasi lain yang memperdagangkan data lokasi atau membiarkan audio terbuka, REVV mengenkripsi data pribadi dan voice intercom secara menyeluruh — dirancang patuh terhadap UU PDP Komdigi, GDPR, EULA transparan, serta siap mendukung kontrol ISO/IEC 27001.",
+    securityBadges: [
+      "TLS 1.3 + Enkripsi Data",
+      "Voice AES-128-GCM Terenkripsi",
+      "Patuh UU PDP (Komdigi) & GDPR",
+      "Selaras Kontrol ISO/IEC 27001",
+    ],
+    securityPillars: [
+      {
+        key: "encryption",
+        badge: "Perlindungan Menyeluruh",
+        title: "Terenkripsi Saat Dikirim & Disimpan",
+        body: "Seluruh komunikasi API berjalan di atas HTTPS/TLS 1.3, sementara data sensitif dan kredensial rider dilindungi dengan enkripsi modern dan log server teredaksi.",
+      },
+      {
+        key: "voice",
+        badge: "Audio AES-128-GCM",
+        title: "Voice Intercom Terenkripsi",
+        body: "Paket suara rombongan dienkripsi dengan kunci sesi AES-128-GCM — sehingga hanya rider di dalam ruang konvoi aktifmu yang bisa mendengarnya.",
+      },
+      {
+        key: "compliance",
+        badge: "UU PDP · GDPR · EULA",
+        title: "Mengikuti UU PDP Komdigi & GDPR",
+        body: "EULA yang jelas, persetujuan privasi sejak awal daftar, profil web otomatis terkunci untuk tamu, tanpa jual-beli data lokasi, serta hak hapus akun penuh 30 hari.",
+      },
+      {
+        key: "iso27001",
+        badge: "Siap ISO/IEC 27001",
+        title: "Dirancang Mendukung Standar ISO/IEC 27001",
+        body: "Kontrol akses ketat, pencabutan sesi JWT, pembatasan laju permintaan, minimisasi data, dan jejak audit keamanan yang disusun selaras kontrol ISO/IEC 27001.",
+      },
+    ],
+    securityCta: "Lihat selengkapnya",
     newsEyebrow: "Berita & artikel motor",
     newsTitle: "Cerita dari meja bengkel.",
     newsBody: "Perawatan motor, keselamatan berkendara, dan cerita jalanan — ditulis untuk sesama rider.",
@@ -605,7 +692,7 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
       chatDirect: "Pesan Langsung",
       chatClubs: "Channel Klub",
       chatBack: "Kembali",
-      chatTypingHint: "Tulis pesan ke @madekhrisna...",
+      chatTypingHint: "Tulis pesan ke @vermillion_zx...",
       profileOverview: "RINGKASAN RIDER",
       profileTotalDist: "Total Jarak",
       profileTopSpeed: "Top Speed",
@@ -816,6 +903,43 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
         body: "クラブ作成やイベント企画、100種類の実績解除、アニメーションフレームとバッジショーケースで自分だけのプロフィールを構築。",
       },
     ],
+    securityEyebrow: "セキュリティ・プライバシー・法令遵守",
+    securityTitle: "あなたの走行ログも声もデータも、しっかり守る。",
+    securitySubtitle:
+      "位置情報を裏で売買するアプリとは違い、REVVは個人情報とボイスインカムを暗号化で保護。インドネシアUU PDP（Komdigi）、EU GDPR、明確なEULAに準拠し、ISO/IEC 27001のセキュリティ管理策にも対応できる設計です。",
+    securityBadges: [
+      "TLS 1.3 + 保存時暗号化",
+      "AES-128-GCM 暗号化ボイス",
+      "UU PDP（Komdigi）& GDPR準拠",
+      "ISO/IEC 27001 管理策対応",
+    ],
+    securityPillars: [
+      {
+        key: "encryption",
+        badge: "多層暗号化",
+        title: "通信時・保存時の暗号化保護",
+        body: "すべてのAPI通信はHTTPS/TLS 1.3で保護され、機密データや認証情報は強力な暗号化と機密マスキング済みログで管理されます。",
+      },
+      {
+        key: "voice",
+        badge: "AES-128-GCM 音声",
+        title: "暗号化されたボイスインカム",
+        body: "グループ走行の音声パケットはセッション固有のAES-128-GCM鍵で暗号化。参加中のルームメンバー以外には一切聞こえません。",
+      },
+      {
+        key: "compliance",
+        badge: "UU PDP · GDPR · EULA",
+        title: "UU PDP・GDPR・EULAに沿った設計",
+        body: "分かりやすいEULA、初回からの明示的なプライバシー選択、未ログイン閲覧時のプロフィール自動保護、30日アカウント削除権を備えています。",
+      },
+      {
+        key: "iso27001",
+        badge: "ISO/IEC 27001 対応設計",
+        title: "ISO/IEC 27001 基準を支える運用体制",
+        body: "最小権限アクセス制御、JWT失効管理、レート制限、データ最小化、監査ログを体系化し、ISO/IEC 27001管理策に適合するよう構築しています。",
+      },
+    ],
+    securityCta: "詳しく見る",
     newsEyebrow: "バイクニュース",
     newsTitle: "ガレージデスクからの記事。",
     newsBody: "メンテナンス、安全運転、ライディングの知恵をライダー目線でお届けします。",
@@ -861,7 +985,7 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
       chatDirect: "ダイレクトメッセージ",
       chatClubs: "クラブチャンネル",
       chatBack: "戻る",
-      chatTypingHint: "@madekhrisna へメッセージ...",
+      chatTypingHint: "@vermillion_zx へメッセージ...",
       profileOverview: "ライダー概要",
       profileTotalDist: "累計距離",
       profileTopSpeed: "最高速度",
@@ -1072,6 +1196,43 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
         body: "Gründe oder tritt Clubs bis 500 Fahrer bei, plane Touren, schalte 100 Erfolge frei und zeige animierte Rahmen & Badges in deinem Profil.",
       },
     ],
+    securityEyebrow: "Sicherheit, Datenschutz & Compliance",
+    securityTitle: "Deine Routen, deine Stimme und deine Daten gehören dir.",
+    securitySubtitle:
+      "Anders als Apps, die Standortdaten verkaufen oder Gruppen-Audio ungeschützt lassen, verschlüsselt REVV deine Daten und dein Voice-Intercom durchgängig — ausgerichtet an UU PDP (Komdigi), EU-DSGVO (GDPR), klarer EULA und ISO/IEC 27001.",
+    securityBadges: [
+      "TLS 1.3 + Speicher-Verschlüsselung",
+      "AES-128-GCM Voice-Intercom",
+      "UU PDP (Komdigi) & DSGVO",
+      "ISO/IEC 27001-konform gedacht",
+    ],
+    securityPillars: [
+      {
+        key: "encryption",
+        badge: "Rundum-Schutz",
+        title: "Verschlüsselt bei Übertragung & Speicherung",
+        body: "Jede API-Anfrage läuft über HTTPS/TLS 1.3, während sensible Fahrerdaten und Zugangsdaten modern verschlüsselt und Server-Logs bereinigt werden.",
+      },
+      {
+        key: "voice",
+        badge: "AES-128-GCM Audio",
+        title: "Verschlüsseltes Voice-Intercom",
+        body: "Sprachpakete im Konvoi werden mit sitzungsspezifischen AES-128-GCM-Schlüsseln verschlüsselt — nur aktive Gruppenmitglieder hören mit.",
+      },
+      {
+        key: "compliance",
+        badge: "UU PDP · DSGVO · EULA",
+        title: "Gebaut nach UU PDP (Komdigi) & DSGVO",
+        body: "Klare EULA, bewusste Privatsphäre-Wahl ab dem ersten Start, Gastsperre für Web-Profile, kein Standort-Datenhandel und 30-Tage-Kontolöschung.",
+      },
+      {
+        key: "iso27001",
+        badge: "ISO/IEC 27001 Ready",
+        title: "Strukturiert für ISO/IEC 27001-Kontrollen",
+        body: "Zugriffskontrolle, JWT-Widerruf, Rate-Limiting, Datenminimierung und Sicherheits-Audit-Logs orientieren sich an ISO/IEC 27001.",
+      },
+    ],
+    securityCta: "Mehr erfahren",
     newsEyebrow: "Motorrad-News",
     newsTitle: "Geschichten aus der Werkstatt.",
     newsBody: "Wartung, Sicherheit und Fahrtechnik — von Bikern für Biker geschrieben.",
@@ -1117,7 +1278,7 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
       chatDirect: "Direktnachrichten",
       chatClubs: "Club-Kanäle",
       chatBack: "Zurück",
-      chatTypingHint: "Nachricht an @madekhrisna...",
+      chatTypingHint: "Nachricht an @vermillion_zx...",
       profileOverview: "FAHRER-ÜBERSICHT",
       profileTotalDist: "Gesamtdistanz",
       profileTopSpeed: "Topspeed",

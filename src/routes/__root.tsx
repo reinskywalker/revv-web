@@ -78,21 +78,21 @@ const jsonLdWebsite = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://revv.asteralabs.digital/#website",
-      url: "https://revv.asteralabs.digital",
-      name: "REVV- Web",
+      "@id": "https://revv.one/#website",
+      url: "https://revv.one",
+      name: "REVV",
       description:
         "Friendly Neighborhood Riding Companion: turn-by-turn navigation, rider feed, communities, group voice intercom, and digital garage.",
       publisher: {
         "@type": "Organization",
         name: "REVV",
-        url: "https://revv.asteralabs.digital",
+        url: "https://revv.one",
       },
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://revv.asteralabs.digital/#app",
-      name: "REVV- Web",
+      "@id": "https://revv.one/#app",
+      name: "REVV",
       operatingSystem: "Web, iOS, Android",
       applicationCategory: "NavigationApplication, SocialNetworkingApplication",
       offers: {
@@ -135,7 +135,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Start rides, share routes, and stay connected with your crews. Every road has a story.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://revv.asteralabs.digital" },
+      { property: "og:url", content: "https://revv.one" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "REVV- Web — Friendly Neighborhood Riding Companion" },
       {
@@ -149,7 +149,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     links: [
-      { rel: "canonical", href: "https://revv.asteralabs.digital" },
+      { rel: "canonical", href: "https://revv.one" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",

@@ -4,8 +4,11 @@ import {
   ArrowRight,
   Camera,
   Check,
+  CheckCircle2,
   Clock,
+  FileCheck2,
   Heart,
+  Lock,
   MessageCircle,
   MessageSquare,
   Navigation,
@@ -13,8 +16,10 @@ import {
   Play,
   Radar,
   Radio,
+  Scale,
   Search,
   Send,
+  ShieldCheck,
   Sparkles,
   Trash2,
   User,
@@ -25,14 +30,18 @@ import {
   X,
 } from "lucide-react";
 import { ConfirmDialog } from "@/components/revv/ConfirmDialog";
+import { JakartaRouteLiveMap } from "@/components/revv/JakartaRouteLiveMap";
 import { RevvAvatar, VerifiedCheckBadge } from "@/components/revv/RevvAvatar";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { CockpitShowcaseSection } from "@/components/revv/phone-mockups";
-import { LANDING_COPY, type CapabilityCardCopy } from "@/components/revv/cockpit-showcase-i18n";
+import {
+  LANDING_COPY,
+  type CapabilityCardCopy,
+  type SecurityPillarCopy,
+} from "@/components/revv/cockpit-showcase-i18n";
 import { Wordmark } from "@/components/revv/wordmark";
 import heroRiders from "@/assets/hero-riders.webp";
 import bikeDetail from "@/assets/bike-detail.jpg";
-import routeMapDark from "@/assets/route-map-dark.jpg";
 import {
   acceptFriendRequest,
   createFeedComment,
@@ -78,9 +87,9 @@ export const Route = createFileRoute("/")({
           "The riding companion for neighborhood crews: turn-by-turn navigation, rider feed, communities, group voice, and a digital garage. Start rides, share routes, and stay connected.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://revv.asteralabs.digital" },
+      { property: "og:url", content: "https://revv.one" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "REVV- Web — Friendly Neighborhood Riding Companion" },
+      { name: "twitter:title", content: "REVV — Friendly Neighborhood Riding Companion" },
       {
         name: "twitter:description",
         content:
@@ -89,10 +98,10 @@ export const Route = createFileRoute("/")({
       {
         name: "keywords",
         content:
-          "REVV- Web, REVV, riding companion, motorcycle navigation, turn by turn HUD, motorcycle garage, rider community, intercom, asteralabs digital",
+          "REVV, revv.one, riding companion, motorcycle navigation, turn by turn HUD, motorcycle garage, rider community, intercom",
       },
     ],
-    links: [{ rel: "canonical", href: "https://revv.asteralabs.digital" }],
+    links: [{ rel: "canonical", href: "https://revv.one" }],
   }),
   component: HomePage,
 });
@@ -1084,6 +1093,19 @@ function capabilityIcon(key: CapabilityCardCopy["key"]) {
   }
 }
 
+function securityPillarIcon(key: SecurityPillarCopy["key"]) {
+  switch (key) {
+    case "encryption":
+      return Lock;
+    case "voice":
+      return Radio;
+    case "compliance":
+      return Scale;
+    case "iso27001":
+      return FileCheck2;
+  }
+}
+
 function MarketingLandingPage() {
   const { locale } = useI18n();
   const copy = LANDING_COPY[locale] ?? LANDING_COPY.en;
@@ -1264,15 +1286,11 @@ function MarketingLandingPage() {
         </div>
       </section>
 
-      {/* Feature showcase: Navigation HUD */}
+      {/* Feature showcase: Navigation HUD — Real Lightweight Map (KFC Kemayoran → Senayan City) */}
       <section className="relative overflow-hidden border-t border-border bg-background">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-2">
-          <div className="order-2 lg:order-1 relative aspect-4/3 overflow-hidden rounded-2xl border border-border shadow-2xl">
-            <img
-              src={routeMapDark}
-              alt="Turn by turn navigation polyline across mountain pass"
-              className="size-full object-cover"
-            />
+          <div className="order-2 lg:order-1">
+            <JakartaRouteLiveMap />
           </div>
           <div className="order-1 lg:order-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-mono font-bold uppercase tracking-wider text-primary">
@@ -1285,6 +1303,77 @@ function MarketingLandingPage() {
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
               {copy.navBody}
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Security, Encryption & Compliance Showcase (UU PDP Komdigi, GDPR, ISO/IEC 27001) */}
+      <section className="relative overflow-hidden border-t border-border bg-card">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            background:
+              "radial-gradient(ellipse at 15% 20%, rgba(16, 185, 129, 0.25) 0%, transparent 60%)",
+          }}
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto w-full max-w-6xl px-6 py-24">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-emerald-500">
+                <ShieldCheck className="size-3.5" />
+                {copy.securityEyebrow}
+              </div>
+              <h2 className="display-heading mt-5 text-[clamp(1.9rem,4vw,3rem)] font-black text-foreground">
+                {copy.securityTitle}
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                {copy.securitySubtitle}
+              </p>
+            </div>
+            <Link to="/security" className="btn-primary w-fit shrink-0">
+              {copy.securityCta}
+              <ArrowRight className="size-5" />
+            </Link>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-2.5">
+            {copy.securityBadges.map((badge) => (
+              <span
+                key={badge}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground"
+              >
+                <CheckCircle2 className="size-3.5 text-emerald-500" />
+                {badge}
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {copy.securityPillars.map((pillar) => {
+              const Icon = securityPillarIcon(pillar.key);
+              return (
+                <div
+                  key={pillar.key}
+                  className="flex flex-col rounded-2xl border border-border bg-background/85 p-6 transition-colors hover:border-emerald-500/45"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex size-9 items-center justify-center rounded-xl bg-emerald-500/12 text-emerald-500">
+                      <Icon className="size-4" />
+                    </span>
+                    <span className="rounded-full border border-border bg-secondary/70 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                      {pillar.badge}
+                    </span>
+                  </div>
+                  <h3 className="font-display mt-4 text-base font-extrabold text-foreground">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {pillar.body}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

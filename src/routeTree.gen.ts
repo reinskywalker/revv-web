@@ -21,6 +21,7 @@ import { Route as PlansRouteImport } from './routes/plans'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RidesRouteImport } from './routes/rides'
+import { Route as SecurityRouteImport } from './routes/security'
 import { Route as TripPlannerRouteImport } from './routes/trip-planner'
 import { Route as TripRecordsRouteImport } from './routes/trip-records'
 import { Route as ClubsIndexRouteImport } from './routes/clubs/index'
@@ -89,6 +90,11 @@ const RidesRoute = RidesRouteImport.update({
   path: '/rides',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SecurityRoute = SecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TripPlannerRoute = TripPlannerRouteImport.update({
   id: '/trip-planner',
   path: '/trip-planner',
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/rides': typeof RidesRoute
+  '/security': typeof SecurityRoute
   '/trip-planner': typeof TripPlannerRoute
   '/trip-records': typeof TripRecordsRoute
   '/clubs/$id': typeof ClubsIdRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/rides': typeof RidesRoute
+  '/security': typeof SecurityRoute
   '/trip-planner': typeof TripPlannerRoute
   '/trip-records': typeof TripRecordsRoute
   '/clubs/$id': typeof ClubsIdRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/rides': typeof RidesRoute
+  '/security': typeof SecurityRoute
   '/trip-planner': typeof TripPlannerRoute
   '/trip-records': typeof TripRecordsRoute
   '/clubs/$id': typeof ClubsIdRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/register'
     | '/rides'
+    | '/security'
     | '/trip-planner'
     | '/trip-records'
     | '/clubs/$id'
@@ -225,6 +235,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/register'
     | '/rides'
+    | '/security'
     | '/trip-planner'
     | '/trip-records'
     | '/clubs/$id'
@@ -246,6 +257,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/register'
     | '/rides'
+    | '/security'
     | '/trip-planner'
     | '/trip-records'
     | '/clubs/$id'
@@ -268,6 +280,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   RegisterRoute: typeof RegisterRoute
   RidesRoute: typeof RidesRoute
+  SecurityRoute: typeof SecurityRoute
   TripPlannerRoute: typeof TripPlannerRoute
   TripRecordsRoute: typeof TripRecordsRoute
   ClubsIdRoute: typeof ClubsIdRoute
@@ -363,6 +376,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RidesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trip-planner': {
       id: '/trip-planner'
       path: '/trip-planner'
@@ -428,6 +448,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   RegisterRoute: RegisterRoute,
   RidesRoute: RidesRoute,
+  SecurityRoute: SecurityRoute,
   TripPlannerRoute: TripPlannerRoute,
   TripRecordsRoute: TripRecordsRoute,
   ClubsIdRoute: ClubsIdRoute,

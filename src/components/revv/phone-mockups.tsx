@@ -546,13 +546,13 @@ function FeedScreen({
           <div className="flex items-center gap-2 min-w-0">
             <RevvAvatar
               src={heroNightRide}
-              name="Khrisna Giri"
+              name="Vermillion"
               frameCode="verified_patron"
               size={26}
             />
             <div className="min-w-0">
-              <p className="truncate text-[10.5px] font-extrabold text-white">Khrisna Giri</p>
-              <p className="font-mono text-[8.5px] text-[#9BA5B8]">@madekhrisna · Z250</p>
+              <p className="truncate text-[10.5px] font-extrabold text-white">Vermillion</p>
+              <p className="font-mono text-[8.5px] text-[#9BA5B8]">@vermillion_zx · Z250</p>
             </div>
           </div>
           {feedFilter === "recent" && (
@@ -731,9 +731,9 @@ function CommunityScreen({
       {subTab === "friends" && (
         <div className="space-y-2">
           {[
-            { name: "Khrisna Giri", handle: "@madekhrisna", bike: "Kawasaki Z250", online: true },
-            { name: "Arief Pratama", handle: "@arief_r15", bike: "Yamaha R15M", online: true },
-            { name: "Dimas Saputra", handle: "@dimas_zx25r", bike: "Ninja ZX-25R", online: false },
+            { name: "Vermillion", handle: "@vermillion_zx", bike: "Kawasaki Z250", online: true },
+            { name: "Kurogane", handle: "@kurogane_r1", bike: "Yamaha R15M", online: true },
+            { name: "Solstice", handle: "@solstice_v4", bike: "Ninja ZX-25R", online: false },
           ].map((friend) => (
             <div
               key={friend.handle}
@@ -774,16 +774,16 @@ function CommunityScreen({
             },
             {
               rank: 2,
-              name: "Dimas Saputra",
-              handle: "@dimas_zx25r",
+              name: "Solstice",
+              handle: "@solstice_v4",
               km: "198.4 km",
               verified: false,
               frame: "apex_gold_6m" as const,
             },
             {
               rank: 3,
-              name: "Khrisna Giri",
-              handle: "@madekhrisna",
+              name: "Vermillion",
+              handle: "@vermillion_zx",
               km: "97.8 km",
               verified: false,
               frame: "verified_patron" as const,
@@ -1098,30 +1098,30 @@ function ChatScreen({
 
   const threads = [
     {
-      id: "dm-khrisna",
+      id: "dm-vermillion",
       group: "direct",
-      name: "Khrisna Giri",
-      sub: "@madekhrisna",
-      preview: "Bro udah di tikum Shell Sunter? Gw OTW 5 menit",
+      name: "Vermillion",
+      sub: "@vermillion_zx",
+      preview: "Are you at KFC Kemayoran already? Rolling in 5 mins!",
       time: "2m",
       unread: 2,
       messages: [
-        { fromMe: false, text: "Bro udah di tikum Shell Sunter? Gw OTW 5 menit" },
-        { fromMe: true, text: "Udah di sini bareng @arief_r15. Langsung join Ride Session aja!" },
-        { fromMe: false, text: "Siap! Intercom udah konek ke helm 👌" },
+        { fromMe: false, text: "Are you at KFC Kemayoran already? Rolling in 5 mins!" },
+        { fromMe: true, text: "Yep, here with @kurogane_r1. Hop straight into the Ride Session!" },
+        { fromMe: false, text: "Awesome! Helmet intercom is paired and ready 🏍️" },
       ],
     },
     {
-      id: "dm-arief",
+      id: "dm-kurogane",
       group: "direct",
-      name: "Arief Pratama",
-      sub: "@arief_r15",
-      preview: "Rute Puncak udah gw save, gaskeun!",
+      name: "Kurogane",
+      sub: "@kurogane_r1",
+      preview: "Saved the Senayan City loop, let's roll!",
       time: "18m",
       unread: 0,
       messages: [
-        { fromMe: true, text: "Rute udah gw sync ya, cek di tab Navigate." },
-        { fromMe: false, text: "Rute Puncak udah gw save, gaskeun!" },
+        { fromMe: true, text: "Synced the route to everyone—check your Navigate tab." },
+        { fromMe: false, text: "Saved the Senayan City loop, let's roll!" },
       ],
     },
     {
@@ -1129,12 +1129,12 @@ function ChatScreen({
       group: "club",
       name: "#sunmori-puncak",
       sub: "REVV Indonesia",
-      preview: "@reinskywalker: Briefing jam 06.00 WIB, isi bensin penuh",
+      preview: "@reinskywalker: 06:00 briefing sharp, full tanks everyone!",
       time: "41m",
       unread: 0,
       messages: [
-        { fromMe: true, text: "Briefing jam 06.00 WIB, isi bensin penuh ya semua 🏍️" },
-        { fromMe: false, text: "@dimas_zx25r: Siap RC! ZX-25R ready." },
+        { fromMe: true, text: "06:00 briefing sharp, full tanks everyone 🏍️" },
+        { fromMe: false, text: "@solstice_v4: Copy that RC! ZX-25R fueled up." },
       ],
     },
   ];

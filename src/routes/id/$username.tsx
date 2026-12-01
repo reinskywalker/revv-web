@@ -25,6 +25,7 @@ import {
   X,
 } from "lucide-react";
 import { ConfirmDialog } from "@/components/revv/ConfirmDialog";
+import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { RevvAvatar, RevvCosmeticBadge, VerifiedCheckBadge } from "@/components/revv/RevvAvatar";
 import {
   ProfileEditorForm,
@@ -66,7 +67,7 @@ export const Route = createFileRoute("/id/$username")({
 
 function ProfilePage() {
   const { username } = Route.useParams();
-  const { user, refreshUser } = useAuth();
+  const { user, isAuthenticated, refreshUser } = useAuth();
 
   const [profile, setProfile] = useState<PublicProfileResponse | null>(null);
   const [achievements, setAchievements] = useState<UserAchievementsPayload | null>(null);
@@ -167,7 +168,7 @@ function ProfilePage() {
         if (isSelf) {
           syncEditFields(data);
         }
-        if (!data.is_private && data.show_achievements !== false) {
+        if (isAuthenticated && !data.is_private && data.show_achievements !== false) {
           fetchPublicUserAchievements(data.username || data.id)
             .then((ach) => {
               if (!isCancelled?.()) setAchievements(ach);
@@ -209,7 +210,7 @@ function ProfilePage() {
         }
       }
     },
-    [username, isSelf, syncEditFields],
+    [username, isSelf, isAuthenticated, syncEditFields],
   );
 
   useEffect(() => {
@@ -446,6 +447,91 @@ function ProfilePage() {
     profile.username;
   const resolvedBannerUrl = resolveMediaUrl(profile.banner_url);
   const resolvedAvatarUrl = resolveMediaUrl(profile.avatar_url);
+
+  // Unauthenticated web guests always see a privacy-locked card with only
+  // rider identity + motorcycle count (regardless of the rider's visibility setting).
+  if (!isAuthenticated) {
+    const bikeCount =
+      typeof profile.motorcycle_count === "number"
+        ? profile.motorcycle_count
+        : Array.isArray(profile.garage)
+          ? profile.garage.length
+          : 0;
+    return (
+      <div className="flex min-h-screen flex-col bg-background text-foreground">
+        <SiteHeader />
+        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 pt-28 pb-20 sm:px-6">
+          <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-xl">
+            <div className="relative h-32 w-full border-b border-border/80 bg-gradient-to-r from-neutral-950 via-secondary/40 to-neutral-900">
+              <div className="absolute inset-0 bg-[radial-gradient(#2D3843_1px,transparent_1px)] [background-size:16px_16px] opacity-40" />
+              <div className="absolute top-4 right-4">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-400 backdrop-blur-sm">
+                  <Lock className="size-3" /> Private to Guests
+                </span>
+              </div>
+            </div>
+
+            <div className="relative z-10 px-6 pb-6">
+              <div className="-mt-12 mb-4 flex items-end justify-between gap-4">
+                <RevvAvatar
+                  src={profile.avatar_url}
+                  name={profile.username}
+                  frameCode={profile.equipped_frame_code}
+                  showVerifiedBadge={profile.is_verified_profile}
+                  size={88}
+                />
+                <div className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary/60 px-3.5 py-2 text-xs font-bold text-foreground">
+                  <Wrench className="size-3.5 text-primary" />
+                  <span>
+                    {bikeCount} {bikeCount === 1 ? "Motorcycle" : "Motorcycles"}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-display text-2xl font-extrabold tracking-tight text-foreground">
+                  @{profile.username}
+                </h1>
+                {profile.is_verified_profile && <VerifiedCheckBadge size={20} />}
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">
+                REVV Rider · Profile details are protected for signed-in members.
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-card/70 p-10 text-center space-y-4">
+            <div className="mx-auto inline-flex size-14 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+              <Lock className="size-7" />
+            </div>
+            <h2 className="font-display text-xl font-black uppercase tracking-wide text-foreground">
+              Full Rider Profile is Private
+            </h2>
+            <p className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground">
+              To protect our riders&apos; privacy under UU PDP &amp; GDPR, garage details, ride
+              stats, routes, and posts are hidden from logged-out visitors. Sign in with your REVV
+              account to view full profiles.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <Link
+                to="/login"
+                className="inline-flex items-center justify-center rounded-xl bg-primary px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-primary-foreground transition hover:bg-primary/90"
+              >
+                Sign In to REVV
+              </Link>
+              <Link
+                to="/leaderboard"
+                className="inline-flex items-center justify-center rounded-xl border border-border bg-secondary/50 px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-foreground transition hover:bg-secondary"
+              >
+                Back to Top 5
+              </Link>
+            </div>
+          </div>
+        </main>
+        <SiteFooter />
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-5xl p-4 sm:p-8 space-y-8 animate-fade-in">

@@ -25,7 +25,7 @@ export const Route = createFileRoute("/news")({
       {
         name: "description",
         content:
-          "Official motorcycle news, maintenance checklists, safety protocols, and riding craft from the REVV Garage Desk. Powered by REVV Backend services.",
+          "Fresh motorcycle stories, maintenance checklists, safety tips, and riding guides from the REVV Garage Desk.",
       },
       { property: "og:title", content: "Motorcycle News & Tech Hub — REVV- Web" },
       {
@@ -34,15 +34,15 @@ export const Route = createFileRoute("/news")({
           "Motorcycle maintenance checklists, group ride comms, and riding craft written for two-wheel riders.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://revv.asteralabs.digital/news" },
+      { property: "og:url", content: "https://revv.one/news" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "keywords",
         content:
-          "motorcycle news, bike maintenance, motorcycle touring checklist, rider intercom etiquette, REVV riding companion, asteralabs digital",
+          "motorcycle news, bike maintenance, motorcycle touring checklist, rider intercom etiquette, REVV riding companion, revv.one",
       },
     ],
-    links: [{ rel: "canonical", href: "https://revv.asteralabs.digital/news" }],
+    links: [{ rel: "canonical", href: "https://revv.one/news" }],
   }),
   component: NewsPage,
 });
@@ -51,7 +51,6 @@ export function NewsPage() {
   const [articles, setArticles] = useState<NewsArticle[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [isLiveBackend, setIsLiveBackend] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeArticle, setActiveArticle] = useState<NewsArticle | null>(null);
@@ -62,9 +61,8 @@ export function NewsPage() {
     try {
       const res = await fetchNewsArticles({ page: 1, limit: 30 });
       setArticles(res.articles);
-      setIsLiveBackend(!res.fromFallback);
     } catch (err) {
-      setLoadError(err instanceof Error ? err.message : "Could not load news dispatches.");
+      setLoadError(err instanceof Error ? err.message : "Could not load news stories right now.");
     } finally {
       setLoading(false);
     }
@@ -110,33 +108,19 @@ export function NewsPage() {
 
       <main className="panel flex-1">
         <div className="mx-auto w-full max-w-6xl px-6 pb-24 pt-32">
-          {/* Section Breadcrumb & Status */}
+          {/* Section Breadcrumb & Refresh */}
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="eyebrow-panel">REVV- Web / Garage Desk News</p>
-            <div className="flex items-center gap-2">
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider ${
-                  isLiveBackend
-                    ? "border border-success/30 bg-success/10 text-success"
-                    : "border border-panel-border bg-panel-card text-panel-muted"
-                }`}
-              >
-                <span
-                  className={`size-2 rounded-full ${
-                    isLiveBackend ? "bg-success animate-pulse" : "bg-panel-muted"
-                  }`}
-                />
-                {isLiveBackend ? "Backend Connected" : "Local Sync Mode"}
-              </span>
-              <button
-                onClick={loadArticles}
-                disabled={loading}
-                title="Refresh news from backend"
-                className="flex size-8 items-center justify-center rounded-lg border border-panel-border bg-panel-card text-panel-muted transition-colors hover:text-panel-fg disabled:opacity-50"
-              >
-                <RefreshCw className={`size-3.5 ${loading ? "animate-spin" : ""}`} />
-              </button>
-            </div>
+            <p className="eyebrow-panel">REVV Garage Desk</p>
+            <button
+              type="button"
+              onClick={loadArticles}
+              disabled={loading}
+              title="Refresh stories"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-panel-border bg-panel-card px-3 py-1.5 text-xs font-semibold text-panel-muted transition-colors hover:text-panel-fg disabled:opacity-50"
+            >
+              <RefreshCw className={`size-3.5 ${loading ? "animate-spin" : ""}`} />
+              <span>Refresh</span>
+            </button>
           </div>
 
           {/* Heading */}
@@ -146,8 +130,8 @@ export function NewsPage() {
                 Motorcycle News
               </h1>
               <p className="mt-2 text-lg text-panel-muted">
-                Fresh technical dispatches, maintenance guides, and riding craft from the REVV
-                Garage Desk.
+                Practical maintenance guides, safety tips, and stories from fellow riders at the
+                REVV Garage Desk.
               </p>
             </div>
             <p className="font-mono text-sm uppercase tracking-[0.25em] text-panel-muted">
@@ -201,7 +185,7 @@ export function NewsPage() {
             <div className="mt-16 flex items-center justify-center gap-3 py-20 text-center">
               <RefreshCw className="size-6 animate-spin text-primary" />
               <p className="font-mono text-sm uppercase tracking-widest text-panel-muted">
-                Loading dispatches from REVV Backend…
+                Loading latest rider stories…
               </p>
             </div>
           )}

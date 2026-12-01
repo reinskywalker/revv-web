@@ -580,7 +580,7 @@ export function ClubDetailView({ communityId }: ClubDetailViewProps) {
                   </h1>
                   {community.slug && (
                     <p className="mt-0.5 font-mono text-xs text-primary/90">
-                      revv.app/clubs/{community.slug}
+                      revv.one/clubs/{community.slug}
                     </p>
                   )}
                 </div>
