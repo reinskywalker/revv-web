@@ -46,6 +46,14 @@ export function resolveMediaUrl(path?: string | null): string | null {
     return trimmed;
   }
   if (
+    trimmed.startsWith("/assets/") ||
+    trimmed.startsWith("/frames/") ||
+    trimmed.startsWith("/badges/") ||
+    trimmed.startsWith("/images/")
+  ) {
+    return trimmed;
+  }
+  if (
     trimmed.toLowerCase().startsWith("data:") ||
     trimmed.toLowerCase().startsWith("javascript:")
   ) {

@@ -167,10 +167,9 @@ export function JakartaRouteLiveMap() {
     for (let tx = minTileX; tx <= maxTileX; tx++) {
       const wrappedX = ((tx % maxTile) + maxTile) % maxTile;
       for (let ty = minTileY; ty <= maxTileY; ty++) {
-        const sub = ["a", "b", "c", "d"][(wrappedX + ty) % 4];
         result.push({
           key: `${zoom}-${tx}-${ty}`,
-          url: `https://${sub}.basemaps.cartocdn.com/dark_all/${zoom}/${wrappedX}/${ty}.png`,
+          url: `https://tile.openstreetmap.org/${zoom}/${wrappedX}/${ty}.png`,
           left: tx * TILE_SIZE - centerWorld.x + halfW,
           top: ty * TILE_SIZE - centerWorld.y + halfH,
         });
@@ -238,8 +237,13 @@ export function JakartaRouteLiveMap() {
       className="relative aspect-4/3 w-full cursor-grab select-none overflow-hidden rounded-2xl border border-border bg-[#0F131B] shadow-2xl active:cursor-grabbing touch-none"
       aria-label="Live motorcycle route map from KFC Kemayoran to Senayan City"
     >
-      {/* Real Dark Map Tiles (lazy loaded, zero WebGL overhead) */}
-      <div className="pointer-events-none absolute inset-0">
+      {/* Real Dark Map Tiles via OpenStreetMap + CSS night filter (no API key, zero WebGL overhead) */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          filter: "invert(1) hue-rotate(180deg) brightness(0.88) contrast(1.06) saturate(0.45)",
+        }}
+      >
         {tiles.map((tile) => (
           <img
             key={tile.key}
@@ -368,9 +372,9 @@ export function JakartaRouteLiveMap() {
         </div>
       </div>
 
-      {/* OSM / CARTO attribution (compact) */}
+      {/* OSM attribution (compact) */}
       <span className="pointer-events-none absolute top-3 left-3 z-10 rounded bg-black/55 px-1.5 py-0.5 font-mono text-[9px] text-white/60">
-        © OpenStreetMap · © CARTO
+        © OpenStreetMap
       </span>
     </div>
   );
