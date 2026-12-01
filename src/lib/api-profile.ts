@@ -1,5 +1,6 @@
 import { AuthApiError, authRequest, getApiBaseUrl, getSavedSession } from "./api-core";
 import type {
+  AuthTokens,
   FriendRequestItem,
   FriendUserItem,
   PublicProfileGarageItem,
@@ -154,7 +155,53 @@ export async function searchRiders(query: string): Promise<SocialRiderSearchResu
 }
 
 export function getGoogleOAuthUrl(): string {
-  return `${getApiBaseUrl()}/auth/google`;
+  const origin =
+    typeof window !== "undefined"
+      ? `&redirect_origin=${encodeURIComponent(window.location.origin)}`
+      : "";
+  return `${getApiBaseUrl()}/auth/google?platform=web${origin}`;
+}
+
+export async function exchangeGoogleAuthCode(code: string): Promise<AuthTokens> {
+  const cleanCode = code.trim();
+  if (!cleanCode) {
+    throw new AuthApiError("Missing Google sign-in code.", 400);
+  }
+  const res = await fetch(`${getApiBaseUrl()}/auth/google/exchange`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({ code: cleanCode }),
+  });
+
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    const msg = body?.meta?.message || body?.message || "Google sign-in failed or expired.";
+    throw new AuthApiError(msg, res.status);
+  }
+
+  const data = body?.data ?? body ?? {};
+  const accessToken = data.access_token || data.accessToken || "";
+  const refreshToken = data.refresh_token || data.refreshToken || "";
+  if (!accessToken) {
+    throw new AuthApiError("Invalid token response from Google sign-in.", 500);
+  }
+
+  const tokens: AuthTokens = {
+    access_token: accessToken,
+    refresh_token: refreshToken,
+    token_type: data.token_type || "Bearer",
+    expires_in: Number(data.expires_in) || 900,
+  };
+
+  if (typeof window !== "undefined") {
+    localStorage.setItem("revv_access_token", tokens.access_token);
+    localStorage.setItem("revv_refresh_token", tokens.refresh_token || "");
+  }
+
+  return tokens;
 }
 
 export async function deleteProfileAvatar(): Promise<void> {

@@ -19,6 +19,7 @@ import { Wordmark } from "@/components/revv/wordmark";
 import {
   AuthApiError,
   checkUrlForAuthTokens,
+  exchangeGoogleAuthCode,
   fetchMyProfile,
   fetchSystemHealth,
   getGoogleOAuthUrl,
@@ -88,12 +89,61 @@ function LoginPage() {
       setErrorMessage(
         "System is currently under maintenance. Only administrators can sign in at this time.",
       );
+    } else if (errParam === "account_not_found_google") {
+      setIsAccountNotFound(true);
+      setErrorMessage(
+        "No REVV rider account is linked to that Google account yet. Create your rider account in the REVV mobile app first.",
+      );
     } else if (errParam === "oauth_failed" || errParam === "access_denied") {
       setErrorMessage("OAuth sign-in was cancelled or denied. Please try again.");
     } else if (errParam === "session_expired") {
       setErrorMessage("Your session expired. Please sign in again.");
     } else if (errParam) {
       setErrorMessage("Sign-in could not be completed. Please try again.");
+    }
+
+    const googleCode = searchParams.get("google_code");
+    if (googleCode) {
+      window.history.replaceState({}, "", "/login");
+      setIsLoading(true);
+      setStep("verifying");
+      void (async () => {
+        try {
+          const tokens = await exchangeGoogleAuthCode(googleCode);
+          const [health, prof] = await Promise.all([
+            fetchSystemHealth().catch(() => null),
+            fetchMyProfile(),
+          ]);
+
+          if (health?.maintenance && !isAdminRole(prof.role)) {
+            logout();
+            setStep("identifier");
+            setErrorMessage(
+              health.message ||
+                "REVV is currently undergoing scheduled maintenance. Administrator access only.",
+            );
+            return;
+          }
+
+          await login(tokens, prof.username || undefined);
+          if (prof.username) {
+            navigate({ to: "/id/$username", params: { username: prof.username } });
+          } else {
+            navigate({ to: "/" });
+          }
+        } catch (err) {
+          logout();
+          setStep("identifier");
+          setErrorMessage(
+            err instanceof Error
+              ? err.message
+              : "Failed to complete Google sign-in. Please try again.",
+          );
+        } finally {
+          setIsLoading(false);
+        }
+      })();
+      return;
     }
 
     const oauthSession = checkUrlForAuthTokens();
