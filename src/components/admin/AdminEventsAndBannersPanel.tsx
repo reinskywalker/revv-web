@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Calendar, Image as ImageIcon, Plus, RefreshCw, Save, Trash2 } from "lucide-react";
+import { Calendar, Image as ImageIcon, Plus, RefreshCw, Save, Trash2, X } from "lucide-react";
 import { ConfirmDialog } from "@/components/revv/ConfirmDialog";
 import {
   deleteAdminPromoBanner,
@@ -191,9 +191,9 @@ export function AdminRevvEventsPanel({ onNotice }: { onNotice?: (msg: string) =>
 
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 lg:col-span-7">
-          <div className="overflow-x-auto rounded-xl border border-border/80 bg-card">
+          <div className="max-h-[540px] overflow-auto rounded-xl border border-border/80 bg-card">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-border/70 bg-secondary/30 font-mono uppercase text-muted-foreground">
+              <thead className="sticky top-0 z-10 border-b border-border/70 bg-card/95 backdrop-blur uppercase text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">Event</th>
                   <th className="px-4 py-3">Window</th>
@@ -547,7 +547,7 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
       )}
 
       <div className="grid gap-5 lg:grid-cols-12">
-        <div className="space-y-3 lg:col-span-7">
+        <div className="max-h-[580px] space-y-3 overflow-y-auto pr-1 lg:col-span-7">
           {banners.map((b) => (
             <div
               key={b.id}
@@ -641,11 +641,52 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
               className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
             />
             {imageUrl.startsWith("http") && (
-              <img
-                src={imageUrl}
-                alt="Preview"
-                className="mt-2 max-h-36 w-full rounded-lg border border-border object-cover"
-              />
+              <div className="mt-3">
+                <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-muted-foreground">
+                  <span>Live Mobile Banner Preview (1:1)</span>
+                  <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px]">
+                    {displayMode}
+                  </span>
+                </div>
+                <div className="mx-auto w-full max-w-[340px] overflow-hidden rounded-[24px] border border-white/15 bg-[#0E1117] shadow-2xl">
+                  <div className="relative min-h-[200px] w-full overflow-hidden">
+                    <img
+                      src={imageUrl}
+                      alt={title || "Mobile Banner Preview"}
+                      className="block max-h-[360px] min-h-[200px] w-full object-cover"
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background:
+                          title.trim().length > 0
+                            ? "linear-gradient(to bottom, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0) 36%, rgba(0,0,0,0.58) 72%, rgba(0,0,0,0.92) 100%)"
+                            : "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.32) 100%)",
+                      }}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full border border-white/25 bg-black/55 text-white backdrop-blur-sm"
+                    >
+                      <X className="size-4" />
+                    </div>
+                    {(title.trim().length > 0 || actionUrl.trim().length > 0) && (
+                      <div className="absolute inset-x-0 bottom-0 px-5 pb-4 pt-7 text-left">
+                        {title.trim().length > 0 && (
+                          <p className="text-base font-black leading-snug tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
+                            {title}
+                          </p>
+                        )}
+                        {actionUrl.trim().length > 0 && (
+                          <span className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-[#E50914] px-3 py-1 text-[11px] font-extrabold text-white">
+                            Explore →
+                          </span>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
             )}
           </div>
 

@@ -355,7 +355,7 @@ export function AdminCosmeticsPanel() {
       {subView !== "pricing" ? (
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Catalog list */}
-          <div className="min-w-0 space-y-3 lg:col-span-7">
+          <div className="max-h-[640px] min-w-0 space-y-3 overflow-y-auto overscroll-contain pr-1 lg:col-span-7">
             {(subView === "frames" ? (cosmetics?.frames ?? []) : (cosmetics?.badges ?? [])).map(
               (item) => {
                 const sourceLabel =
@@ -694,9 +694,9 @@ export function AdminCosmeticsPanel() {
             ))}
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-border/80 bg-card">
+          <div className="max-h-[540px] overflow-auto overscroll-contain rounded-xl border border-border/80 bg-card">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-border/70 bg-secondary/40 font-mono text-xs uppercase text-muted-foreground">
+              <thead className="sticky top-0 z-10 border-b border-border/70 bg-card/95 backdrop-blur text-xs font-semibold uppercase text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">Plan Key</th>
                   <th className="px-4 py-3">Tier / Period</th>

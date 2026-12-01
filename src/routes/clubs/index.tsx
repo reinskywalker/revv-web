@@ -248,7 +248,8 @@ function ClubsDirectoryPage() {
             </p>
           </div>
         ) : (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 max-h-[680px] overflow-y-auto overscroll-contain pr-1">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {clubs.map((club) => {
               const isPrivate = (club.visibility || "public").toLowerCase() === "private";
               const st = normalizeStatus(club.my_status);
@@ -311,6 +312,7 @@ function ClubsDirectoryPage() {
                 </Link>
               );
             })}
+            </div>
           </div>
         )}
       </main>

@@ -293,7 +293,8 @@ function RidesHubPage() {
               No communities match your filter.
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="max-h-[640px] overflow-y-auto overscroll-contain pr-1">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {communities.map((club) => {
                 const st = (club.my_status || "").trim().toLowerCase();
                 const isMember = st === "approved" || st === "active" || st === "joined";
@@ -363,6 +364,7 @@ function RidesHubPage() {
                   </article>
                 );
               })}
+              </div>
             </div>
           )}
         </section>

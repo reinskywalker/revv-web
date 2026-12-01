@@ -382,10 +382,10 @@ function AdminAnalyticsPage() {
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="max-h-[540px] overflow-auto overscroll-contain">
               <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-border bg-secondary/40 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                <thead className="sticky top-0 z-10 bg-card/95 backdrop-blur">
+                  <tr className="border-b border-border text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                     <th className="py-3 px-4">Rider</th>
                     <th className="py-3 px-4">Last Active</th>
                     <th className="py-3 px-4">Last Login</th>

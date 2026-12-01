@@ -252,9 +252,9 @@ export function AdminUsersTablePanel({
         </div>
       </div>
 
-      <div className="hud-card overflow-x-auto">
+      <div className="hud-card max-h-[560px] overflow-auto overscroll-contain">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-border/70 bg-secondary/30 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <thead className="sticky top-0 z-10 border-b border-border/70 bg-card/95 backdrop-blur text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             <tr>
               <th className="px-4 py-3">Rider</th>
               <th className="px-3 py-3">Contact</th>

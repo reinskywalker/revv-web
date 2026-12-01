@@ -810,7 +810,7 @@ function AdminPage() {
                     No push notifications sent yet.
                   </div>
                 ) : (
-                  <div className="space-y-2">
+                  <div className="max-h-[460px] space-y-2 overflow-y-auto overscroll-contain pr-1">
                     {adminBroadcasts.map((b) => (
                       <div
                         key={b.id}
@@ -999,9 +999,9 @@ function AdminPage() {
                   </div>
 
                   {/* Simulated Mobile Screen */}
-                  <div className="mx-auto w-full max-w-xs rounded-[28px] border-2 border-border/80 bg-slate-950 text-slate-100 p-5 shadow-2xl space-y-6 text-center my-auto">
+                  <div className="mx-auto w-full max-w-xs rounded-[28px] border-2 border-slate-700 bg-slate-950 text-slate-100 p-5 shadow-2xl space-y-6 text-center my-auto">
                     {/* Status Bar */}
-                    <div className="flex items-center justify-between text-xs text-foreground/75 px-1">
+                    <div className="flex items-center justify-between text-xs text-slate-300 px-1">
                       <span>09:41</span>
                       <div className="flex items-center gap-1">
                         <span>5G</span>
@@ -1014,7 +1014,7 @@ function AdminPage() {
                       <span className="font-display font-black tracking-widest text-lg text-primary">
                         REVV
                       </span>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-foreground/80">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                         Digital Cockpit
                       </p>
                     </div>
@@ -1039,7 +1039,7 @@ function AdminPage() {
                       <h5 className="font-display text-sm font-black uppercase tracking-tight text-white">
                         {statusTitle.trim() || "Under Scheduled Maintenance"}
                       </h5>
-                      <p className="text-sm leading-relaxed text-foreground/90 line-clamp-4">
+                      <p className="text-sm leading-relaxed text-slate-200 line-clamp-4">
                         {statusMessage.trim() ||
                           "We are performing scheduled maintenance and performance upgrades on REVV servers."}
                       </p>
@@ -1047,10 +1047,10 @@ function AdminPage() {
 
                     {/* Simulated Action Buttons */}
                     <div className="space-y-2 pt-2">
-                      <div className="rounded-xl bg-primary/20 border border-primary/50 py-2.5 text-center text-xs font-bold text-primary font-mono uppercase">
+                      <div className="rounded-xl bg-primary/20 border border-primary/50 py-2.5 text-center text-xs font-bold text-primary uppercase">
                         Refresh Status
                       </div>
-                      <div className="rounded-xl border border-border/40 py-2 text-center text-xs text-foreground/75">
+                      <div className="rounded-xl border border-slate-700 py-2 text-center text-xs text-slate-300">
                         Administrator Access
                       </div>
                     </div>

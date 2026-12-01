@@ -390,14 +390,14 @@ export function AdminSubscriptionsPanel({
       </div>
 
       {/* Subscriptions Ledger Table */}
-      <div className="hud-card overflow-x-auto">
+      <div className="hud-card max-h-[540px] overflow-auto overscroll-contain">
         {loading ? (
           <div className="flex items-center justify-center py-16">
             <Loader2 className="size-6 animate-spin text-primary" />
           </div>
         ) : (
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-border/70 bg-secondary/20 text-xs font-semibold uppercase tracking-wide text-foreground/80">
+            <thead className="sticky top-0 z-10 border-b border-border/70 bg-card/95 backdrop-blur text-xs font-semibold uppercase tracking-wide text-foreground/90">
               <tr>
                 <th className="px-4 py-3">Rider</th>
                 <th className="px-4 py-3">Tier &amp; Period</th>

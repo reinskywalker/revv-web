@@ -362,9 +362,9 @@ export function AdminOverviewAnalyticsPanel({
                   </select>
                 </div>
 
-                <div className="overflow-x-auto">
+                <div className="max-h-[460px] overflow-auto overscroll-contain">
                   <table className="w-full text-left text-xs">
-                    <thead className="border-b border-border/70 text-xs font-semibold uppercase tracking-wide text-foreground/80">
+                    <thead className="sticky top-0 z-10 border-b border-border/70 bg-card/95 backdrop-blur text-xs font-semibold uppercase tracking-wide text-foreground/90">
                       <tr>
                         <th className="py-2.5 pr-3">Rider</th>
                         <th className="py-2.5 px-3">Last Active</th>

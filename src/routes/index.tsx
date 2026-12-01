@@ -553,7 +553,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
               </p>
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="max-h-[760px] space-y-4 overflow-y-auto overscroll-contain pr-1">
               {posts.map((post) => {
                 const bikeBadge = post.motorcycle_label || post.bike_label;
                 const postImageSrc = resolveMediaUrl(post.image_url);
