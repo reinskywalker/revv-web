@@ -45,6 +45,7 @@ export interface AdminPlanPriceItem {
   is_paid: boolean;
   is_active: boolean;
   sort_order: number;
+  limits_json?: Record<string, unknown>;
 }
 
 export interface AdminRegionalRuleItem {
@@ -116,14 +117,132 @@ export async function updateAdminPlanPrice(
   payload: {
     base_price_usd_cents: number;
     idr_override_amount?: number | null | undefined;
+    tier_code?: string | undefined;
+    brand_name?: string | undefined;
     label?: string | undefined;
     tagline?: string | undefined;
+    limits_json?: Record<string, unknown> | undefined;
     is_active?: boolean | undefined;
   },
 ): Promise<void> {
   await authRequest(`/admin/pricing/plans/${encodeURIComponent(planKey)}`, {
     method: "PUT",
     body: JSON.stringify(payload),
+  });
+}
+
+export type RevvEventTypeEnum =
+  | "REVV_CLOSED_BETA"
+  | "REVV_OPEN_BETA"
+  | "REVV_RALLY_EVENT"
+  | "REVV_SEASON_EVENT"
+  | "REVV_COMMUNITY_EVENT";
+
+export interface AdminRevvEventItem {
+  id: string;
+  event_type: RevvEventTypeEnum;
+  title: string;
+  description: string;
+  start_date: string;
+  end_date: string;
+  grant_frame_code?: string | null;
+  grant_badge_code?: string | null;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AdminUpsertRevvEventPayload {
+  event_type: RevvEventTypeEnum;
+  title: string;
+  description?: string;
+  start_date: string;
+  end_date: string;
+  grant_frame_code?: string | null;
+  grant_badge_code?: string | null;
+  is_active?: boolean;
+}
+
+export async function fetchAdminRevvEvents(): Promise<AdminRevvEventItem[]> {
+  return authRequest<AdminRevvEventItem[]>("/admin/events");
+}
+
+export async function saveAdminRevvEvent(
+  payload: AdminUpsertRevvEventPayload,
+  existingId?: string,
+): Promise<AdminRevvEventItem> {
+  if (existingId) {
+    return authRequest<AdminRevvEventItem>(`/admin/events/${encodeURIComponent(existingId)}`, {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    });
+  }
+  return authRequest<AdminRevvEventItem>("/admin/events", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deleteAdminRevvEvent(id: string): Promise<void> {
+  await authRequest(`/admin/events/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+  });
+}
+
+export type BannerDisplayModeEnum = "RECURRING" | "PERIODIC" | "ONCE";
+
+export interface AdminPromoBannerItem {
+  id: string;
+  title: string;
+  image_url: string;
+  action_url?: string | null;
+  display_mode: BannerDisplayModeEnum;
+  periodic_min_opens: number;
+  periodic_max_opens: number;
+  priority: number;
+  starts_at?: string | null;
+  ends_at?: string | null;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AdminUpsertPromoBannerPayload {
+  title: string;
+  image_url: string;
+  action_url?: string | null;
+  display_mode: BannerDisplayModeEnum;
+  periodic_min_opens?: number;
+  periodic_max_opens?: number;
+  priority?: number;
+  starts_at?: string | null;
+  ends_at?: string | null;
+  is_active?: boolean;
+}
+
+export async function fetchAdminPromoBanners(): Promise<AdminPromoBannerItem[]> {
+  return authRequest<AdminPromoBannerItem[]>("/admin/banners");
+}
+
+export async function saveAdminPromoBanner(
+  payload: AdminUpsertPromoBannerPayload,
+  existingId?: string,
+): Promise<AdminPromoBannerItem> {
+  if (existingId) {
+    return authRequest<AdminPromoBannerItem>(`/admin/banners/${encodeURIComponent(existingId)}`, {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    });
+  }
+  return authRequest<AdminPromoBannerItem>("/admin/banners", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deleteAdminPromoBanner(id: string): Promise<void> {
+  await authRequest(`/admin/banners/${encodeURIComponent(id)}`, {
+    method: "DELETE",
   });
 }
 

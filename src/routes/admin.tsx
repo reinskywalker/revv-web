@@ -31,6 +31,10 @@ import { RequireRole } from "@/components/revv/RequireRole";
 import { RichTextEditor } from "@/components/revv/RichTextEditor";
 import { AdminOverviewAnalyticsPanel } from "@/components/admin/AdminOverviewAnalyticsPanel";
 import { AdminCosmeticsPanel } from "@/components/admin/AdminCosmeticsPanel";
+import {
+  AdminRevvEventsPanel,
+  AdminTopBannersPanel,
+} from "@/components/admin/AdminEventsAndBannersPanel";
 import { AdminSubscriptionsPanel } from "@/components/admin/AdminSubscriptionsPanel";
 import { AdminUsersTablePanel } from "@/components/admin/AdminUsersTablePanel";
 import { AdminMasterDataPanel, type MasterSubTab } from "@/components/admin/AdminMasterDataPanel";
@@ -112,6 +116,8 @@ type AdminSubTab =
   | "users"
   | "subscriptions"
   | "cosmetics"
+  | "events"
+  | "banners"
   | "master"
   | "news"
   | "broadcast"
@@ -186,6 +192,8 @@ function AdminPage() {
       searchTab === "users" ||
       searchTab === "subscriptions" ||
       searchTab === "cosmetics" ||
+      searchTab === "events" ||
+      searchTab === "banners" ||
       searchTab === "master" ||
       searchTab === "news" ||
       searchTab === "broadcast" ||
@@ -452,6 +460,16 @@ function AdminPage() {
 
           {/* TAB 2C: DB LOTTIE COSMETICS & LIVE PRICING */}
           {isSuperuser && activeSubTab === "cosmetics" && <AdminCosmeticsPanel />}
+
+          {/* TAB: REVV GLOBAL EVENTS */}
+          {isSuperuser && activeSubTab === "events" && (
+            <AdminRevvEventsPanel onNotice={setNotice} />
+          )}
+
+          {/* TAB: DYNAMIC TOP BANNERS */}
+          {isSuperuser && activeSubTab === "banners" && (
+            <AdminTopBannersPanel onNotice={setNotice} />
+          )}
 
           {/* TAB 3: MASTER DATA SUB-SUBMENUS */}
           {isSuperuser && activeSubTab === "master" && (

@@ -78,6 +78,59 @@ export function AdminCosmeticsPanel() {
   const [riderList, setRiderList] = useState<AdminUserItem[]>([]);
   const [riderQuery, setRiderQuery] = useState("");
   const [grantAutoEquip, setGrantAutoEquip] = useState(true);
+
+  // Plan Details + Entitlement Limits Modal editor
+  const [editingPlan, setEditingPlan] = useState<AdminPlanPriceItem | null>(null);
+  const [planTierCode, setPlanTierCode] = useState("street");
+  const [planBrandName, setPlanBrandName] = useState("");
+  const [planLabel, setPlanLabel] = useState("");
+  const [planTagline, setPlanTagline] = useState("");
+  const [planUsdCents, setPlanUsdCents] = useState("0");
+  const [planIdrOverride, setPlanIdrOverride] = useState("");
+  const [planIsActive, setPlanIsActive] = useState(true);
+  const [planLimits, setPlanLimits] = useState<Record<string, unknown>>({});
+  const [savingPlanModal, setSavingPlanModal] = useState(false);
+
+  const openPlanEditor = (p: AdminPlanPriceItem) => {
+    setEditingPlan(p);
+    setPlanTierCode(p.tier_code);
+    setPlanBrandName(p.brand_name);
+    setPlanLabel(p.label);
+    setPlanTagline(p.tagline);
+    setPlanUsdCents(String(p.base_price_usd_cents));
+    setPlanIdrOverride(p.idr_override_amount != null ? String(p.idr_override_amount) : "");
+    setPlanIsActive(p.is_active);
+    setPlanLimits({ ...(p.limits_json ?? {}) });
+  };
+
+  const handleSavePlanModal = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingPlan) return;
+    setSavingPlanModal(true);
+    setError(null);
+    setNotice(null);
+    try {
+      await updateAdminPlanPrice(editingPlan.plan_key, {
+        tier_code: planTierCode,
+        brand_name: planBrandName.trim() || undefined,
+        label: planLabel.trim() || undefined,
+        tagline: planTagline.trim() || undefined,
+        base_price_usd_cents: Math.max(0, Number(planUsdCents) || 0),
+        idr_override_amount: planIdrOverride.trim()
+          ? Math.max(0, Number(planIdrOverride) || 0)
+          : null,
+        is_active: planIsActive,
+        limits_json: planLimits,
+      });
+      setNotice(`Updated plan "${editingPlan.plan_key}" pricing & entitlement limits in PostgreSQL.`);
+      setEditingPlan(null);
+      await loadAll();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to save plan limits");
+    } finally {
+      setSavingPlanModal(false);
+    }
+  };
   const [grantBusyUserId, setGrantBusyUserId] = useState<string | null>(null);
   const [grantError, setGrantError] = useState<string | null>(null);
 
@@ -710,14 +763,23 @@ export function AdminCosmeticsPanel() {
                         />
                       </td>
                       <td className="px-4 py-3 text-right">
-                        <button
-                          type="button"
-                          onClick={() => void handleSavePlanPrice(p.plan_key)}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground hover:bg-primary/90"
-                        >
-                          <Save className="size-3.5" />
-                          Save
-                        </button>
+                        <div className="inline-flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => openPlanEditor(p)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-border bg-secondary/40 px-2.5 py-1.5 text-xs font-semibold hover:bg-secondary"
+                          >
+                            Limits &amp; Details
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void handleSavePlanPrice(p.plan_key)}
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground hover:bg-primary/90"
+                          >
+                            <Save className="size-3.5" />
+                            Save
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );
@@ -732,6 +794,184 @@ export function AdminCosmeticsPanel() {
           </p>
         </div>
       )}
+
+      <ModalShell
+        open={Boolean(editingPlan)}
+        onClose={() => setEditingPlan(null)}
+        title={`Edit Plan & Entitlement Limits — ${editingPlan?.plan_key ?? ""}`}
+        subtitle="Changes apply immediately in PostgreSQL for both Mobile & Web."
+        maxWidthClass="max-w-2xl"
+      >
+        <form onSubmit={(e) => void handleSavePlanModal(e)} className="space-y-4">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                Tier Enum
+              </label>
+              <select
+                value={planTierCode}
+                onChange={(e) => setPlanTierCode(e.target.value)}
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+              >
+                <option value="rookie">rookie (Free / Ignition)</option>
+                <option value="street">street (Throttle / Pass)</option>
+                <option value="apex">apex (Apex)</option>
+                <option value="grand_tourer">grand_tourer (Grand Tourer)</option>
+                <option value="booster_item">booster_item (Club Booster)</option>
+              </select>
+            </div>
+            <div>
+              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                Plan Name (Brand)
+              </label>
+              <input
+                value={planBrandName}
+                onChange={(e) => setPlanBrandName(e.target.value)}
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
+              />
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                Label
+              </label>
+              <input
+                value={planLabel}
+                onChange={(e) => setPlanLabel(e.target.value)}
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                  USD Cents
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={planUsdCents}
+                  onChange={(e) => setPlanUsdCents(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                  IDR Override
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={planIdrOverride}
+                  onChange={(e) => setPlanIdrOverride(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              Description / Tagline
+            </label>
+            <textarea
+              rows={2}
+              value={planTagline}
+              onChange={(e) => setPlanTagline(e.target.value)}
+              className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
+            />
+          </div>
+
+          <div className="rounded-xl border border-border/80 bg-secondary/20 p-3.5">
+            <div className="mb-2.5 font-mono text-[11px] font-bold uppercase text-primary">
+              Entitlement Limits (limits_json · -1 = Unlimited)
+            </div>
+            <div className="grid gap-2.5 sm:grid-cols-3">
+              {[
+                { key: "garage_bikes", label: "Garage Bikes" },
+                { key: "saved_routes", label: "Saved Routes" },
+                { key: "saved_places", label: "Saved Places (-1=∞)" },
+                { key: "hosted_voice_riders", label: "Voice Riders" },
+                { key: "radar_radius_km", label: "Radar Radius (km)" },
+                { key: "daily_traffic_routes", label: "Daily Google Routes" },
+                { key: "revv_play_max_res", label: "REVV.PLAY Max Res" },
+                { key: "revv_play_mix_monthly_limit", label: "Mix/Mo (-1=∞)" },
+                { key: "analytics_days", label: "Analytics Days" },
+                { key: "ride_log_days", label: "Ride Log Days" },
+              ].map((field) => (
+                <div key={field.key}>
+                  <label className="mb-0.5 block font-mono text-[10px] text-muted-foreground">
+                    {field.label}
+                  </label>
+                  <input
+                    type="number"
+                    value={String(planLimits[field.key] ?? 0)}
+                    onChange={(e) =>
+                      setPlanLimits((prev) => ({
+                        ...prev,
+                        [field.key]: Number(e.target.value),
+                      }))
+                    }
+                    className="w-full rounded border border-border bg-card px-2 py-1.5 font-mono text-xs"
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 flex flex-wrap gap-4">
+              {[
+                { key: "has_google_traffic_nav", label: "Google Traffic Nav" },
+                { key: "left_behind_alert", label: "Left-Behind Smart Alert" },
+                { key: "maintenance_all_bikes", label: "Maintenance All Bikes" },
+                { key: "radar_stealth_mode", label: "Radar Stealth Mode" },
+                { key: "radar_brand_filter", label: "Radar Brand Filter" },
+              ].map((toggle) => (
+                <label key={toggle.key} className="flex items-center gap-1.5 text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(planLimits[toggle.key])}
+                    onChange={(e) =>
+                      setPlanLimits((prev) => ({
+                        ...prev,
+                        [toggle.key]: e.target.checked,
+                      }))
+                    }
+                  />
+                  {toggle.label}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between pt-2">
+            <label className="flex items-center gap-2 text-xs font-semibold">
+              <input
+                type="checkbox"
+                checked={planIsActive}
+                onChange={(e) => setPlanIsActive(e.target.checked)}
+              />
+              Plan Active
+            </label>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setEditingPlan(null)}
+                className="rounded-lg border border-border px-4 py-2 text-xs font-semibold"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={savingPlanModal}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground"
+              >
+                <Save className="size-3.5" />
+                {savingPlanModal ? "Saving..." : "Save Plan & Limits"}
+              </button>
+            </div>
+          </div>
+        </form>
+      </ModalShell>
 
       <ConfirmDialog
         open={Boolean(confirmArchive)}
