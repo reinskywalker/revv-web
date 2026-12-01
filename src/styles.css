@@ -344,6 +344,14 @@ kbd,
   animation: revv-frame-float 2.6s ease-in-out infinite;
 }
 
+.revv-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.revv-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Shared article typography used identically in /news and the WYSIWYG CMS Editor */
 .revv-rich-html {
   font-family: var(--font-sans);

@@ -10,6 +10,7 @@ import {
   MessageSquare,
   Navigation,
   Newspaper,
+  Play,
   Radar,
   Radio,
   Search,
@@ -26,7 +27,8 @@ import {
 import { ConfirmDialog } from "@/components/revv/ConfirmDialog";
 import { RevvAvatar, VerifiedCheckBadge } from "@/components/revv/RevvAvatar";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
-import { FeedPhone, NavPhone, ProfilePhone } from "@/components/revv/phone-mockups";
+import { CockpitShowcaseSection } from "@/components/revv/phone-mockups";
+import { LANDING_COPY, type CapabilityCardCopy } from "@/components/revv/cockpit-showcase-i18n";
 import { Wordmark } from "@/components/revv/wordmark";
 import heroRiders from "@/assets/hero-riders.webp";
 import bikeDetail from "@/assets/bike-detail.jpg";
@@ -55,6 +57,7 @@ import {
   type SocialRiderSearchResult,
 } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
+import { useI18n } from "@/lib/i18n";
 import { formatRelativeTime } from "@/lib/date";
 import { cn } from "@/lib/utils";
 
@@ -1061,46 +1064,30 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
 }
 
 /* ==========================================================================
-   PUBLIC MARKETING LANDING PAGE (UNAUTHENTICATED)
+   PUBLIC MARKETING LANDING PAGE (UNAUTHENTICATED — 4-LANGUAGE EN / ID / JA / DE)
    ========================================================================== */
 
-const pillars = [
-  {
-    number: "01",
-    title: "Ride Together",
-    body: "Start rides, drop routes, and keep the whole crew in one channel — from the first meet-up point to the last stop.",
-  },
-  {
-    number: "02",
-    title: "Navigate",
-    body: "Turn-by-turn guidance built for two wheels. Pause when you stop for coffee, resume without splitting your stats into multiple trips.",
-  },
-  {
-    number: "03",
-    title: "Belong",
-    body: "Find real motorcycle clubs, join riding events, and talk shop in threads and channels with riders near you.",
-  },
-];
-
-const features = [
-  {
-    icon: Newspaper,
-    title: "Rider Feed",
-    body: "Post your machine, your route, your stories. Cheer the crew in the comments and catch every new post.",
-  },
-  {
-    icon: Users,
-    title: "Communities & Events",
-    body: "Join or start real motorcycle clubs, discuss in threads, chat in channels, and coordinate riding events.",
-  },
-  {
-    icon: MessageSquare,
-    title: "Group Chat",
-    body: "One place for the crew — plan the ride, share the road, settle where to eat.",
-  },
-];
+function capabilityIcon(key: CapabilityCardCopy["key"]) {
+  switch (key) {
+    case "intercom":
+      return Radio;
+    case "navigation":
+      return Navigation;
+    case "replay":
+      return Play;
+    case "radar":
+      return Radar;
+    case "garage":
+      return Wrench;
+    case "community":
+      return Users;
+  }
+}
 
 function MarketingLandingPage() {
+  const { locale } = useI18n();
+  const copy = LANDING_COPY[locale] ?? LANDING_COPY.en;
+
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
@@ -1140,19 +1127,19 @@ function MarketingLandingPage() {
         />
         <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-6 pb-14 pt-28">
           <div className="flex flex-col items-center pt-[12vh] text-center">
-            {/* Closed Beta / Coming Soon indicator */}
+            {/* Open Beta indicator */}
             <div className="inline-flex items-center gap-2.5 rounded-full border border-primary/50 bg-background/80 px-4 py-1.5 backdrop-blur-sm shadow-lg">
               <span className="flex size-2 rounded-full bg-primary animate-pulse" />
               <span className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-primary">
-                COMING SOON
+                {copy.heroBadgeLabel}
               </span>
               <span className="text-border">|</span>
               <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                Currently in closed beta testing phase
+                {copy.heroBadgeSub}
               </span>
             </div>
 
-            <p className="eyebrow mt-6">Friendly Neighborhood Riding Companion</p>
+            <p className="eyebrow mt-6">{copy.heroEyebrow}</p>
             <Wordmark className="mt-6 text-[clamp(4rem,16vw,11rem)] leading-none" />
           </div>
           <div className="mt-16 max-w-2xl">
@@ -1161,21 +1148,20 @@ function MarketingLandingPage() {
               <span className="h-1 flex-1 rounded-full bg-border" />
               <span className="h-1 flex-1 rounded-full bg-border" />
             </div>
-            <p className="eyebrow mt-5 text-primary">01 / 03 · Ride Together</p>
+            <p className="eyebrow mt-5 text-primary">{copy.heroStep}</p>
             <h1 className="display-heading mt-4 text-[clamp(2.5rem,6vw,4.5rem)]">
-              Every road has a story.
+              {copy.heroTitle}
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground/85">
-              Start rides, share routes, and stay connected with crews around Jakarta — and wherever
-              the road takes you next.
+              {copy.heroSubtitle}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/login" className="btn-primary">
-                Open Rider Cockpit
+                {copy.heroCtaPrimary}
                 <ArrowRight className="size-5" />
               </Link>
               <Link to="/leaderboard" className="btn-ghost">
-                Leaderboard
+                {copy.heroCtaSecondary}
               </Link>
             </div>
           </div>
@@ -1185,7 +1171,7 @@ function MarketingLandingPage() {
       {/* Pillars — editorial three-column grid */}
       <section className="border-t border-border bg-background">
         <div className="mx-auto grid w-full max-w-6xl divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
-          {pillars.map((pillar) => (
+          {copy.pillars.map((pillar) => (
             <div key={pillar.number} className="flex flex-col justify-between p-9 md:p-12">
               <div>
                 <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary">
@@ -1203,25 +1189,67 @@ function MarketingLandingPage() {
         </div>
       </section>
 
+      {/* Interactive Mobile Cockpit Showcase — 1:1 Flutter Replica (@reinskywalker) */}
+      <CockpitShowcaseSection />
+
+      {/* Everything REVV Can Do — Friendly UX Feature Overview */}
+      <section className="border-t border-border bg-background">
+        <div className="mx-auto w-full max-w-6xl px-6 py-24">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-primary">{copy.capabilitiesEyebrow}</p>
+            <h2 className="display-heading mt-4 text-[clamp(1.9rem,4vw,3rem)] font-black text-foreground">
+              {copy.capabilitiesTitle}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {copy.capabilitiesSubtitle}
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {copy.capabilities.map((cap) => {
+              const Icon = capabilityIcon(cap.key);
+              return (
+                <div
+                  key={cap.key}
+                  className="flex flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex size-10 items-center justify-center rounded-xl bg-primary/12 text-primary">
+                      <Icon className="size-5" />
+                    </span>
+                    <span className="rounded-full border border-border bg-secondary/70 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                      {cap.badge}
+                    </span>
+                  </div>
+                  <h3 className="font-display mt-5 text-lg font-extrabold text-foreground">
+                    {cap.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                    {cap.body}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Feature showcase: Digital Garage */}
       <section className="relative overflow-hidden border-t border-border bg-card">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-2">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-mono font-bold uppercase tracking-wider text-primary">
               <Wrench className="size-3.5" />
-              Digital Garage & Telemetry
+              {copy.garageTag}
             </div>
             <h2 className="display-heading mt-6 text-[clamp(2rem,4.5vw,3.25rem)] font-black uppercase text-foreground">
-              Maintain your machine like a pro.
+              {copy.garageTitle}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              Keep a complete service ledger for every bike in your stable. Track oil change
-              intervals, brake pad thickness, tire wear, and valve adjustments with automated alerts
-              before ride day.
+              {copy.garageBody}
             </p>
             <div className="mt-8">
               <Link to="/login" className="btn-primary">
-                Explore Garage
+                {copy.garageCta}
                 <ArrowRight className="size-5" />
               </Link>
             </div>
@@ -1249,30 +1277,14 @@ function MarketingLandingPage() {
           <div className="order-1 lg:order-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-mono font-bold uppercase tracking-wider text-primary">
               <Navigation className="size-3.5" />
-              Two-Wheel Navigation
+              {copy.navTag}
             </div>
             <h2 className="display-heading mt-6 text-[clamp(2rem,4.5vw,3.25rem)] font-black uppercase text-foreground">
-              Built for motorcycle cockpits.
+              {copy.navTitle}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              High-contrast night HUD, multi-waypoint canyon routing, and coffee-stop pause/resume
-              without splitting your ride stats into fragmented trips.
+              {copy.navBody}
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Phone mockups preview */}
-      <section className="panel border-t border-panel-border">
-        <div className="mx-auto w-full max-w-6xl px-6 py-24">
-          <p className="eyebrow-panel">Inside the app</p>
-          <h2 className="display-heading-panel mt-4 max-w-2xl text-[clamp(2rem,4.5vw,3.25rem)]">
-            The cockpit, up close.
-          </h2>
-          <div className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            <FeedPhone />
-            <NavPhone />
-            <ProfilePhone />
           </div>
         </div>
       </section>
@@ -1282,20 +1294,20 @@ function MarketingLandingPage() {
         <div className="mx-auto w-full max-w-6xl px-6 py-24">
           <div className="panel-card flex flex-col gap-6 p-9 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="eyebrow-panel">Motorcycle news</p>
+              <p className="eyebrow-panel">{copy.newsEyebrow}</p>
               <h2 className="display-heading-panel mt-3 text-2xl sm:text-3xl">
-                Stories from the garage desk.
+                {copy.newsTitle}
               </h2>
               <p className="mt-2 text-lg text-panel-muted">
-                Maintenance, safety, and riding craft — written for riders.
+                {copy.newsBody}
               </p>
             </div>
             <Link
               to="/news"
               className="btn-ghost-panel w-fit shrink-0"
-              aria-label="Go to motorcycle news"
+              aria-label={copy.newsCta}
             >
-              Go to news
+              {copy.newsCta}
               <ArrowRight className="size-5" />
             </Link>
           </div>
@@ -1306,24 +1318,24 @@ function MarketingLandingPage() {
       <section className="bg-primary">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-6 py-24 text-center">
           <h2 className="font-display text-[clamp(2.5rem,7vw,5rem)] font-black uppercase leading-none tracking-tight text-primary-foreground">
-            Ready to ride?
+            {copy.ctaTitle}
           </h2>
           <p className="max-w-lg text-lg leading-relaxed text-primary-foreground/90">
-            Grab your rider ID and join the neighborhood. Passwordless, no nonsense — just the road.
+            {copy.ctaBody}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               to="/login"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-foreground px-9 py-4 font-display text-base font-bold uppercase tracking-wide text-background transition-opacity hover:opacity-90"
             >
-              Rider Sign In
+              {copy.ctaSignIn}
               <ArrowRight className="size-5" />
             </Link>
             <Link
               to="/leaderboard"
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary-foreground/50 px-8 py-4 font-display text-base font-bold uppercase tracking-wide text-primary-foreground transition-colors hover:bg-primary-foreground/10"
             >
-              View Leaderboard
+              {copy.ctaLeaderboard}
             </Link>
           </div>
         </div>
