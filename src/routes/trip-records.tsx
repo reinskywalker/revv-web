@@ -673,10 +673,21 @@ function TripDetailModal({
   const destName = String(
     telemetry["destination_name"] || telemetry["end_address"] || detail?.title || "Destination",
   );
-  const leanObj = telemetry["lean_angle"] as Record<string, unknown> | undefined;
-  const maxLean = Number(telemetry["max_lean_deg"] ?? leanObj?.["max_lean_deg"] ?? 0);
-  const maxLeanLeft = Number(leanObj?.["max_lean_left_deg"] ?? 0);
-  const maxLeanRight = Number(leanObj?.["max_lean_right_deg"] ?? 0);
+  const leanObj = (telemetry["lean_telemetry"] ?? telemetry["lean_angle"]) as
+    | Record<string, unknown>
+    | undefined;
+  const maxLean = Number(
+    telemetry["max_lean_deg"] ??
+      leanObj?.["max_lean_deg"] ??
+      leanObj?.["max_deg"] ??
+      0,
+  );
+  const maxLeanLeft = Number(
+    leanObj?.["max_left_deg"] ?? leanObj?.["max_lean_left_deg"] ?? 0,
+  );
+  const maxLeanRight = Number(
+    leanObj?.["max_right_deg"] ?? leanObj?.["max_lean_right_deg"] ?? 0,
+  );
 
   return (
     <ModalShell
