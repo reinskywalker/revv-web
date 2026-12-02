@@ -182,9 +182,17 @@ export async function exchangeGoogleAuthCode(code: string): Promise<AuthTokens> 
     throw new AuthApiError(msg, res.status);
   }
 
-  const data = body?.data ?? body ?? {};
-  const accessToken = data.access_token || data.accessToken || "";
-  const refreshToken = data.refresh_token || data.refreshToken || "";
+  const data = body?.data ?? body?.results ?? body ?? {};
+  const accessToken = Array.isArray(data)
+    ? typeof data[0] === "string"
+      ? data[0]
+      : ""
+    : data.access_token || data.accessToken || "";
+  const refreshToken = Array.isArray(data)
+    ? typeof data[1] === "string"
+      ? data[1]
+      : ""
+    : data.refresh_token || data.refreshToken || "";
   if (!accessToken) {
     throw new AuthApiError("Invalid token response from Google sign-in.", 500);
   }
