@@ -132,6 +132,108 @@ type AdminConfirmAction =
 
 const NEWS_CATEGORIES = ["EDITORIAL", "UPDATE", "SAFETY", "COMMUNITY", "TELEMETRY", "EVENT"];
 
+type AdminDomainId = "insights" | "people" | "editorial" | "governance";
+
+interface AdminNavSection {
+  id: AdminSubTab;
+  label: string;
+  summary: string;
+  domain: AdminDomainId;
+  superuserOnly?: boolean;
+}
+
+const ADMIN_DOMAINS: readonly { id: AdminDomainId; label: string }[] = [
+  { id: "insights", label: "Insights & Health" },
+  { id: "people", label: "People & Revenue" },
+  { id: "editorial", label: "Editorial & Events" },
+  { id: "governance", label: "Platform & Legal" },
+];
+
+const ADMIN_SECTIONS: readonly AdminNavSection[] = [
+  {
+    id: "overview",
+    label: "Overview",
+    summary: "Platform telemetry, active rider growth, and engagement trends.",
+    domain: "insights",
+  },
+  {
+    id: "maintenance",
+    label: "System Health",
+    summary: "Maintenance mode controls and operational service banners.",
+    domain: "insights",
+    superuserOnly: true,
+  },
+  {
+    id: "users",
+    label: "Users & RBAC",
+    summary: "Manage rider accounts, verification badges, and role permissions.",
+    domain: "people",
+    superuserOnly: true,
+  },
+  {
+    id: "subscriptions",
+    label: "Subscriptions",
+    summary: "Monitor active plans, upgrades, and rider membership tiers.",
+    domain: "people",
+    superuserOnly: true,
+  },
+  {
+    id: "cosmetics",
+    label: "Cosmetics",
+    summary: "Avatar frames, badges, and live catalog pricing.",
+    domain: "people",
+    superuserOnly: true,
+  },
+  {
+    id: "news",
+    label: "News CMS",
+    summary: "Compose, edit, and publish official REVV newsroom articles.",
+    domain: "editorial",
+  },
+  {
+    id: "events",
+    label: "Global Events",
+    summary: "Schedule official rides, rallies, and community milestones.",
+    domain: "editorial",
+    superuserOnly: true,
+  },
+  {
+    id: "banners",
+    label: "Top Banners",
+    summary: "Configure featured promotional strips across web and mobile.",
+    domain: "editorial",
+    superuserOnly: true,
+  },
+  {
+    id: "broadcast",
+    label: "Push Broadcast",
+    summary: "Send targeted or global in-app push notifications.",
+    domain: "editorial",
+    superuserOnly: true,
+  },
+  {
+    id: "master",
+    label: "Master Data",
+    summary: "Brands, motorcycle catalog, components, templates, and settings.",
+    domain: "governance",
+    superuserOnly: true,
+  },
+  {
+    id: "support",
+    label: "Support Inbox",
+    summary: "Review and respond to incoming rider support tickets.",
+    domain: "governance",
+    superuserOnly: true,
+  },
+  {
+    id: "legal",
+    label: "Privacy & Legal",
+    summary: "Publish versioned terms of service and privacy policies.",
+    domain: "governance",
+    superuserOnly: true,
+  },
+];
+
 function AdminPage() {
   const { user, isAuthenticated } = useAuth();
   const location = useLocation();
@@ -370,64 +472,139 @@ function AdminPage() {
     }
   }, [isAuthenticated, canEnterConsole, refreshAllAdminData]);
 
+  const accessibleSections = ADMIN_SECTIONS.filter((sec) => isSuperuser || !sec.superuserOnly);
+  const currentSection =
+    accessibleSections.find((sec) => sec.id === activeSubTab) ?? accessibleSections[0];
+  const activeDomain: AdminDomainId = currentSection?.domain ?? "insights";
+  const visibleDomains = ADMIN_DOMAINS.filter((d) =>
+    accessibleSections.some((sec) => sec.domain === d.id),
+  );
+  const domainSections = accessibleSections.filter((sec) => sec.domain === activeDomain);
+
   return (
-    <div className="animate-fade-in space-y-8">
-      {/* Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-border/50 pb-6 sm:flex-row sm:items-center">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-primary">
-            <ShieldCheck className="size-3.5" />
-            <span>{isSuperuser ? "Superuser Command Deck" : "Editorial Moderation"}</span>
+    <div className="animate-fade-in mx-auto max-w-6xl space-y-8 pb-12">
+      {/* Clean Workspace Header (Apple / Linear / Stripe hierarchy) */}
+      <div className="flex flex-col justify-between gap-5 border-b border-border/70 pb-6 sm:flex-row sm:items-end">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground">
+            <Link to="/" className="transition-colors hover:text-foreground">
+              Feed
+            </Link>
+            <span>/</span>
+            <span className="text-foreground">
+              {isSuperuser ? "Admin Console" : "Editorial Desk"}
+            </span>
+            {currentSection && (
+              <>
+                <span>/</span>
+                <span className="font-semibold text-primary">{currentSection.label}</span>
+              </>
+            )}
           </div>
-          <h1 className="font-display mt-1 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-            {isSuperuser ? "Administrator Console" : "Moderator News Desk"}
+          <h1 className="display-heading text-3xl text-foreground sm:text-4xl">
+            {currentSection?.label ?? (isSuperuser ? "Admin Console" : "Moderator News Desk")}
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Role: <span className="font-bold uppercase text-primary">{user?.role}</span> ·{" "}
-            {isSuperuser
-              ? "Realtime Control for Roster, Catalog, RBAC, and Push Broadcasts."
-              : "Compose, edit, and publish Newsroom dispatches directly."}
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            {currentSection?.summary}
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={refreshAllAdminData}
-          disabled={loading}
-          className="inline-flex items-center gap-2 self-start rounded-lg border border-border bg-card/60 px-4 py-2 font-mono text-xs font-semibold uppercase text-muted-foreground transition hover:border-primary/50 hover:text-foreground sm:self-center"
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/60 px-3 py-1.5 text-xs font-semibold text-foreground">
+            <ShieldCheck className="size-3.5 text-primary" />
+            {user?.role}
+          </span>
+          <button
+            type="button"
+            onClick={refreshAllAdminData}
+            disabled={loading}
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-xs font-semibold text-foreground shadow-2xs transition hover:bg-secondary disabled:opacity-50"
+          >
+            <RefreshCw className={cn("size-3.5 text-muted-foreground", loading && "animate-spin")} />
+            Sync Data
+          </button>
+        </div>
+      </div>
+
+      {/* Separation of Concerns: Domain Bar + Context Sub-Tabs (Miller's Law) */}
+      <div className="space-y-3">
+        <div
+          role="tablist"
+          aria-label="Admin workspace domains"
+          className="revv-no-scrollbar flex items-center gap-1.5 overflow-x-auto border-b border-border/60 pb-2"
         >
-          <RefreshCw className={cn("size-3.5", loading && "animate-spin")} />
-          Sync Live Data
-        </button>
+          {visibleDomains.map((domain) => {
+            const isActiveDomain = domain.id === activeDomain;
+            const firstSection = accessibleSections.find((s) => s.domain === domain.id);
+            return (
+              <button
+                key={domain.id}
+                type="button"
+                role="tab"
+                aria-selected={isActiveDomain}
+                onClick={() => {
+                  if (firstSection) selectSubTab(firstSection.id);
+                }}
+                className={cn(
+                  "shrink-0 rounded-xl px-4 py-2 text-sm font-semibold transition-all",
+                  isActiveDomain
+                    ? "bg-foreground text-background shadow-xs"
+                    : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground",
+                )}
+              >
+                {domain.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {domainSections.length > 1 && (
+          <div className="revv-no-scrollbar flex items-center gap-2 overflow-x-auto">
+            {domainSections.map((sec) => {
+              const isSelected = sec.id === activeSubTab;
+              return (
+                <button
+                  key={sec.id}
+                  type="button"
+                  onClick={() => selectSubTab(sec.id)}
+                  className={cn(
+                    "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all",
+                    isSelected
+                      ? "border-primary/40 bg-primary/12 text-primary"
+                      : "border-border/80 bg-card/60 text-muted-foreground hover:border-foreground/25 hover:text-foreground",
+                  )}
+                >
+                  {sec.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Notice Banner */}
       {notice && (
-        <div className="flex items-center justify-between rounded-xl border border-primary/40 bg-primary/10 p-4 font-mono text-xs text-primary">
+        <div
+          role="status"
+          className="flex items-center justify-between gap-4 rounded-2xl border border-primary/35 bg-primary/10 px-5 py-3.5 text-sm font-medium text-primary"
+        >
           <span>{notice}</span>
           <button
             type="button"
             onClick={() => setNotice(null)}
-            className="hover:underline uppercase text-xs font-semibold"
+            className="shrink-0 text-xs font-semibold underline-offset-4 hover:underline"
           >
             Dismiss
           </button>
         </div>
       )}
 
-      {/* Active Section Banner (Sidebar-driven navigation) */}
-      {!isSuperuser && (
-        <div className="rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-medium text-primary">
-          Moderator Access — Editorial News Management
-        </div>
-      )}
-
       {loading ? (
-        <div className="hud-card flex items-center justify-center py-20">
-          <Loader2 className="size-8 animate-spin text-primary" />
+        <div className="panel-card flex items-center justify-center py-24">
+          <Loader2 className="size-7 animate-spin text-primary" />
         </div>
       ) : (
-        <>
+        <div className="space-y-6">
           {/* TAB 1: OVERVIEW & ANALYTICS */}
           {(isSuperuser || isModerator) && activeSubTab === "overview" && (
             <AdminOverviewAnalyticsPanel adminStats={adminStats} analytics={analyticsData} />
@@ -1064,7 +1241,7 @@ function AdminPage() {
               </div>
             </div>
           )}
-        </>
+        </div>
       )}
 
       <ConfirmDialog

@@ -126,11 +126,7 @@ function LoginPage() {
           }
 
           await login(tokens, prof.username || undefined);
-          if (prof.username) {
-            navigate({ to: "/id/$username", params: { username: prof.username } });
-          } else {
-            navigate({ to: "/" });
-          }
+          navigate({ to: "/" });
         } catch (err) {
           logout();
           setStep("identifier");
@@ -173,11 +169,7 @@ function LoginPage() {
             },
             prof.username || undefined,
           );
-          if (prof.username) {
-            navigate({ to: "/id/$username", params: { username: prof.username } });
-          } else {
-            navigate({ to: "/" });
-          }
+          navigate({ to: "/" });
         } catch {
           // If profile fetch fails, stay on screen
         }
@@ -246,13 +238,8 @@ function LoginPage() {
 
       await login(res.tokens, profile?.username || res.identifier);
 
-      // Navigate directly away from /login!
-      const targetUsername = profile?.username || res.identifier;
-      if (targetUsername && !targetUsername.includes("@") && !targetUsername.startsWith("+")) {
-        navigate({ to: "/id/$username", params: { username: targetUsername } });
-      } else {
-        navigate({ to: "/" });
-      }
+      // Always land on the main rider Feed after signing in
+      navigate({ to: "/" });
     } catch (err) {
       setStep("otp");
       if (err instanceof AuthApiError) {
@@ -340,7 +327,7 @@ function LoginPage() {
         <div className="hud-card mt-8 flex items-center justify-center py-16">
           <Loader2 className="size-8 animate-spin text-primary" />
         </div>
-      ) : isAuthenticated && user ? (
+      ) : isAuthenticated && user && step === "identifier" ? (
         /* ALREADY AUTHENTICATED STATE */
         <div className="hud-card mt-8 space-y-6 p-7">
           <div className="flex items-center gap-3 border-b border-border/50 pb-5">

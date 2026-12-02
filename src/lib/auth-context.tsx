@@ -115,7 +115,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void runSync().finally(() => setIsLoading(false));
 
     const handleVisibilityOrFocus = () => {
-      if (document.visibilityState === "visible") {
+      if (document.visibilityState === "visible" && window.location.pathname !== "/login") {
         void runSync();
       }
     };

@@ -1123,31 +1123,10 @@ function MarketingLandingPage() {
           height={1088}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        {/* Darkening & cinematic vignette overlay */}
-        <div className="absolute inset-0 bg-black/45" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/35" />
-
-        {/* REVV signature dot matrix pattern overlay */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-35 mix-blend-screen"
-          style={{
-            backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.22) 1.2px, transparent 1.2px)",
-            backgroundSize: "22px 22px",
-            maskImage: "radial-gradient(ellipse at center, black 35%, transparent 95%)",
-            WebkitMaskImage: "radial-gradient(ellipse at center, black 35%, transparent 95%)",
-          }}
-          aria-hidden="true"
-        />
-
-        {/* Subtle REVV primary atmospheric glow */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-25"
-          style={{
-            background: "radial-gradient(ellipse at 50% 25%, var(--primary) 0%, transparent 65%)",
-          }}
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-6 pb-14 pt-28">
+        {/* Clean Apple/Rydr cinematic gradient overlay for high-contrast readability */}
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/65 to-background/30" />
+        <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-6 pb-16 pt-28">
           <div className="flex flex-col items-center pt-[12vh] text-center">
             {/* Open Beta indicator */}
             <div className="inline-flex items-center gap-2.5 rounded-full border border-primary/50 bg-background/80 px-4 py-1.5 backdrop-blur-sm shadow-lg">

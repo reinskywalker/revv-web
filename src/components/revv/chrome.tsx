@@ -58,6 +58,14 @@ export function SiteHeader() {
           >
             {t("nav.security")}
           </Link>
+          <a
+            href="https://shop.revv.one"
+            target="_blank"
+            rel="noreferrer"
+            className={navLinkClass}
+          >
+            Shop
+          </a>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -66,7 +74,7 @@ export function SiteHeader() {
             onClick={toggleTheme}
             aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             title={resolvedTheme === "dark" ? "Light mode" : "Dark mode"}
-            className="inline-flex size-9 items-center justify-center rounded-xl border border-border bg-secondary/60 text-foreground transition hover:bg-secondary"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-secondary/60 text-foreground transition hover:bg-secondary"
           >
             {resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </button>
@@ -77,7 +85,7 @@ export function SiteHeader() {
 
           <Link
             to="/login"
-            className="rounded-xl bg-primary px-3.5 py-2 font-display text-xs sm:text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 whitespace-nowrap"
+            className="rounded-full bg-primary px-4 py-2 font-display text-xs sm:text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 whitespace-nowrap"
           >
             {t("nav.signIn")}
           </Link>

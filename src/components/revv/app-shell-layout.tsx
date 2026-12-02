@@ -222,7 +222,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
     social: true,
     riding: true,
     you: true,
-    admin: true,
+    admin: false,
     "admin-master": false,
   });
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
