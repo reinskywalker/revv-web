@@ -173,6 +173,7 @@ export async function exchangeGoogleAuthCode(code: string): Promise<AuthTokens> 
       "Content-Type": "application/json",
       Accept: "application/json",
     },
+    credentials: "include",
     body: JSON.stringify({ code: cleanCode }),
   });
 

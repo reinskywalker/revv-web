@@ -219,6 +219,7 @@ export async function signInWithOtp(
         "Content-Type": "application/json",
         Accept: "application/json",
       },
+      credentials: "include",
       body: JSON.stringify(payload),
     });
 
@@ -379,11 +380,11 @@ export function checkUrlForAuthTokens(): {
 
 let refreshInFlight: Promise<string | null> | null = null;
 
-async function performRefreshSession(): Promise<string | null> {
+async function performRefreshSession(allowCookieFallback = false): Promise<string | null> {
   if (typeof window === "undefined") return null;
   const session = getSavedSession();
   const refreshToken = session.refreshToken;
-  if (!refreshToken) return null;
+  if (!refreshToken && !allowCookieFallback) return null;
 
   try {
     const res = await fetch(`${getApiBaseUrl()}/auth/refresh`, {
@@ -392,7 +393,8 @@ async function performRefreshSession(): Promise<string | null> {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-      body: JSON.stringify({ refresh_token: refreshToken }),
+      credentials: "include",
+      body: JSON.stringify(refreshToken ? { refresh_token: refreshToken } : {}),
     });
     if (!res.ok) {
       if (res.status === 401 || res.status === 403) {
@@ -436,6 +438,10 @@ export async function tryRefreshSession(): Promise<string | null> {
   return refreshInFlight;
 }
 
+export async function syncSsoSessionFromCookie(): Promise<string | null> {
+  return performRefreshSession(true);
+}
+
 export async function logoutSession(): Promise<void> {
   const session = getSavedSession();
   const refreshToken = session.refreshToken;
@@ -452,6 +458,7 @@ export async function logoutSession(): Promise<void> {
         Accept: "application/json",
         ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
       },
+      credentials: "include",
       body: JSON.stringify(refreshToken ? { refresh_token: refreshToken } : {}),
     });
   } catch {

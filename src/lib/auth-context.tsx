@@ -14,6 +14,7 @@ import {
   getSavedSession,
   logoutSession,
   saveAuthSession,
+  syncSsoSessionFromCookie,
   type AuthTokens,
   type RiderProfile,
 } from "./api";
@@ -95,13 +96,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Check if redirect contains tokens in query params
     checkUrlForAuthTokens();
 
-    const session = getSavedSession();
-    setHasToken(Boolean(session.token));
-    if (session.token) {
-      void refreshUser().finally(() => setIsLoading(false));
-    } else {
-      setIsLoading(false);
-    }
+    const runSync = async () => {
+      const ssoToken = await syncSsoSessionFromCookie();
+      if (ssoToken) {
+        setHasToken(true);
+        await refreshUser();
+      } else {
+        const session = getSavedSession();
+        setHasToken(Boolean(session.token));
+        if (session.token) {
+          await refreshUser();
+        } else {
+          setUser(null);
+        }
+      }
+    };
+
+    void runSync().finally(() => setIsLoading(false));
+
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === "visible") {
+        void runSync();
+      }
+    };
+    window.addEventListener("focus", handleVisibilityOrFocus);
+    document.addEventListener("visibilitychange", handleVisibilityOrFocus);
+    return () => {
+      window.removeEventListener("focus", handleVisibilityOrFocus);
+      document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
+    };
   }, [refreshUser]);
 
   const isAuthenticated = !!user || hasToken;
