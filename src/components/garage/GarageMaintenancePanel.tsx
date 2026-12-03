@@ -67,6 +67,7 @@ export function GarageMaintenancePanel({
   const [replacedMileage, setReplacedMileage] = useState(formatThousandsDot(currentMileage));
   const [customIntervalKm, setCustomIntervalKm] = useState("");
   const [customIntervalMonths, setCustomIntervalMonths] = useState("");
+  const [compPrice, setCompPrice] = useState("");
 
   // Edit modals for component / service log
   const [editingComp, setEditingComp] = useState<GarageComponentItem | null>(null);
@@ -74,6 +75,7 @@ export function GarageMaintenancePanel({
   const [editCompReplacedKm, setEditCompReplacedKm] = useState("");
   const [editCompIntervalKm, setEditCompIntervalKm] = useState("");
   const [editCompIntervalMonths, setEditCompIntervalMonths] = useState("");
+  const [editCompPrice, setEditCompPrice] = useState("");
   const [editCompReminder, setEditCompReminder] = useState(true);
 
   const [editingLog, setEditingLog] = useState<MaintenanceLogItem | null>(null);
@@ -160,11 +162,13 @@ export function GarageMaintenancePanel({
         last_replaced_mileage: parseThousandsDot(replacedMileage),
         ...(customIntervalKm ? { custom_interval_km: parseThousandsDot(customIntervalKm) } : {}),
         ...(customIntervalMonths ? { custom_interval_months: Number(customIntervalMonths) } : {}),
+        ...(compPrice ? { price: parseThousandsDot(compPrice) } : {}),
         is_reminder_enabled: true,
       });
       setBrandOrSpec("");
       setCustomIntervalKm("");
       setCustomIntervalMonths("");
+      setCompPrice("");
       setShowAddWear(false);
       onNotice("Wear interval saved.");
       await loadData();
@@ -358,6 +362,14 @@ export function GarageMaintenancePanel({
                 className="w-1/2 min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs font-mono text-foreground"
               />
             </div>
+            <input
+              type="text"
+              inputMode="numeric"
+              value={compPrice}
+              onChange={(e) => setCompPrice(formatThousandsDot(e.target.value))}
+              placeholder="Price Rp (optional)"
+              className="min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs font-mono text-foreground"
+            />
           </div>
           <div className="flex justify-end gap-2">
             <button
@@ -470,86 +482,139 @@ export function GarageMaintenancePanel({
           </p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {components.map((comp) => (
-              <div
-                key={comp.id}
-                onClick={() => void openComments("component", comp.id, comp.name)}
-                className={`cursor-pointer rounded-xl border px-3 py-2.5 flex items-start justify-between gap-2 transition hover:border-primary/40 ${
-                  comp.is_due
-                    ? "border-amber-500/40 bg-amber-500/10"
-                    : "border-border/70 bg-secondary/20"
-                }`}
-              >
-                <div className="min-w-0 space-y-0.5">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-                    {comp.is_due && <AlertTriangle className="size-3.5 text-amber-400 shrink-0" />}
-                    <span className="truncate">{comp.name}</span>
-                  </div>
-                  {comp.brand_or_spec && (
-                    <p className="text-[11px] text-muted-foreground truncate">
-                      {comp.brand_or_spec}
-                    </p>
-                  )}
-                  <p className="text-[11px] font-mono text-muted-foreground">
-                    Replaced {comp.last_replaced_mileage.toLocaleString("id-ID")} km
-                    {typeof comp.interval_km === "number"
-                      ? ` · Every ${comp.interval_km.toLocaleString("id-ID")} km`
-                      : ""}
-                    {typeof comp.interval_months === "number"
-                      ? ` / ${comp.interval_months} mo`
-                      : ""}
-                  </p>
-                </div>
+            {components.map((comp) => {
+              const intervalKm = comp.interval_km ?? 0;
+              const usedKm = Math.max(
+                0,
+                (comp.current_mileage || currentMileage) - comp.last_replaced_mileage,
+              );
+              const rawFraction = comp.is_due
+                ? 1
+                : intervalKm > 0
+                  ? Math.min(1, Math.max(0, usedKm / intervalKm))
+                  : 0.12;
+              const pct = Math.round(rawFraction * 100);
+              const remainingKm = intervalKm > 0 ? Math.max(0, intervalKm - usedKm) : null;
+              const barColor = comp.is_due
+                ? "bg-red-500"
+                : rawFraction >= 0.75
+                  ? "bg-amber-400"
+                  : "bg-emerald-500";
+              return (
                 <div
-                  className="flex items-center gap-1 shrink-0"
-                  onClick={(e) => e.stopPropagation()}
+                  key={comp.id}
+                  onClick={() => void openComments("component", comp.id, comp.name)}
+                  className={`cursor-pointer rounded-xl border px-3 py-2.5 flex flex-col gap-2 transition hover:border-primary/40 ${
+                    comp.is_due
+                      ? "border-red-500/40 bg-red-500/5"
+                      : "border-border/70 bg-secondary/20"
+                  }`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => void openComments("component", comp.id, comp.name)}
-                    aria-label={`Comments for ${comp.name}`}
-                    className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground hover:text-primary"
-                    title="Comments"
-                  >
-                    <MessageSquare className="size-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditingComp(comp);
-                      setEditCompBrand(comp.brand_or_spec || "");
-                      setEditCompReplacedKm(formatThousandsDot(comp.last_replaced_mileage));
-                      setEditCompIntervalKm(
-                        comp.interval_km ? formatThousandsDot(comp.interval_km) : "",
-                      );
-                      setEditCompIntervalMonths(
-                        comp.interval_months ? String(comp.interval_months) : "",
-                      );
-                      setEditCompReminder(comp.is_reminder_enabled);
-                    }}
-                    aria-label={`Edit ${comp.name}`}
-                    className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground hover:text-primary"
-                    title="Edit Interval"
-                  >
-                    <Pencil className="size-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setDeleteTarget({
-                        kind: "component",
-                        id: comp.id,
-                        label: comp.name,
-                      })
-                    }
-                    aria-label={`Remove ${comp.name}`}
-                    className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground hover:text-destructive"
-                  >
-                    <Trash2 className="size-3.5" />
-                  </button>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+                        {comp.is_due && (
+                          <AlertTriangle className="size-3.5 text-red-400 shrink-0" />
+                        )}
+                        <span className="truncate">{comp.name}</span>
+                        <span
+                          className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                            comp.is_due
+                              ? "bg-red-500/15 text-red-400"
+                              : "bg-emerald-500/15 text-emerald-400"
+                          }`}
+                        >
+                          {comp.is_due ? "Overdue" : "Healthy"}
+                        </span>
+                      </div>
+                      {comp.brand_or_spec && (
+                        <p className="text-[11px] text-muted-foreground truncate">
+                          {comp.brand_or_spec}
+                        </p>
+                      )}
+                      <p className="text-[11px] font-mono text-muted-foreground">
+                        Last {comp.last_replaced_mileage.toLocaleString("id-ID")} km
+                        {typeof comp.interval_km === "number"
+                          ? ` · Every ${comp.interval_km.toLocaleString("id-ID")} km`
+                          : ""}
+                        {typeof comp.price === "number" && comp.price > 0
+                          ? ` · Rp ${Math.round(comp.price).toLocaleString("id-ID")}`
+                          : ""}
+                      </p>
+                    </div>
+                    <div
+                      className="flex items-center gap-1 shrink-0"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => void openComments("component", comp.id, comp.name)}
+                        aria-label={`Comments for ${comp.name}`}
+                        className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground hover:text-primary"
+                        title="Comments"
+                      >
+                        <MessageSquare className="size-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingComp(comp);
+                          setEditCompBrand(comp.brand_or_spec || "");
+                          setEditCompReplacedKm(formatThousandsDot(comp.last_replaced_mileage));
+                          setEditCompIntervalKm(
+                            comp.interval_km ? formatThousandsDot(comp.interval_km) : "",
+                          );
+                          setEditCompIntervalMonths(
+                            comp.interval_months ? String(comp.interval_months) : "",
+                          );
+                          setEditCompPrice(
+                            comp.price ? formatThousandsDot(Math.round(comp.price)) : "",
+                          );
+                          setEditCompReminder(comp.is_reminder_enabled);
+                        }}
+                        aria-label={`Edit ${comp.name}`}
+                        className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground hover:text-primary"
+                        title="Edit Interval"
+                      >
+                        <Pencil className="size-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setDeleteTarget({
+                            kind: "component",
+                            id: comp.id,
+                            label: comp.name,
+                          })
+                        }
+                        aria-label={`Remove ${comp.name}`}
+                        className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground hover:text-destructive"
+                      >
+                        <Trash2 className="size-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-medium">
+                      <span className={comp.is_due ? "text-red-400" : "text-emerald-400"}>
+                        {comp.is_due
+                          ? "Service overdue"
+                          : remainingKm !== null
+                            ? `${remainingKm.toLocaleString("id-ID")} km remaining`
+                            : "On track"}
+                      </span>
+                      <span className="font-mono text-muted-foreground">{pct}% used</span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-border/60 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all ${barColor}`}
+                        style={{ width: `${Math.max(4, pct)}%` }}
+                      />
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )
       ) : logs.length === 0 ? (
@@ -578,9 +643,14 @@ export function GarageMaintenancePanel({
                 {log.notes && <p className="text-[11px] text-muted-foreground">{log.notes}</p>}
               </div>
               <div
-                className="flex items-center gap-1 shrink-0"
+                className="flex items-center gap-2 shrink-0"
                 onClick={(e) => e.stopPropagation()}
               >
+                {Number.isFinite(Number(log.cost)) && Number(log.cost) > 0 && (
+                  <span className="text-xs font-bold font-mono text-emerald-400">
+                    Rp {Math.round(Number(log.cost)).toLocaleString("id-ID")}
+                  </span>
+                )}
                 <button
                   type="button"
                   onClick={() => void openComments("service_log", log.id, log.service_type)}
@@ -665,6 +735,12 @@ export function GarageMaintenancePanel({
               className="rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
             />
           </div>
+          <input
+            value={editCompPrice}
+            onChange={(e) => setEditCompPrice(formatThousandsDot(e.target.value))}
+            placeholder="Price Rp (optional)"
+            className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+          />
           <label className="flex items-center gap-2 text-xs">
             <input
               type="checkbox"
@@ -693,6 +769,7 @@ export function GarageMaintenancePanel({
                   ...(editCompIntervalMonths
                     ? { custom_interval_months: Number(editCompIntervalMonths) }
                     : {}),
+                  ...(editCompPrice ? { price: parseThousandsDot(editCompPrice) } : {}),
                   is_reminder_enabled: editCompReminder,
                 });
                 setEditingComp(null);

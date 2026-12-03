@@ -77,6 +77,7 @@ export interface GarageComponentItem {
   current_mileage: number;
   is_due: boolean;
   is_reminder_enabled: boolean;
+  price?: number | null;
 }
 
 export interface MaintenanceLogItem {
@@ -287,6 +288,7 @@ export async function upsertGarageComponent(
     custom_interval_km?: number;
     custom_interval_months?: number;
     is_reminder_enabled?: boolean;
+    price?: number;
   },
 ): Promise<GarageComponentItem> {
   return authRequest<GarageComponentItem>(`/me/garage/${encodeURIComponent(garageId)}/components`, {
@@ -306,6 +308,7 @@ export async function updateGarageComponent(
     custom_interval_km?: number;
     custom_interval_months?: number;
     is_reminder_enabled?: boolean;
+    price?: number;
   },
 ): Promise<GarageComponentItem> {
   return authRequest<GarageComponentItem>(

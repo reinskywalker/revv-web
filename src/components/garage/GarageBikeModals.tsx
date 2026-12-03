@@ -102,6 +102,12 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
   const [transmission, setTransmission] = useState("matic");
   const [category, setCategory] = useState("scooter");
   const [mileage, setMileage] = useState("0");
+  const [engineSpec, setEngineSpec] = useState("");
+  const [frontTire, setFrontTire] = useState("");
+  const [rearTire, setRearTire] = useState("");
+  const [psiFront, setPsiFront] = useState("");
+  const [psiRear, setPsiRear] = useState("");
+  const [specsNotes, setSpecsNotes] = useState("");
   const [isPrimary, setIsPrimary] = useState(false);
   const [saving, setSaving] = useState(false);
 
@@ -116,6 +122,12 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
     setTransmission(bike.transmission || "matic");
     setCategory(bike.category || "scooter");
     setMileage(formatThousandsDot(bike.current_mileage));
+    setEngineSpec(bike.engine_spec || "");
+    setFrontTire(bike.front_tire || "");
+    setRearTire(bike.rear_tire || "");
+    setPsiFront(bike.tire_pressure_front || "");
+    setPsiRear(bike.tire_pressure_rear || "");
+    setSpecsNotes(bike.specs_notes || "");
     setIsPrimary(Boolean(bike.is_primary));
   }, [bike]);
 
@@ -134,6 +146,12 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
         transmission,
         category,
         current_mileage: Math.round(parsedKm),
+        engine_spec: engineSpec.trim(),
+        front_tire: frontTire.trim(),
+        rear_tire: rearTire.trim(),
+        tire_pressure_front: psiFront.trim(),
+        tire_pressure_rear: psiRear.trim(),
+        specs_notes: specsNotes.trim(),
         is_primary: isPrimary,
       });
       await onSaved();
@@ -219,6 +237,78 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
               value={mileage}
               onChange={(e) => setMileage(formatThousandsDot(e.target.value))}
               className="w-full min-h-[44px] rounded-xl border border-border bg-secondary/40 px-3 py-2 text-sm font-mono text-foreground"
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+              Engine Spec
+            </label>
+            <input
+              maxLength={120}
+              value={engineSpec}
+              onChange={(e) => setEngineSpec(e.target.value)}
+              placeholder="e.g. 649cc Parallel-Twin DOHC"
+              className="w-full min-h-[40px] rounded-xl border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
+            />
+          </div>
+          <div>
+            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+              Front Tire
+            </label>
+            <input
+              maxLength={60}
+              value={frontTire}
+              onChange={(e) => setFrontTire(e.target.value)}
+              placeholder="120/70-ZR17"
+              className="w-full min-h-[40px] rounded-xl border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
+            />
+          </div>
+          <div>
+            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+              Rear Tire
+            </label>
+            <input
+              maxLength={60}
+              value={rearTire}
+              onChange={(e) => setRearTire(e.target.value)}
+              placeholder="160/60-ZR17"
+              className="w-full min-h-[40px] rounded-xl border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
+            />
+          </div>
+          <div>
+            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+              Front PSI
+            </label>
+            <input
+              maxLength={30}
+              value={psiFront}
+              onChange={(e) => setPsiFront(e.target.value)}
+              placeholder="32 PSI"
+              className="w-full min-h-[40px] rounded-xl border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
+            />
+          </div>
+          <div>
+            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+              Rear PSI
+            </label>
+            <input
+              maxLength={30}
+              value={psiRear}
+              onChange={(e) => setPsiRear(e.target.value)}
+              placeholder="36 PSI"
+              className="w-full min-h-[40px] rounded-xl border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+              Specs Notes
+            </label>
+            <input
+              maxLength={1000}
+              value={specsNotes}
+              onChange={(e) => setSpecsNotes(e.target.value)}
+              placeholder="Suspension setup, oil grade, etc."
+              className="w-full min-h-[40px] rounded-xl border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
             />
           </div>
         </div>

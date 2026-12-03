@@ -188,6 +188,12 @@ export async function updateGarageMotorcycle(
     plate_number: string;
     avg_daily_mileage: number;
     is_primary: boolean;
+    engine_spec: string;
+    front_tire: string;
+    rear_tire: string;
+    tire_pressure_front: string;
+    tire_pressure_rear: string;
+    specs_notes: string;
   }>,
 ): Promise<GarageMotorcycle> {
   return authRequest<GarageMotorcycle>(`/me/garage/${encodeURIComponent(garageId)}`, {

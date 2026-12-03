@@ -104,6 +104,12 @@ export interface GarageMotorcycle {
   avg_daily_mileage: number;
   is_primary: boolean;
   image_path?: string | null;
+  engine_spec?: string | null;
+  front_tire?: string | null;
+  rear_tire?: string | null;
+  tire_pressure_front?: string | null;
+  tire_pressure_rear?: string | null;
+  specs_notes?: string | null;
 }
 
 export interface MasterMotorcycleItem {
