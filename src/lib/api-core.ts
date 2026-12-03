@@ -439,6 +439,13 @@ export async function tryRefreshSession(): Promise<string | null> {
 }
 
 export async function syncSsoSessionFromCookie(): Promise<string | null> {
+  // The SSO refresh cookie is HttpOnly, so JS can't see it. The backend also sets a
+  // non-secret `revv_sso=1` hint; without it (and without a saved refresh token)
+  // there is nothing to restore, so skip the request instead of a guaranteed 401.
+  if (typeof document !== "undefined") {
+    const hasHint = /(?:^|;\s*)revv_sso=1(?:;|$)/.test(document.cookie);
+    if (!hasHint && !getSavedSession().refreshToken) return null;
+  }
   return performRefreshSession(true);
 }
 

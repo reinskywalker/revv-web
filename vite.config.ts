@@ -37,6 +37,7 @@ export default defineConfig({
           if (id.includes("node_modules/@tanstack/")) {
             return "tanstack";
           }
+          return undefined;
         },
       },
     },
