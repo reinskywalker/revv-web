@@ -30,6 +30,62 @@ import {
 } from "@/lib/api-rider";
 import { formatThousandsDot, parseThousandsDot } from "@/lib/number-format";
 
+const SERVICE_CURRENCIES = [
+  "IDR",
+  "SGD",
+  "USD",
+  "MYR",
+  "THB",
+  "JPY",
+  "EUR",
+  "GBP",
+  "AUD",
+  "VND",
+  "PHP",
+  "KRW",
+  "CNY",
+  "CHF",
+  "CAD",
+  "NZD",
+  "INR",
+] as const;
+
+const CURRENCY_SYMBOLS: Record<string, string> = {
+  IDR: "Rp",
+  SGD: "S$",
+  USD: "$",
+  MYR: "RM",
+  THB: "฿",
+  JPY: "¥",
+  EUR: "€",
+  GBP: "£",
+  AUD: "A$",
+  VND: "₫",
+  PHP: "₱",
+  KRW: "₩",
+  CNY: "CN¥",
+  CHF: "CHF",
+  CAD: "C$",
+  NZD: "NZ$",
+  INR: "₹",
+};
+
+const ZERO_DECIMAL_CURRENCIES = new Set(["IDR", "JPY", "KRW", "VND"]);
+
+function formatServiceCost(amount: number, rawCurrency?: string | null): string {
+  const code = (rawCurrency || "IDR").trim().toUpperCase() || "IDR";
+  const sym = CURRENCY_SYMBOLS[code] ?? code;
+  if (ZERO_DECIMAL_CURRENCIES.has(code)) {
+    const locale = code === "IDR" ? "id-ID" : "en-US";
+    return `${sym} ${Math.round(amount).toLocaleString(locale)}`;
+  }
+  const isWhole = Math.abs(amount - Math.trunc(amount)) < 0.005;
+  return `${sym} ${amount.toLocaleString("en-US", {
+    minimumFractionDigits: isWhole ? 0 : 2,
+    maximumFractionDigits: isWhole ? 0 : 2,
+  })}`;
+}
+
 interface GarageMaintenancePanelProps {
   garageId: string;
   currentMileage: number;
@@ -85,6 +141,7 @@ export function GarageMaintenancePanel({
   const [editLogIntervalKm, setEditLogIntervalKm] = useState("");
   const [editLogIntervalMonths, setEditLogIntervalMonths] = useState("");
   const [editLogCost, setEditLogCost] = useState("");
+  const [editLogCurrency, setEditLogCurrency] = useState("IDR");
   const [editLogWorkshop, setEditLogWorkshop] = useState("");
   const [editLogNotes, setEditLogNotes] = useState("");
 
@@ -104,6 +161,7 @@ export function GarageMaintenancePanel({
   const [logIntervalKm, setLogIntervalKm] = useState("");
   const [logIntervalMonths, setLogIntervalMonths] = useState("");
   const [cost, setCost] = useState("");
+  const [currency, setCurrency] = useState("IDR");
   const [workshop, setWorkshop] = useState("");
   const [notes, setNotes] = useState("");
 
@@ -194,6 +252,7 @@ export function GarageMaintenancePanel({
         ...(logIntervalKm ? { custom_interval_km: parseThousandsDot(logIntervalKm) } : {}),
         ...(logIntervalMonths ? { custom_interval_months: Number(logIntervalMonths) } : {}),
         ...(cost.trim() ? { cost: cost.trim() } : {}),
+        currency,
         ...(workshop.trim() ? { workshop_name: workshop.trim() } : {}),
         ...(notes.trim() ? { notes: notes.trim() } : {}),
       });
@@ -417,12 +476,26 @@ export function GarageMaintenancePanel({
               placeholder="Mileage km (e.g. 3.000)"
               className="min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs font-mono text-foreground"
             />
-            <input
-              value={cost}
-              onChange={(e) => setCost(e.target.value)}
-              placeholder="Cost (e.g. 250000)"
-              className="min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs text-foreground"
-            />
+            <div className="flex gap-1.5">
+              <select
+                aria-label="Service currency"
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value)}
+                className="min-h-[40px] w-20 rounded-lg border border-border bg-card px-2 text-xs font-mono text-foreground"
+              >
+                {SERVICE_CURRENCIES.map((code) => (
+                  <option key={code} value={code}>
+                    {code}
+                  </option>
+                ))}
+              </select>
+              <input
+                value={cost}
+                onChange={(e) => setCost(e.target.value)}
+                placeholder={currency === "IDR" ? "Cost (e.g. 250000)" : `Cost (${currency})`}
+                className="min-h-[40px] flex-1 min-w-0 rounded-lg border border-border bg-card px-2.5 text-xs text-foreground"
+              />
+            </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
             <input
@@ -654,7 +727,7 @@ export function GarageMaintenancePanel({
               >
                 {Number.isFinite(Number(log.cost)) && Number(log.cost) > 0 && (
                   <span className="text-xs font-bold font-mono text-emerald-400">
-                    Rp {Math.round(Number(log.cost)).toLocaleString("id-ID")}
+                    {formatServiceCost(Number(log.cost), log.currency)}
                   </span>
                 )}
                 <button
@@ -679,6 +752,7 @@ export function GarageMaintenancePanel({
                       log.custom_interval_months ? String(log.custom_interval_months) : "",
                     );
                     setEditLogCost(log.cost || "");
+                    setEditLogCurrency((log.currency || "IDR").toUpperCase());
                     setEditLogWorkshop(log.workshop_name || "");
                     setEditLogNotes(log.notes || "");
                   }}
@@ -833,12 +907,26 @@ export function GarageMaintenancePanel({
             />
           </div>
           <div className="grid grid-cols-2 gap-2">
-            <input
-              value={editLogCost}
-              onChange={(e) => setEditLogCost(e.target.value)}
-              placeholder="Cost"
-              className="rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
-            />
+            <div className="flex gap-1.5">
+              <select
+                aria-label="Edit service currency"
+                value={editLogCurrency}
+                onChange={(e) => setEditLogCurrency(e.target.value)}
+                className="w-20 rounded-lg border border-border bg-secondary/40 px-2 py-2 text-xs font-mono"
+              >
+                {Array.from(new Set([...SERVICE_CURRENCIES, editLogCurrency])).map((code) => (
+                  <option key={code} value={code}>
+                    {code}
+                  </option>
+                ))}
+              </select>
+              <input
+                value={editLogCost}
+                onChange={(e) => setEditLogCost(e.target.value)}
+                placeholder={`Cost (${editLogCurrency})`}
+                className="flex-1 min-w-0 rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
+              />
+            </div>
             <input
               value={editLogWorkshop}
               onChange={(e) => setEditLogWorkshop(e.target.value)}
@@ -875,6 +963,7 @@ export function GarageMaintenancePanel({
                     ? { custom_interval_months: Number(editLogIntervalMonths) }
                     : {}),
                   cost: editLogCost.trim() || "0",
+                  currency: editLogCurrency,
                   workshop_name: editLogWorkshop.trim(),
                   notes: editLogNotes.trim(),
                 });

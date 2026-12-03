@@ -91,6 +91,7 @@ export interface MaintenanceLogItem {
   custom_interval_km?: number | null;
   custom_interval_months?: number | null;
   cost: string;
+  currency?: string;
   workshop_name?: string | null;
   notes?: string | null;
 }
@@ -344,6 +345,7 @@ export async function createMaintenanceLog(
     custom_interval_km?: number | null;
     custom_interval_months?: number | null;
     cost?: string | number;
+    currency?: string;
     workshop_name?: string;
     notes?: string;
   },
@@ -366,6 +368,7 @@ export async function updateMaintenanceLog(
     custom_interval_km?: number | null;
     custom_interval_months?: number | null;
     cost?: string | number;
+    currency?: string;
     workshop_name?: string;
     notes?: string;
   },
