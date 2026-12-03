@@ -77,7 +77,7 @@ export interface GarageComponentItem {
   current_mileage: number;
   is_due: boolean;
   is_reminder_enabled: boolean;
-  price?: number | null;
+  price?: number | string | null;
 }
 
 export interface MaintenanceLogItem {

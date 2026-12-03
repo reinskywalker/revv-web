@@ -537,9 +537,12 @@ export function GarageMaintenancePanel({
                         {typeof comp.interval_km === "number"
                           ? ` · Every ${comp.interval_km.toLocaleString("id-ID")} km`
                           : ""}
-                        {typeof comp.price === "number" && comp.price > 0
-                          ? ` · Rp ${Math.round(comp.price).toLocaleString("id-ID")}`
-                          : ""}
+                        {(() => {
+                          const priceNum = Number(comp.price ?? 0);
+                          return Number.isFinite(priceNum) && priceNum > 0
+                            ? ` · Rp ${Math.round(priceNum).toLocaleString("id-ID")}`
+                            : "";
+                        })()}
                       </p>
                     </div>
                     <div
@@ -567,8 +570,11 @@ export function GarageMaintenancePanel({
                           setEditCompIntervalMonths(
                             comp.interval_months ? String(comp.interval_months) : "",
                           );
+                          const priceNum = Number(comp.price ?? 0);
                           setEditCompPrice(
-                            comp.price ? formatThousandsDot(Math.round(comp.price)) : "",
+                            Number.isFinite(priceNum) && priceNum > 0
+                              ? formatThousandsDot(Math.round(priceNum))
+                              : "",
                           );
                           setEditCompReminder(comp.is_reminder_enabled);
                         }}
