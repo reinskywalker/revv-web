@@ -19,6 +19,7 @@ import {
   fetchMyProfile,
   fetchPublicLeaderboard,
   type LeaderboardEntry,
+  type LeaderboardPeriod,
   type LeaderboardResponse,
   updateMyPreferences,
 } from "@/lib/api";
@@ -51,6 +52,7 @@ function LeaderboardPage() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [metric, setMetric] = useState<SortMetric>("distance");
+  const [period, setPeriod] = useState<LeaderboardPeriod>("all_time");
   const [search, setSearch] = useState("");
   const [optIn, setOptIn] = useState(true);
   const [changesRemaining, setChangesRemaining] = useState(2);
@@ -132,14 +134,14 @@ function LeaderboardPage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetchPublicLeaderboard();
+      const res = await fetchPublicLeaderboard(period);
       setData(res);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load leaderboard.");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [period]);
 
   useEffect(() => {
     void loadLeaderboard();
@@ -267,8 +269,37 @@ function LeaderboardPage() {
             </div>
           </div>
 
+          {/* Period Filter Pills */}
+          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border/60 pt-4">
+            {(
+              [
+                ["daily", "Daily"],
+                ["weekly", "Weekly"],
+                ["monthly", "Monthly"],
+                ["all_time", "All Time"],
+              ] as const
+            ).map(([key, label]) => {
+              const active = period === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setPeriod(key)}
+                  className={cn(
+                    "rounded-full border px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition",
+                    active
+                      ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                      : "border-border bg-secondary/40 text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+
           {/* Filter & Metric Controls */}
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-border/60 pt-5">
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-2">
               {(
                 [

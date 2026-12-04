@@ -1081,8 +1081,13 @@ export interface LeaderboardResponse {
   entries: LeaderboardEntry[];
 }
 
-export async function fetchPublicLeaderboard(): Promise<LeaderboardResponse> {
-  const res = await fetch(`${getApiBaseUrl()}/leaderboard`, {
+export type LeaderboardPeriod = "daily" | "weekly" | "monthly" | "all_time";
+
+export async function fetchPublicLeaderboard(
+  period: LeaderboardPeriod = "all_time",
+): Promise<LeaderboardResponse> {
+  const qs = period && period !== "all_time" ? `?period=${encodeURIComponent(period)}` : "";
+  const res = await fetch(`${getApiBaseUrl()}/leaderboard${qs}`, {
     headers: { Accept: "application/json" },
   });
   if (!res.ok) {
