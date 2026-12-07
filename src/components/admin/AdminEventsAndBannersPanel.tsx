@@ -14,6 +14,8 @@ import {
   type AdminRevvEventItem,
   type BannerDisplayModeEnum,
   type BannerFontFamily,
+  type BannerTextAlign,
+  type BannerVignetteMode,
   type RevvEventTypeEnum,
 } from "@/lib/api-cosmetics-admin";
 
@@ -413,6 +415,11 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
   const [title, setTitle] = useState("");
   const [subtitle, setSubtitle] = useState("");
   const [fontFamily, setFontFamily] = useState<BannerFontFamily>("inter");
+  const [titleSubtitleGap, setTitleSubtitleGap] = useState<number>(4);
+  const [textAlign, setTextAlign] = useState<BannerTextAlign>("left");
+  const [vignetteMode, setVignetteMode] = useState<BannerVignetteMode>("dark");
+  const [vignetteIntensity, setVignetteIntensity] = useState<number>(0.72);
+  const [showRevvLogo, setShowRevvLogo] = useState<boolean>(false);
   const [imageUrl, setImageUrl] = useState("");
   const [actionUrl, setActionUrl] = useState("");
   const [displayMode, setDisplayMode] = useState<BannerDisplayModeEnum>("PERIODIC");
@@ -444,6 +451,11 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
     setTitle("");
     setSubtitle("");
     setFontFamily("inter");
+    setTitleSubtitleGap(4);
+    setTextAlign("left");
+    setVignetteMode("dark");
+    setVignetteIntensity(0.72);
+    setShowRevvLogo(false);
     setImageUrl("");
     setActionUrl("");
     setDisplayMode("PERIODIC");
@@ -460,6 +472,11 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
     setTitle(b.title);
     setSubtitle(b.subtitle ?? "");
     setFontFamily((b.font_family as BannerFontFamily) || "inter");
+    setTitleSubtitleGap(typeof b.title_subtitle_gap === "number" ? b.title_subtitle_gap : 4);
+    setTextAlign((b.text_align as BannerTextAlign) || "left");
+    setVignetteMode((b.vignette_mode as BannerVignetteMode) || "dark");
+    setVignetteIntensity(typeof b.vignette_intensity === "number" ? b.vignette_intensity : 0.72);
+    setShowRevvLogo(Boolean(b.show_revv_logo));
     setImageUrl(b.image_url);
     setActionUrl(b.action_url ?? "");
     setDisplayMode(b.display_mode);
@@ -485,14 +502,19 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
           title: title.trim(),
           subtitle: subtitle.trim() || null,
           font_family: fontFamily,
+          title_subtitle_gap: titleSubtitleGap,
+          text_align: textAlign,
+          vignette_mode: vignetteMode,
+          vignette_intensity: vignetteIntensity,
+          show_revv_logo: showRevvLogo,
           image_url: imageUrl.trim(),
           action_url: actionUrl.trim() || null,
           display_mode: displayMode,
           periodic_min_opens: Math.max(1, Number(minOpens) || 2),
           periodic_max_opens: Math.max(1, Number(maxOpens) || 5),
           priority: Number(priority) || 0,
-          starts_at: fromDatetimeLocalToIso(startsAt),
-          ends_at: fromDatetimeLocalToIso(endsAt),
+          starts_at: displayMode === "ONCE" ? null : fromDatetimeLocalToIso(startsAt),
+          ends_at: displayMode === "ONCE" ? null : fromDatetimeLocalToIso(endsAt),
           is_active: isActive,
         },
         editingId ?? undefined,
@@ -562,7 +584,168 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
       )}
 
       <div className="grid gap-5 lg:grid-cols-12">
-        <div className="max-h-[580px] space-y-3 overflow-y-auto pr-1 lg:col-span-7">
+        <form
+          onSubmit={(e) => void handleSubmit(e)}
+          className="space-y-4 rounded-xl border border-border/80 bg-card p-5 lg:col-span-7"
+        >
+          <div className="flex items-center gap-2 font-display text-sm font-bold uppercase">
+            <ImageIcon className="size-4 text-primary" />
+            {editingId ? "Edit Top Banner" : "Create Top Banner"}
+          </div>
+
+          <WysiwygBannerEditor
+            title={title}
+            onTitleChange={setTitle}
+            subtitle={subtitle}
+            onSubtitleChange={setSubtitle}
+            fontFamily={fontFamily}
+            onFontFamilyChange={setFontFamily}
+            titleSubtitleGap={titleSubtitleGap}
+            onTitleSubtitleGapChange={setTitleSubtitleGap}
+            textAlign={textAlign}
+            onTextAlignChange={setTextAlign}
+            vignetteMode={vignetteMode}
+            onVignetteModeChange={setVignetteMode}
+            vignetteIntensity={vignetteIntensity}
+            onVignetteIntensityChange={setVignetteIntensity}
+            showRevvLogo={showRevvLogo}
+            onShowRevvLogoChange={setShowRevvLogo}
+            imageUrl={imageUrl}
+            onImageUrlChange={setImageUrl}
+            actionUrl={actionUrl}
+            modeBadge={displayMode}
+            variant="top_banner"
+            defaultAspect="16:9"
+            titlePlaceholder="e.g. REVV Open Beta Now Live!"
+            subtitlePlaceholder="e.g. Claim your Pioneer frame before the season ends"
+          />
+
+          <div>
+            <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              Display Frequency
+            </label>
+            <select
+              value={displayMode}
+              onChange={(e) => setDisplayMode(e.target.value as BannerDisplayModeEnum)}
+              className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+            >
+              {BANNER_MODE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            {displayMode === "ONCE" && (
+              <p className="mt-1 text-[11px] text-muted-foreground">
+                Shown once per device immediately when active — no start/end date required.
+              </p>
+            )}
+          </div>
+
+          {displayMode === "PERIODIC" && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                  Min Opens
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  max={30}
+                  value={minOpens}
+                  onChange={(e) => setMinOpens(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                  Max Opens
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  max={50}
+                  value={maxOpens}
+                  onChange={(e) => setMaxOpens(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                />
+              </div>
+            </div>
+          )}
+
+          {displayMode !== "ONCE" && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                  Starts At (Optional)
+                </label>
+                <input
+                  type="datetime-local"
+                  value={startsAt}
+                  onChange={(e) => setStartsAt(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                  Ends At (Optional)
+                </label>
+                <input
+                  type="datetime-local"
+                  value={endsAt}
+                  onChange={(e) => setEndsAt(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                />
+              </div>
+            </div>
+          )}
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                Priority
+              </label>
+              <input
+                type="number"
+                value={priority}
+                onChange={(e) => setPriority(e.target.value)}
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                Action URL (Optional)
+              </label>
+              <input
+                value={actionUrl}
+                onChange={(e) => setActionUrl(e.target.value)}
+                placeholder="https://revv.one/..."
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+              />
+            </div>
+          </div>
+
+          <label className="flex items-center gap-2 text-xs font-semibold">
+            <input
+              type="checkbox"
+              checked={isActive}
+              onChange={(e) => setIsActive(e.target.checked)}
+              className="rounded border-border"
+            />
+            Banner Active
+          </label>
+
+          <button
+            type="submit"
+            disabled={saving}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+          >
+            <Save className="size-3.5" />
+            {saving ? "Saving..." : editingId ? "Update Banner" : "Create Banner"}
+          </button>
+        </form>
+
+        <div className="max-h-[760px] space-y-3 overflow-y-auto pr-1 lg:col-span-5">
           {banners.map((b) => (
             <div
               key={b.id}
@@ -626,150 +809,6 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
             </div>
           )}
         </div>
-
-        <form
-          onSubmit={(e) => void handleSubmit(e)}
-          className="space-y-3.5 rounded-xl border border-border/80 bg-card p-5 lg:col-span-5"
-        >
-          <div className="flex items-center gap-2 font-display text-sm font-bold uppercase">
-            <ImageIcon className="size-4 text-primary" />
-            {editingId ? "Edit Top Banner" : "Create Top Banner"}
-          </div>
-
-          <WysiwygBannerEditor
-            title={title}
-            onTitleChange={setTitle}
-            subtitle={subtitle}
-            onSubtitleChange={setSubtitle}
-            fontFamily={fontFamily}
-            onFontFamilyChange={setFontFamily}
-            imageUrl={imageUrl}
-            onImageUrlChange={setImageUrl}
-            actionUrl={actionUrl}
-            modeBadge={displayMode}
-            variant="top_banner"
-            defaultAspect="16:9"
-            titlePlaceholder="e.g. REVV Open Beta Now Live!"
-            subtitlePlaceholder="e.g. Claim your Pioneer frame before the season ends"
-          />
-
-          <div>
-            <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
-              Display Frequency
-            </label>
-            <select
-              value={displayMode}
-              onChange={(e) => setDisplayMode(e.target.value as BannerDisplayModeEnum)}
-              className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
-            >
-              {BANNER_MODE_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {displayMode === "PERIODIC" && (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
-                  Min Opens
-                </label>
-                <input
-                  type="number"
-                  min={1}
-                  max={30}
-                  value={minOpens}
-                  onChange={(e) => setMinOpens(e.target.value)}
-                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
-                  Max Opens
-                </label>
-                <input
-                  type="number"
-                  min={1}
-                  max={50}
-                  value={maxOpens}
-                  onChange={(e) => setMaxOpens(e.target.value)}
-                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
-                />
-              </div>
-            </div>
-          )}
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
-                Starts At (Optional)
-              </label>
-              <input
-                type="datetime-local"
-                value={startsAt}
-                onChange={(e) => setStartsAt(e.target.value)}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
-                Ends At (Optional)
-              </label>
-              <input
-                type="datetime-local"
-                value={endsAt}
-                onChange={(e) => setEndsAt(e.target.value)}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
-              />
-            </div>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
-                Priority
-              </label>
-              <input
-                type="number"
-                value={priority}
-                onChange={(e) => setPriority(e.target.value)}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
-                Action URL (Optional)
-              </label>
-              <input
-                value={actionUrl}
-                onChange={(e) => setActionUrl(e.target.value)}
-                placeholder="https://revv.one/..."
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
-              />
-            </div>
-          </div>
-
-          <label className="flex items-center gap-2 text-xs font-semibold">
-            <input
-              type="checkbox"
-              checked={isActive}
-              onChange={(e) => setIsActive(e.target.checked)}
-              className="rounded border-border"
-            />
-            Banner Active
-          </label>
-
-          <button
-            type="submit"
-            disabled={saving}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
-          >
-            <Save className="size-3.5" />
-            {saving ? "Saving..." : editingId ? "Update Banner" : "Create Banner"}
-          </button>
-        </form>
       </div>
 
       <ConfirmDialog

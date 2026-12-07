@@ -198,11 +198,19 @@ export type BannerFontFamily =
   | "jetbrains_mono"
   | "playfair";
 
+export type BannerTextAlign = "left" | "center" | "right";
+export type BannerVignetteMode = "dark" | "light" | "none";
+
 export interface AdminPromoBannerItem {
   id: string;
   title: string;
   subtitle?: string | null;
   font_family?: BannerFontFamily | string;
+  title_subtitle_gap?: number;
+  text_align?: BannerTextAlign | string;
+  vignette_mode?: BannerVignetteMode | string;
+  vignette_intensity?: number;
+  show_revv_logo?: boolean;
   image_url: string;
   action_url?: string | null;
   display_mode: BannerDisplayModeEnum;
@@ -220,6 +228,11 @@ export interface AdminUpsertPromoBannerPayload {
   title: string;
   subtitle?: string | null;
   font_family?: BannerFontFamily | string;
+  title_subtitle_gap?: number;
+  text_align?: BannerTextAlign | string;
+  vignette_mode?: BannerVignetteMode | string;
+  vignette_intensity?: number;
+  show_revv_logo?: boolean;
   image_url: string;
   action_url?: string | null;
   display_mode: BannerDisplayModeEnum;

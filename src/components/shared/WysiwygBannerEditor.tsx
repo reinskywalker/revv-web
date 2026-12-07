@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Crop, ImagePlus, Loader2, Move, RotateCcw, Type, Upload, X, ZoomIn } from "lucide-react";
 import { resolveMediaUrl, uploadCompressedMedia } from "@/lib/api";
-import type { BannerFontFamily } from "@/lib/api-cosmetics-admin";
+import type {
+  BannerFontFamily,
+  BannerTextAlign,
+  BannerVignetteMode,
+} from "@/lib/api-cosmetics-admin";
 
 export interface BannerFontOption {
   value: BannerFontFamily;
@@ -70,6 +74,16 @@ export interface WysiwygBannerEditorProps {
   onFontFamilyChange: (next: BannerFontFamily) => void;
   imageUrl: string;
   onImageUrlChange: (next: string) => void;
+  titleSubtitleGap?: number;
+  onTitleSubtitleGapChange?: (next: number) => void;
+  textAlign?: BannerTextAlign;
+  onTextAlignChange?: (next: BannerTextAlign) => void;
+  vignetteMode?: BannerVignetteMode;
+  onVignetteModeChange?: (next: BannerVignetteMode) => void;
+  vignetteIntensity?: number;
+  onVignetteIntensityChange?: (next: number) => void;
+  showRevvLogo?: boolean;
+  onShowRevvLogoChange?: (next: boolean) => void;
   actionUrl?: string;
   modeBadge?: string;
   variant?: "top_banner" | "partner_card";
@@ -87,6 +101,16 @@ export function WysiwygBannerEditor({
   onFontFamilyChange,
   imageUrl,
   onImageUrlChange,
+  titleSubtitleGap = 4,
+  onTitleSubtitleGapChange,
+  textAlign = "left",
+  onTextAlignChange,
+  vignetteMode = "dark",
+  onVignetteModeChange,
+  vignetteIntensity = 0.72,
+  onVignetteIntensityChange,
+  showRevvLogo = false,
+  onShowRevvLogoChange,
   actionUrl,
   modeBadge,
   variant = "top_banner",
@@ -119,6 +143,22 @@ export function WysiwygBannerEditor({
     ASPECT_PRESETS.find((p) => p.id === aspectId) ?? { id: "16:9", label: "16:9 Wide", ratio: 16 / 9 };
   const resolvedPreviewUrl = imageUrl ? (resolveMediaUrl(imageUrl) ?? imageUrl) : null;
   const activeFontCss = getBannerFontCss(fontFamily);
+  const clampedIntensity = Math.max(0, Math.min(1, vignetteIntensity));
+  const vignetteRgb = vignetteMode === "light" ? "255,255,255" : "0,0,0";
+  const vignetteGradient =
+    vignetteMode === "none" || clampedIntensity <= 0.01
+      ? "none"
+      : `linear-gradient(to bottom, rgba(${vignetteRgb},${clampedIntensity.toFixed(2)}) 0%, rgba(${vignetteRgb},${(clampedIntensity * 0.42).toFixed(2)}) 44%, rgba(${vignetteRgb},${(clampedIntensity * 0.06).toFixed(2)}) 74%, rgba(${vignetteRgb},${(clampedIntensity * 0.48).toFixed(2)}) 100%)`;
+  const isLightOverlay = vignetteMode === "light" && clampedIntensity >= 0.35;
+  const titleColorClass = isLightOverlay ? "text-zinc-950" : "text-white";
+  const subtitleColorClass = isLightOverlay ? "text-zinc-800/90" : "text-white/85";
+  const alignClass =
+    textAlign === "center" ? "text-center" : textAlign === "right" ? "text-right" : "text-left";
+  const hasStylingControls =
+    Boolean(onTitleSubtitleGapChange) ||
+    Boolean(onTextAlignChange) ||
+    Boolean(onVignetteModeChange) ||
+    Boolean(onShowRevvLogoChange);
 
   const handleSelectFile = (file?: File | null) => {
     if (!file) return;
@@ -291,6 +331,108 @@ export function WysiwygBannerEditor({
           })}
         </div>
       </div>
+
+      {/* Layout & Vignette Controls (when enabled) */}
+      {hasStylingControls && (
+        <div className="grid gap-3 rounded-xl border border-border/80 bg-secondary/20 p-3 sm:grid-cols-2 lg:grid-cols-4">
+          {onTextAlignChange && (
+            <div>
+              <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-muted-foreground">
+                Text Alignment
+              </label>
+              <div className="grid grid-cols-3 gap-1">
+                {(["left", "center", "right"] as const).map((al) => (
+                  <button
+                    key={al}
+                    type="button"
+                    onClick={() => onTextAlignChange(al)}
+                    className={`rounded-md py-1 text-[11px] font-bold capitalize transition ${
+                      textAlign === al
+                        ? "bg-primary text-primary-foreground"
+                        : "border border-border bg-card text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {al}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {onTitleSubtitleGapChange && (
+            <div>
+              <div className="mb-1 flex items-center justify-between font-mono text-[10px] font-semibold uppercase text-muted-foreground">
+                <span>Title–Subtitle Gap</span>
+                <span>{titleSubtitleGap}px</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={24}
+                step={1}
+                value={titleSubtitleGap}
+                onChange={(e) => onTitleSubtitleGapChange(Number(e.target.value))}
+                className="mt-1.5 w-full accent-primary"
+              />
+            </div>
+          )}
+
+          {onVignetteModeChange && (
+            <div>
+              <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-muted-foreground">
+                Vignette Scrim
+              </label>
+              <div className="grid grid-cols-3 gap-1">
+                {(["dark", "light", "none"] as const).map((vm) => (
+                  <button
+                    key={vm}
+                    type="button"
+                    onClick={() => onVignetteModeChange(vm)}
+                    className={`rounded-md py-1 text-[11px] font-bold capitalize transition ${
+                      vignetteMode === vm
+                        ? "bg-primary text-primary-foreground"
+                        : "border border-border bg-card text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {vm}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="flex flex-col justify-between gap-2">
+            {onVignetteIntensityChange && vignetteMode !== "none" && (
+              <div>
+                <div className="mb-1 flex items-center justify-between font-mono text-[10px] font-semibold uppercase text-muted-foreground">
+                  <span>Intensity</span>
+                  <span>{Math.round(clampedIntensity * 100)}%</span>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.05}
+                  value={clampedIntensity}
+                  onChange={(e) => onVignetteIntensityChange(Number(e.target.value))}
+                  className="w-full accent-primary"
+                />
+              </div>
+            )}
+            {onShowRevvLogoChange && (
+              <label className="flex cursor-pointer items-center gap-2 text-[11px] font-semibold text-foreground">
+                <input
+                  type="checkbox"
+                  checked={showRevvLogo}
+                  onChange={(e) => onShowRevvLogoChange(e.target.checked)}
+                  className="rounded border-border accent-primary"
+                />
+                Show REVV. Logo
+              </label>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Upload & Interactive Cropper */}
       <div className="rounded-xl border border-border/80 bg-secondary/20 p-3.5">
@@ -484,20 +626,23 @@ export function WysiwygBannerEditor({
                   alt={title || "Mobile Banner Preview"}
                   className="h-full w-full object-cover"
                 />
-                {/* Top dark scrim so top-left white typography always reads cleanly */}
                 <div
                   className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(to bottom, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.28) 44%, rgba(0,0,0,0.04) 74%, rgba(0,0,0,0.36) 100%)",
-                  }}
+                  style={{ background: vignetteGradient }}
                 />
-                {/* Top-Left Title & Subtitle INSIDE image with padding */}
-                {(title.trim().length > 0 || subtitle.trim().length > 0) && (
-                  <div className="absolute left-4 right-14 top-4 text-left">
+                {/* Top-Left / Aligned Title & Subtitle INSIDE image */}
+                {(showRevvLogo || title.trim().length > 0 || subtitle.trim().length > 0) && (
+                  <div className={`absolute left-4 right-14 top-4 ${alignClass}`}>
+                    {showRevvLogo && (
+                      <div
+                        className={`mb-1.5 inline-flex items-center rounded-md bg-black/55 px-2 py-0.5 text-[10px] font-black tracking-tight text-white backdrop-blur-sm`}
+                      >
+                        REVV<span className="text-[#E50914]">.</span>
+                      </div>
+                    )}
                     {title.trim().length > 0 && (
                       <p
-                        className="line-clamp-2 text-[14px] font-bold leading-snug tracking-tight text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.72)]"
+                        className={`line-clamp-2 text-[14px] font-bold leading-snug tracking-tight ${titleColorClass} ${isLightOverlay ? "" : "drop-shadow-[0_1px_6px_rgba(0,0,0,0.72)]"}`}
                         style={{ fontFamily: activeFontCss }}
                       >
                         {title}
@@ -505,8 +650,11 @@ export function WysiwygBannerEditor({
                     )}
                     {subtitle.trim().length > 0 && (
                       <p
-                        className="mt-1 line-clamp-2 text-[11px] font-medium leading-snug text-white/85 drop-shadow-[0_1px_4px_rgba(0,0,0,0.72)]"
-                        style={{ fontFamily: activeFontCss }}
+                        className={`line-clamp-2 text-[11px] font-medium leading-snug ${subtitleColorClass} ${isLightOverlay ? "" : "drop-shadow-[0_1px_4px_rgba(0,0,0,0.72)]"}`}
+                        style={{
+                          fontFamily: activeFontCss,
+                          marginTop: `${titleSubtitleGap}px`,
+                        }}
                       >
                         {subtitle}
                       </p>
