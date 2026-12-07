@@ -25,8 +25,15 @@ import {
   updateAdminNotificationTemplate,
 } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { AdminAppMenusPanel } from "./AdminAppMenusPanel";
 
-export type MasterSubTab = "brands" | "components" | "notifications" | "emails" | "settings";
+export type MasterSubTab =
+  | "brands"
+  | "components"
+  | "notifications"
+  | "emails"
+  | "settings"
+  | "menus";
 
 const TRANSMISSIONS = ["matic", "manual", "semi_auto", "dct"] as const;
 const CATEGORIES = [
@@ -190,6 +197,10 @@ export function AdminMasterDataPanel({
     settings: {
       title: `General Settings (${generalSettings.length})`,
       subtitle: "Configure global system keys and defaults.",
+    },
+    menus: {
+      title: "App Menus & Feed Shortcuts",
+      subtitle: "Manage master Feed quick-action menus, icons, routes, and active status.",
     },
   };
 
@@ -812,6 +823,8 @@ export function AdminMasterDataPanel({
       )}
 
       {/* 5. GENERAL SETTINGS */}
+      {activeMasterSub === "menus" && <AdminAppMenusPanel onNotice={onNotice} />}
+
       {activeMasterSub === "settings" && (
         <div className="hud-card p-6 space-y-5">
           <div>

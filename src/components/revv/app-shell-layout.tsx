@@ -547,6 +547,13 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
               search: { tab: "master", sub: "settings" },
               icon: Settings,
             },
+            {
+              id: "master-menus",
+              label: "App Menus",
+              to: "/admin",
+              search: { tab: "master", sub: "menus" },
+              icon: Settings,
+            },
           ],
         },
         {

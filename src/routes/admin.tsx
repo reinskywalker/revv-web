@@ -320,7 +320,8 @@ function AdminPage() {
       searchSub === "components" ||
       searchSub === "notifications" ||
       searchSub === "emails" ||
-      searchSub === "settings"
+      searchSub === "settings" ||
+      searchSub === "menus"
     ) {
       setActiveMasterSub(searchSub);
     }
