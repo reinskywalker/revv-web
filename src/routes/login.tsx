@@ -44,7 +44,7 @@ export const Route = createFileRoute("/login")({
   component: LoginPage,
 });
 
-type Step = "identifier" | "otp" | "verifying";
+type Step = "identifier" | "otp" | "verifying" | "oauth_verifying";
 const OTP_LENGTH = 6;
 
 function LoginPage() {
@@ -106,7 +106,7 @@ function LoginPage() {
     if (googleCode) {
       window.history.replaceState({}, "", "/login");
       setIsLoading(true);
-      setStep("verifying");
+      setStep("oauth_verifying");
       void (async () => {
         try {
           const tokens = await exchangeGoogleAuthCode(googleCode);
@@ -521,6 +521,19 @@ function LoginPage() {
                   <span>Continue with Google</span>
                 </button>
               </div>
+            </div>
+          )}
+
+          {/* GOOGLE OAUTH SIGN-IN SPINNER (never flashes OTP/PIN form) */}
+          {step === "oauth_verifying" && (
+            <div className="hud-card mt-8 flex flex-col items-center justify-center gap-3 p-10 text-center">
+              <Loader2 className="size-8 animate-spin text-primary" />
+              <p className="font-display text-sm font-bold uppercase tracking-wider text-foreground">
+                Signing you in…
+              </p>
+              <p className="font-mono text-xs text-muted-foreground">
+                Preparing your REVV cockpit
+              </p>
             </div>
           )}
 

@@ -29,6 +29,7 @@ import {
   Wrench,
   X,
 } from "lucide-react";
+import { FeedPostMediaAndRoute } from "@/components/feed/FeedPostMediaAndRoute";
 import { ConfirmDialog } from "@/components/revv/ConfirmDialog";
 import { JakartaRouteLiveMap } from "@/components/revv/JakartaRouteLiveMap";
 import { RevvAvatar, VerifiedCheckBadge } from "@/components/revv/RevvAvatar";
@@ -568,7 +569,6 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
             <div className="max-h-[760px] space-y-4 overflow-y-auto overscroll-contain pr-1">
               {posts.map((post) => {
                 const bikeBadge = post.motorcycle_label || post.bike_label;
-                const postImageSrc = resolveMediaUrl(post.image_url);
                 const canDeletePost =
                   Boolean(user?.id && post.author_id === user.id) ||
                   user?.role?.toLowerCase() === "administrator" ||
@@ -626,17 +626,8 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
                       </div>
                     </div>
 
-                    {/* Post Media */}
-                    {postImageSrc && (
-                      <div className="overflow-hidden rounded-xl border border-border/60 bg-black/30">
-                        <img
-                          src={postImageSrc}
-                          alt={post.caption || "Ride post media"}
-                          loading="lazy"
-                          className="max-h-96 w-full object-cover"
-                        />
-                      </div>
-                    )}
+                    {/* Post Media & Attached Route */}
+                    <FeedPostMediaAndRoute post={post} />
 
                     {/* Caption */}
                     {post.caption && (

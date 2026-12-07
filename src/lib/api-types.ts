@@ -192,6 +192,7 @@ export interface FeedPostItem {
   post_type: string;
   caption?: string | null;
   image_url?: string | null;
+  image_urls?: string[] | null;
   motorcycle_label?: string | null;
   bike_label?: string | null;
   metadata?: Record<string, unknown>;
