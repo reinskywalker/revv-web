@@ -191,9 +191,18 @@ export async function deleteAdminRevvEvent(id: string): Promise<void> {
 
 export type BannerDisplayModeEnum = "RECURRING" | "PERIODIC" | "ONCE";
 
+export type BannerFontFamily =
+  | "inter"
+  | "space_grotesk"
+  | "montserrat"
+  | "jetbrains_mono"
+  | "playfair";
+
 export interface AdminPromoBannerItem {
   id: string;
   title: string;
+  subtitle?: string | null;
+  font_family?: BannerFontFamily | string;
   image_url: string;
   action_url?: string | null;
   display_mode: BannerDisplayModeEnum;
@@ -209,6 +218,8 @@ export interface AdminPromoBannerItem {
 
 export interface AdminUpsertPromoBannerPayload {
   title: string;
+  subtitle?: string | null;
+  font_family?: BannerFontFamily | string;
   image_url: string;
   action_url?: string | null;
   display_mode: BannerDisplayModeEnum;

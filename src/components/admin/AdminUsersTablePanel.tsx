@@ -246,6 +246,7 @@ export function AdminUsersTablePanel({
             <option value="all">All Roles</option>
             <option value="administrator">Administrator</option>
             <option value="moderator">Moderator</option>
+            <option value="partner">Partner</option>
             <option value="paid_user">Paid User</option>
             <option value="user">User</option>
           </select>
@@ -488,6 +489,7 @@ export function AdminUsersTablePanel({
                     >
                       <option value="user">user</option>
                       <option value="paid_user">paid_user</option>
+                      <option value="partner">partner</option>
                       <option value="moderator">moderator</option>
                       <option value="administrator">administrator</option>
                     </select>

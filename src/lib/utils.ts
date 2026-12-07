@@ -20,8 +20,16 @@ export function isModeratorRole(role?: string | null): boolean {
   return (role ?? "").trim().toLowerCase() === "moderator";
 }
 
+export function isPartnerRole(role?: string | null): boolean {
+  return (role ?? "").trim().toLowerCase() === "partner";
+}
+
 export function canAccessAdmin(role?: string | null): boolean {
   return isAdminRole(role) || isModeratorRole(role);
+}
+
+export function canAccessPartnerPortal(role?: string | null): boolean {
+  return isPartnerRole(role) || isAdminRole(role);
 }
 
 export function formatRiderFullName(

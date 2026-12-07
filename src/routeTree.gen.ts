@@ -29,6 +29,8 @@ import { Route as ClubsIdRouteImport } from './routes/clubs/$id'
 import { Route as CommunityIdRouteImport } from './routes/community/$id'
 import { Route as ETokenRouteImport } from './routes/e/$token'
 import { Route as IdUsernameRouteImport } from './routes/id/$username'
+import { Route as PartnerDashboardRouteImport } from './routes/partner.dashboard'
+import { Route as PartnerProgramsCreateRouteImport } from './routes/partner.programs.create'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -130,6 +132,16 @@ const IdUsernameRoute = IdUsernameRouteImport.update({
   path: '/id/$username',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PartnerDashboardRoute = PartnerDashboardRouteImport.update({
+  id: '/partner/dashboard',
+  path: '/partner/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnerProgramsCreateRoute = PartnerProgramsCreateRouteImport.update({
+  id: '/partner/programs/create',
+  path: '/partner/programs/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -151,7 +163,9 @@ export interface FileRoutesByFullPath {
   '/community/$id': typeof CommunityIdRoute
   '/e/$token': typeof ETokenRoute
   '/id/$username': typeof IdUsernameRoute
+  '/partner/dashboard': typeof PartnerDashboardRoute
   '/clubs/': typeof ClubsIndexRoute
+  '/partner/programs/create': typeof PartnerProgramsCreateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -173,7 +187,9 @@ export interface FileRoutesByTo {
   '/community/$id': typeof CommunityIdRoute
   '/e/$token': typeof ETokenRoute
   '/id/$username': typeof IdUsernameRoute
+  '/partner/dashboard': typeof PartnerDashboardRoute
   '/clubs': typeof ClubsIndexRoute
+  '/partner/programs/create': typeof PartnerProgramsCreateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -196,7 +212,9 @@ export interface FileRoutesById {
   '/community/$id': typeof CommunityIdRoute
   '/e/$token': typeof ETokenRoute
   '/id/$username': typeof IdUsernameRoute
+  '/partner/dashboard': typeof PartnerDashboardRoute
   '/clubs/': typeof ClubsIndexRoute
+  '/partner/programs/create': typeof PartnerProgramsCreateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -220,7 +238,9 @@ export interface FileRouteTypes {
     | '/community/$id'
     | '/e/$token'
     | '/id/$username'
+    | '/partner/dashboard'
     | '/clubs/'
+    | '/partner/programs/create'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -242,7 +262,9 @@ export interface FileRouteTypes {
     | '/community/$id'
     | '/e/$token'
     | '/id/$username'
+    | '/partner/dashboard'
     | '/clubs'
+    | '/partner/programs/create'
   id:
     | '__root__'
     | '/'
@@ -264,7 +286,9 @@ export interface FileRouteTypes {
     | '/community/$id'
     | '/e/$token'
     | '/id/$username'
+    | '/partner/dashboard'
     | '/clubs/'
+    | '/partner/programs/create'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -287,7 +311,9 @@ export interface RootRouteChildren {
   CommunityIdRoute: typeof CommunityIdRoute
   ETokenRoute: typeof ETokenRoute
   IdUsernameRoute: typeof IdUsernameRoute
+  PartnerDashboardRoute: typeof PartnerDashboardRoute
   ClubsIndexRoute: typeof ClubsIndexRoute
+  PartnerProgramsCreateRoute: typeof PartnerProgramsCreateRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -432,6 +458,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IdUsernameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/partner/dashboard': {
+      id: '/partner/dashboard'
+      path: '/partner/dashboard'
+      fullPath: '/partner/dashboard'
+      preLoaderRoute: typeof PartnerDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partner/programs/create': {
+      id: '/partner/programs/create'
+      path: '/partner/programs/create'
+      fullPath: '/partner/programs/create'
+      preLoaderRoute: typeof PartnerProgramsCreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -455,7 +495,9 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityIdRoute: CommunityIdRoute,
   ETokenRoute: ETokenRoute,
   IdUsernameRoute: IdUsernameRoute,
+  PartnerDashboardRoute: PartnerDashboardRoute,
   ClubsIndexRoute: ClubsIndexRoute,
+  PartnerProgramsCreateRoute: PartnerProgramsCreateRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

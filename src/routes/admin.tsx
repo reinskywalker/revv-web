@@ -35,6 +35,7 @@ import {
   AdminRevvEventsPanel,
   AdminTopBannersPanel,
 } from "@/components/admin/AdminEventsAndBannersPanel";
+import { AdminPartnerModerationPanel } from "@/components/admin/AdminPartnerModerationPanel";
 import { AdminReportsPanel } from "@/components/admin/AdminReportsPanel";
 import { AdminSubscriptionsPanel } from "@/components/admin/AdminSubscriptionsPanel";
 import { AdminUsersTablePanel } from "@/components/admin/AdminUsersTablePanel";
@@ -119,6 +120,7 @@ type AdminSubTab =
   | "cosmetics"
   | "events"
   | "banners"
+  | "partners"
   | "master"
   | "news"
   | "broadcast"
@@ -205,6 +207,12 @@ const ADMIN_SECTIONS: readonly AdminNavSection[] = [
     summary: "Configure featured promotional strips across web and mobile.",
     domain: "editorial",
     superuserOnly: true,
+  },
+  {
+    id: "partners",
+    label: "Partner Programs",
+    summary: "Approve submitted Booking Pass programs and toggle In-Feed boosts.",
+    domain: "editorial",
   },
   {
     id: "broadcast",
@@ -295,7 +303,13 @@ function AdminPage() {
   const searchSub = searchObj["sub"];
   useEffect(() => {
     if (isModerator && !isSuperuser) {
-      setActiveSubTab(searchTab === "overview" ? "overview" : "news");
+      setActiveSubTab(
+        searchTab === "overview"
+          ? "overview"
+          : searchTab === "partners"
+            ? "partners"
+            : "news",
+      );
       return;
     }
     if (
@@ -305,6 +319,7 @@ function AdminPage() {
       searchTab === "cosmetics" ||
       searchTab === "events" ||
       searchTab === "banners" ||
+      searchTab === "partners" ||
       searchTab === "master" ||
       searchTab === "news" ||
       searchTab === "broadcast" ||
@@ -657,6 +672,11 @@ function AdminPage() {
           {/* TAB: DYNAMIC TOP BANNERS */}
           {isSuperuser && activeSubTab === "banners" && (
             <AdminTopBannersPanel onNotice={setNotice} />
+          )}
+
+          {/* TAB: PARTNER PROGRAMS MODERATION */}
+          {canEnterConsole && activeSubTab === "partners" && (
+            <AdminPartnerModerationPanel onNotice={setNotice} />
           )}
 
           {/* TAB 3: MASTER DATA SUB-SUBMENUS */}

@@ -14,6 +14,7 @@ import {
   Crown,
   Database,
   FileText,
+  Handshake,
   Home,
   Image as ImageIcon,
   LayoutDashboard,
@@ -56,7 +57,13 @@ import {
   markNotificationAsRead,
   type WebNotificationItem,
 } from "@/lib/api";
-import { canAccessAdmin, cn, isAdminRole, isModeratorRole } from "@/lib/utils";
+import {
+  canAccessAdmin,
+  canAccessPartnerPortal,
+  cn,
+  isAdminRole,
+  isModeratorRole,
+} from "@/lib/utils";
 
 interface AppShellLayoutProps {
   children: ReactNode;
@@ -445,6 +452,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
   const isAdministrator = isAdminRole(user?.role);
   const isModerator = isModeratorRole(user?.role);
   const canAccessAdminSection = canAccessAdmin(user?.role);
+  const canAccessPartner = canAccessPartnerPortal(user?.role);
 
   const myProfilePath = user?.username ? `/id/${encodeURIComponent(user.username)}` : "/id/me";
 
@@ -585,6 +593,13 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
           icon: ImageIcon,
         },
         {
+          id: "admin-partners",
+          label: "Partner Programs",
+          to: "/admin",
+          search: { tab: "partners" },
+          icon: Handshake,
+        },
+        {
           id: "admin-support",
           label: "Support Inbox",
           to: "/admin",
@@ -667,6 +682,16 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
       items: [
         { id: "messages", label: "Messages", to: "/messages", icon: MessageSquare },
         { id: "profile", label: "Profile", to: myProfilePath, icon: User },
+        ...(canAccessPartner
+          ? [
+              {
+                id: "partner-portal",
+                label: "Partner Program",
+                to: "/partner/dashboard",
+                icon: Handshake,
+              },
+            ]
+          : []),
       ],
     },
     ...(canAccessAdminSection
