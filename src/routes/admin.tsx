@@ -35,6 +35,7 @@ import {
   AdminRevvEventsPanel,
   AdminTopBannersPanel,
 } from "@/components/admin/AdminEventsAndBannersPanel";
+import { AdminReportsPanel } from "@/components/admin/AdminReportsPanel";
 import { AdminSubscriptionsPanel } from "@/components/admin/AdminSubscriptionsPanel";
 import { AdminUsersTablePanel } from "@/components/admin/AdminUsersTablePanel";
 import { AdminMasterDataPanel, type MasterSubTab } from "@/components/admin/AdminMasterDataPanel";
@@ -122,6 +123,7 @@ type AdminSubTab =
   | "news"
   | "broadcast"
   | "support"
+  | "reports"
   | "legal"
   | "maintenance";
 
@@ -226,6 +228,13 @@ const ADMIN_SECTIONS: readonly AdminNavSection[] = [
     superuserOnly: true,
   },
   {
+    id: "reports",
+    label: "Reports",
+    summary: "Review user/post moderation reports grouped by reported rider and manage master reasons.",
+    domain: "governance",
+    superuserOnly: true,
+  },
+  {
     id: "legal",
     label: "Privacy & Legal",
     summary: "Publish versioned terms of service and privacy policies.",
@@ -300,6 +309,7 @@ function AdminPage() {
       searchTab === "news" ||
       searchTab === "broadcast" ||
       searchTab === "support" ||
+      searchTab === "reports" ||
       searchTab === "legal" ||
       searchTab === "maintenance"
     ) {
@@ -1017,6 +1027,10 @@ function AdminPage() {
 
           {/* SUPPORT TICKETS INBOX */}
           {isSuperuser && activeSubTab === "support" && <SupportInboxTab onNotice={setNotice} />}
+
+          {isSuperuser && activeSubTab === "reports" && (
+            <AdminReportsPanel onNotice={setNotice} />
+          )}
 
           {/* PRIVACY & GLOBAL COMPLIANCE CMS */}
           {isSuperuser && activeSubTab === "legal" && <LegalCmsTab onNotice={setNotice} />}
