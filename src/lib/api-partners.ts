@@ -117,7 +117,7 @@ export async function reviewAdminPartnerProgram(
   payload: {
     status?: PartnerProgramStatus;
     is_boosted?: boolean;
-    rejection_reason?: string | null;
+    review_note?: string | null;
   },
 ): Promise<PartnerProgramItem> {
   return authRequest<PartnerProgramItem>(`/admin/partner-programs/${encodeURIComponent(id)}/review`, {

@@ -33,12 +33,15 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
 
   const handleReview = async (
     item: PartnerProgramItem,
-    update: { status?: PartnerProgramStatus; is_boosted?: boolean; rejection_reason?: string | null },
+    update: { status?: PartnerProgramStatus; is_boosted?: boolean; review_note?: string | null },
   ) => {
     setBusyId(item.id);
     setError(null);
     try {
-      await reviewAdminPartnerProgram(item.id, update);
+      await reviewAdminPartnerProgram(item.id, {
+        status: update.status ?? (item.status as PartnerProgramStatus),
+        ...update,
+      });
       onNotice?.(`Updated partner program "${item.title}".`);
       await load();
     } catch (err) {
@@ -47,6 +50,9 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
       setBusyId(null);
     }
   };
+
+  const visiblePrograms =
+    statusFilter === "ALL" ? programs : programs.filter((p) => p.status === statusFilter);
 
   return (
     <div className="space-y-5">
@@ -91,7 +97,7 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
       )}
 
       <div className="space-y-3">
-        {programs.map((p) => (
+        {visiblePrograms.map((p) => (
           <div
             key={p.id}
             className="flex flex-col gap-4 rounded-xl border border-border/80 bg-card p-4 lg:flex-row lg:items-center"
@@ -115,7 +121,9 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
                   </span>
                 )}
               </div>
-              {p.subtitle && <p className="text-xs text-foreground/85">{p.subtitle}</p>}
+              {p.subtitle && p.subtitle.trim() !== p.description.trim() && (
+                <p className="text-xs text-foreground/85">{p.subtitle}</p>
+              )}
               <p className="line-clamp-2 text-xs text-muted-foreground">{p.description}</p>
               <div className="flex flex-wrap gap-2 pt-1 font-mono text-[10px] text-muted-foreground">
                 <span>Partner: {p.partner_name}</span>
@@ -155,7 +163,7 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
                   onClick={() =>
                     void handleReview(p, {
                       status: "REJECTED",
-                      rejection_reason: "Does not meet REVV Partner guidelines.",
+                      review_note: "Does not meet REVV Partner guidelines.",
                     })
                   }
                   className="inline-flex items-center gap-1 rounded-lg border border-destructive/40 px-2.5 py-1.5 text-xs font-semibold text-destructive hover:bg-destructive/10 disabled:opacity-50"
@@ -181,7 +189,7 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
           </div>
         ))}
 
-        {!loading && programs.length === 0 && (
+        {!loading && visiblePrograms.length === 0 && (
           <div className="rounded-xl border border-border/80 bg-card p-8 text-center text-xs text-muted-foreground">
             No partner booking pass programs match this filter.
           </div>
