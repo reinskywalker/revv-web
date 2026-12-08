@@ -57,9 +57,60 @@ function CreatePartnerProgramPage() {
   const [centerLng, setCenterLng] = useState("");
   const [radiusKm, setRadiusKm] = useState("35");
 
+  const [currency, setCurrency] = useState("IDR");
   const [normalPriceLabel, setNormalPriceLabel] = useState("");
   const [memberPriceLabel, setMemberPriceLabel] = useState("");
   const [actionUrl, setActionUrl] = useState("");
+
+  const DEFAULT_CURRENCY_CFG = { symbol: "Rp", thousand: ".", decimal: ",", decimals: 0 };
+  const CURRENCY_CONFIG: Record<
+    string,
+    { symbol: string; thousand: string; decimal: string; decimals: number }
+  > = {
+    IDR: DEFAULT_CURRENCY_CFG,
+    USD: { symbol: "USD", thousand: ",", decimal: ".", decimals: 2 },
+    SGD: { symbol: "SGD", thousand: ",", decimal: ".", decimals: 2 },
+    MYR: { symbol: "RM", thousand: ",", decimal: ".", decimals: 2 },
+    EUR: { symbol: "EUR", thousand: ".", decimal: ",", decimals: 2 },
+    AUD: { symbol: "AUD", thousand: ",", decimal: ".", decimals: 2 },
+    JPY: { symbol: "JPY", thousand: ",", decimal: ".", decimals: 0 },
+    GBP: { symbol: "GBP", thousand: ",", decimal: ".", decimals: 2 },
+    CUSTOM: { symbol: "", thousand: ",", decimal: ".", decimals: 2 },
+  };
+
+  const formatNumericPrice = (raw: string, cur: string): string => {
+    if (cur === "CUSTOM") return raw;
+    const cfg = CURRENCY_CONFIG[cur] ?? DEFAULT_CURRENCY_CFG;
+    // Allow free text if user types % or letters (e.g., "20% OFF", "FREE")
+    if (/[a-zA-Z%]/.test(raw) && !/^(Rp|USD|SGD|MYR|RM|EUR|AUD|JPY|GBP)\s*/i.test(raw)) {
+      return raw;
+    }
+    const stripped = raw.replace(/^(Rp|USD|SGD|MYR|RM|EUR|AUD|JPY|GBP)\s*/i, "");
+    const normalized =
+      cfg.decimal === ","
+        ? stripped.replace(/\./g, "").replace(",", ".")
+        : stripped.replace(/,/g, "");
+    const clean = normalized.replace(/[^0-9.]/g, "");
+    if (!clean) return "";
+    const parts = clean.split(".");
+    const intRaw = parts[0] || "0";
+    const decRaw = parts[1];
+    const intFormatted = intRaw.replace(/\B(?=(\d{3})+(?!\d))/g, cfg.thousand);
+    const hasDot = clean.includes(".");
+    if (hasDot && cfg.decimals > 0) {
+      const decPart = (decRaw ?? "").slice(0, cfg.decimals);
+      return `${intFormatted}${cfg.decimal}${decPart}`;
+    }
+    return intFormatted;
+  };
+
+  const toSubmittedPriceLabel = (raw: string, cur: string): string | null => {
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
+    if (cur === "CUSTOM" || /[a-zA-Z%]/.test(trimmed)) return trimmed;
+    const cfg = CURRENCY_CONFIG[cur] ?? DEFAULT_CURRENCY_CFG;
+    return cfg.symbol ? `${cfg.symbol} ${trimmed}` : trimmed;
+  };
   const [expiresAt, setExpiresAt] = useState(defaultExpiryLocalValue);
   const [maxQuota, setMaxQuota] = useState("100");
   const [isBoosted, setIsBoosted] = useState(false);
@@ -96,8 +147,8 @@ function CreatePartnerProgramPage() {
         center_lat: geoScope === "local_radius" && centerLat ? Number(centerLat) : null,
         center_lng: geoScope === "local_radius" && centerLng ? Number(centerLng) : null,
         radius_km: geoScope === "local_radius" && radiusKm ? Number(radiusKm) : null,
-        normal_price_label: normalPriceLabel.trim() || null,
-        member_price_label: memberPriceLabel.trim() || null,
+        normal_price_label: toSubmittedPriceLabel(normalPriceLabel, currency),
+        member_price_label: toSubmittedPriceLabel(memberPriceLabel, currency),
         action_url: actionUrl.trim() || null,
         expires_at: expiryDate.toISOString(),
         max_quota: maxQuota.trim() ? Math.max(1, Number(maxQuota)) : null,
@@ -240,28 +291,63 @@ function CreatePartnerProgramPage() {
             </div>
           </div>
 
-          <div className="grid gap-3.5 sm:grid-cols-3">
+          <div className="grid gap-3.5 sm:grid-cols-4">
             <div>
               <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
-                Normal Price Label (Optional)
+                Price Currency
               </label>
-              <input
-                value={normalPriceLabel}
-                onChange={(e) => setNormalPriceLabel(e.target.value)}
-                placeholder="e.g. Rp 1.500.000"
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
-              />
+              <select
+                value={currency}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setCurrency(next);
+                  if (normalPriceLabel) setNormalPriceLabel(formatNumericPrice(normalPriceLabel, next));
+                  if (memberPriceLabel) setMemberPriceLabel(formatNumericPrice(memberPriceLabel, next));
+                }}
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+              >
+                <option value="IDR">IDR (Rp)</option>
+                <option value="USD">USD ($)</option>
+                <option value="SGD">SGD (S$)</option>
+                <option value="MYR">MYR (RM)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="AUD">AUD (A$)</option>
+                <option value="JPY">JPY (¥)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="CUSTOM">Custom Text</option>
+              </select>
             </div>
             <div>
               <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
-                REVV Member Perk Label
+                Normal Price (Optional)
+              </label>
+              <input
+                value={normalPriceLabel}
+                onChange={(e) => setNormalPriceLabel(formatNumericPrice(e.target.value, currency))}
+                placeholder={currency === "IDR" ? "5.800.000" : "350.00"}
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+              />
+              {toSubmittedPriceLabel(normalPriceLabel, currency) && (
+                <p className="mt-1 font-mono text-[10px] text-muted-foreground">
+                  Preview: {toSubmittedPriceLabel(normalPriceLabel, currency)}
+                </p>
+              )}
+            </div>
+            <div>
+              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                REVV Member Perk
               </label>
               <input
                 value={memberPriceLabel}
-                onChange={(e) => setMemberPriceLabel(e.target.value)}
-                placeholder="e.g. Rp 1.150.000 / 20% OFF"
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
+                onChange={(e) => setMemberPriceLabel(formatNumericPrice(e.target.value, currency))}
+                placeholder={currency === "IDR" ? "4.500.000 / 20% OFF" : "299.00 / 20% OFF"}
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
               />
+              {toSubmittedPriceLabel(memberPriceLabel, currency) && (
+                <p className="mt-1 font-mono text-[10px] text-emerald-400">
+                  Preview: {toSubmittedPriceLabel(memberPriceLabel, currency)}
+                </p>
+              )}
             </div>
             <div>
               <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
