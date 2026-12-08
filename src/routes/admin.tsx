@@ -264,6 +264,11 @@ function AdminPage() {
   const [activeMasterSub, setActiveMasterSub] = useState<MasterSubTab>("brands");
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState<string | null>(null);
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(null), 3500);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
   const [pendingConfirm, setPendingConfirm] = useState<AdminConfirmAction | null>(null);
   const [confirmBusy, setConfirmBusy] = useState(false);
 
@@ -608,19 +613,19 @@ function AdminPage() {
         )}
       </div>
 
-      {/* Notice Banner */}
+      {/* Floating Top-Right Toast */}
       {notice && (
         <div
           role="status"
-          className="flex items-center justify-between gap-4 rounded-2xl border border-primary/35 bg-primary/10 px-5 py-3.5 text-sm font-medium text-primary"
+          className="fixed right-5 top-5 z-50 flex max-w-sm items-center justify-between gap-3 rounded-xl border border-primary/40 bg-card/95 px-4 py-3 text-xs font-semibold text-foreground shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-top-2"
         >
-          <span>{notice}</span>
+          <span className="leading-snug">{notice}</span>
           <button
             type="button"
             onClick={() => setNotice(null)}
-            className="shrink-0 text-xs font-semibold underline-offset-4 hover:underline"
+            className="shrink-0 rounded-md px-1.5 py-0.5 text-[11px] font-bold text-primary hover:bg-primary/15"
           >
-            Dismiss
+            ✕
           </button>
         </div>
       )}

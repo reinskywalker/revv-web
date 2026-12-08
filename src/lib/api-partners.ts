@@ -118,6 +118,13 @@ export async function reviewAdminPartnerProgram(
     status?: PartnerProgramStatus;
     is_boosted?: boolean;
     review_note?: string | null;
+    title?: string;
+    subtitle?: string | null;
+    description?: string;
+    normal_price_label?: string | null;
+    member_price_label?: string | null;
+    external_url?: string | null;
+    max_quota?: number | null;
   },
 ): Promise<PartnerProgramItem> {
   return authRequest<PartnerProgramItem>(`/admin/partner-programs/${encodeURIComponent(id)}/review`, {

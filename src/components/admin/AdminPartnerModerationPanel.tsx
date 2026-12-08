@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import { CheckCircle2, Handshake, RefreshCw, Sparkles, XCircle } from "lucide-react";
+import { CheckCircle2, Handshake, Pencil, RefreshCw, Sparkles, XCircle } from "lucide-react";
 import { resolveMediaUrl } from "@/lib/api";
+import {
+  CURRENCY_OPTIONS,
+  detectCurrencyFromLabel,
+  formatNumericPrice,
+  toSubmittedPriceLabel,
+} from "@/lib/currency-format";
 import {
   fetchAdminPartnerPrograms,
   reviewAdminPartnerProgram,
@@ -14,6 +20,46 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editSubtitle, setEditSubtitle] = useState("");
+  const [editDescription, setEditDescription] = useState("");
+  const [editCurrency, setEditCurrency] = useState("IDR");
+  const [editNormalPrice, setEditNormalPrice] = useState("");
+  const [editMemberPrice, setEditMemberPrice] = useState("");
+  const [editQuota, setEditQuota] = useState("");
+  const [editActionUrl, setEditActionUrl] = useState("");
+
+  const startEditing = (p: PartnerProgramItem) => {
+    const detected = detectCurrencyFromLabel(p.member_price_label ?? p.normal_price_label);
+    setEditingId(p.id);
+    setEditTitle(p.title);
+    setEditSubtitle(p.subtitle ?? "");
+    setEditDescription(p.description);
+    setEditCurrency(detected);
+    setEditNormalPrice(
+      p.normal_price_label ? formatNumericPrice(p.normal_price_label, detected) : "",
+    );
+    setEditMemberPrice(
+      p.member_price_label ? formatNumericPrice(p.member_price_label, detected) : "",
+    );
+    setEditQuota(p.max_quota != null ? String(p.max_quota) : "");
+    setEditActionUrl(p.action_url ?? "");
+  };
+
+  const handleSaveEdit = async (p: PartnerProgramItem) => {
+    await handleReview(p, {
+      status: p.status as PartnerProgramStatus,
+      title: editTitle.trim() || p.title,
+      subtitle: editSubtitle.trim() || null,
+      description: editDescription.trim() || p.description,
+      normal_price_label: toSubmittedPriceLabel(editNormalPrice, editCurrency),
+      member_price_label: toSubmittedPriceLabel(editMemberPrice, editCurrency),
+      max_quota: editQuota.trim() ? Math.max(1, Number(editQuota)) : null,
+      external_url: editActionUrl.trim() || null,
+    });
+    setEditingId(null);
+  };
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -33,7 +79,7 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
 
   const handleReview = async (
     item: PartnerProgramItem,
-    update: { status?: PartnerProgramStatus; is_boosted?: boolean; review_note?: string | null },
+    update: Parameters<typeof reviewAdminPartnerProgram>[1],
   ) => {
     setBusyId(item.id);
     setError(null);
@@ -175,6 +221,15 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
               <button
                 type="button"
                 disabled={busyId === p.id}
+                onClick={() => (editingId === p.id ? setEditingId(null) : startEditing(p))}
+                className="inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold hover:bg-secondary disabled:opacity-50"
+              >
+                <Pencil className="size-3.5" />
+                {editingId === p.id ? "Close" : "Edit"}
+              </button>
+              <button
+                type="button"
+                disabled={busyId === p.id}
                 onClick={() => void handleReview(p, { is_boosted: !p.is_boosted })}
                 className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold disabled:opacity-50 ${
                   p.is_boosted
@@ -186,6 +241,85 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
                 {p.is_boosted ? "Unboost" : "Boost Feed"}
               </button>
             </div>
+            {editingId === p.id && (
+              <div className="mt-3 w-full space-y-3 border-t border-border/70 pt-3">
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  <input
+                    value={editTitle}
+                    onChange={(e) => setEditTitle(e.target.value)}
+                    placeholder="Title"
+                    className="rounded-lg border border-border bg-secondary/40 px-3 py-1.5 text-xs text-foreground"
+                  />
+                  <input
+                    value={editSubtitle}
+                    onChange={(e) => setEditSubtitle(e.target.value)}
+                    placeholder="Subtitle (optional)"
+                    className="rounded-lg border border-border bg-secondary/40 px-3 py-1.5 text-xs text-foreground"
+                  />
+                </div>
+                <textarea
+                  rows={2}
+                  value={editDescription}
+                  onChange={(e) => setEditDescription(e.target.value)}
+                  placeholder="Description"
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-1.5 text-xs text-foreground"
+                />
+                <div className="grid gap-2.5 sm:grid-cols-4">
+                  <select
+                    value={editCurrency}
+                    onChange={(e) => {
+                      const next = e.target.value;
+                      setEditCurrency(next);
+                      if (editNormalPrice) setEditNormalPrice(formatNumericPrice(editNormalPrice, next));
+                      if (editMemberPrice) setEditMemberPrice(formatNumericPrice(editMemberPrice, next));
+                    }}
+                    className="rounded-lg border border-border bg-secondary/40 px-2.5 py-1.5 font-mono text-xs text-foreground"
+                  >
+                    {CURRENCY_OPTIONS.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    value={editNormalPrice}
+                    onChange={(e) => setEditNormalPrice(formatNumericPrice(e.target.value, editCurrency))}
+                    placeholder="Normal price"
+                    className="rounded-lg border border-border bg-secondary/40 px-3 py-1.5 font-mono text-xs text-foreground"
+                  />
+                  <input
+                    value={editMemberPrice}
+                    onChange={(e) => setEditMemberPrice(formatNumericPrice(e.target.value, editCurrency))}
+                    placeholder="Member perk price"
+                    className="rounded-lg border border-border bg-secondary/40 px-3 py-1.5 font-mono text-xs text-foreground"
+                  />
+                  <input
+                    type="number"
+                    min={1}
+                    value={editQuota}
+                    onChange={(e) => setEditQuota(e.target.value)}
+                    placeholder="Max quota"
+                    className="rounded-lg border border-border bg-secondary/40 px-3 py-1.5 font-mono text-xs text-foreground"
+                  />
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] text-muted-foreground">
+                    Preview: {toSubmittedPriceLabel(editNormalPrice, editCurrency) ?? "-"} →{" "}
+                    <b className="text-emerald-400">
+                      {toSubmittedPriceLabel(editMemberPrice, editCurrency) ?? "-"}
+                    </b>
+                  </span>
+                  <button
+                    type="button"
+                    disabled={busyId === p.id}
+                    onClick={() => void handleSaveEdit(p)}
+                    className="rounded-lg bg-primary px-3.5 py-1.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+                  >
+                    Save Changes
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         ))}
 
