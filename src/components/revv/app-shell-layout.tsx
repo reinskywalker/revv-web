@@ -1,52 +1,33 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import * as Popover from "@radix-ui/react-popover";
 import {
-  Activity,
-  BarChart3,
   Bell,
-  Calendar,
   Check,
   CheckCheck,
   ChevronDown,
   ChevronRight,
-  Compass,
-  Crown,
-  Database,
-  FileText,
-  Handshake,
   Home,
-  Image as ImageIcon,
-  LayoutDashboard,
-  LifeBuoy,
-  LogIn,
   LogOut,
-  Mail,
-  MapPin,
-  Megaphone,
   Menu,
   MessageSquare,
   Moon,
-  Newspaper,
   PanelLeftClose,
   PanelLeftOpen,
-  Scale,
-  Settings,
+  Search,
   ShieldCheck,
-  Sliders,
-  Sparkles,
   Sun,
   Trash2,
-  Trophy,
   User,
   Users,
   Wrench,
   X,
-  type LucideIcon,
 } from "lucide-react";
 import { Wordmark } from "./wordmark";
 import { RevvAvatar, VerifiedCheckBadge } from "./RevvAvatar";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { CommandPalette } from "./command-palette";
+import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { useAuth } from "@/lib/auth-context";
 import { useTheme } from "@/lib/theme-context";
 import {
@@ -57,13 +38,8 @@ import {
   markNotificationAsRead,
   type WebNotificationItem,
 } from "@/lib/api";
-import {
-  canAccessAdmin,
-  canAccessPartnerPortal,
-  cn,
-  isAdminRole,
-  isModeratorRole,
-} from "@/lib/utils";
+import { buildEnterpriseNavGroups, flattenNavItems, type NavLeafItem } from "@/lib/nav-config";
+import { cn, isAdminRole, isModeratorRole } from "@/lib/utils";
 
 interface AppShellLayoutProps {
   children: ReactNode;
@@ -110,7 +86,7 @@ function NotificationsPopover({
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <div className="flex items-center gap-2">
               <Bell className="size-4 text-primary" />
-              <h2 className="font-display text-sm font-bold text-foreground">Notifications</h2>
+              <h2 className="text-sm font-bold text-foreground">Notifications</h2>
               {unreadCount > 0 && (
                 <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-bold text-primary">
                   {unreadCount} new
@@ -222,14 +198,17 @@ function NotificationsPopover({
 
 export function AppShellLayout({ children }: AppShellLayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const [desktopNotifOpen, setDesktopNotifOpen] = useState(false);
   const [mobileNotifOpen, setMobileNotifOpen] = useState(false);
   const [notifications, setNotifications] = useState<WebNotificationItem[]>([]);
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
-    social: true,
-    riding: true,
-    you: true,
-    admin: false,
+    feed: true,
+    community: true,
+    garage: true,
+    partner: true,
+    editorial: true,
+    platform: false,
     "admin-master": false,
   });
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -262,9 +241,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
     }
     let active = true;
     const load = async () => {
-      if (typeof document !== "undefined" && document.visibilityState === "hidden") {
-        return;
-      }
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
       try {
         const list = await fetchMyNotifications();
         if (active && Array.isArray(list)) {
@@ -275,9 +252,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
       }
     };
     const onVisibilityChange = () => {
-      if (document.visibilityState === "visible") {
-        void load();
-      }
+      if (document.visibilityState === "visible") void load();
     };
     void load();
     const timer = setInterval(load, 20000);
@@ -339,16 +314,14 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
 
     if (tripPlanId || rawRoute.startsWith("trip-planner")) {
       const search: Record<string, string> = {};
-      if (action === "review" || rawRoute.includes("events-queue")) {
-        search["tab"] = "review";
-      }
+      if (action === "review" || rawRoute.includes("events-queue")) search["tab"] = "review";
       if (communityId) search["club"] = communityId;
       if (tripPlanId) search["plan"] = tripPlanId;
-      navigate({ to: "/trip-planner", search });
+      void navigate({ to: "/trip-planner", search });
       return;
     }
     if (rawRoute.includes("events-queue") && communityId) {
-      navigate({
+      void navigate({
         to: "/clubs/$id",
         params: { id: communityId },
         search: { tab: "events", queue: "1" } as never,
@@ -356,15 +329,15 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
       return;
     }
     if (notif.notif_type === "system") {
-      navigate({ to: "/" });
+      void navigate({ to: "/" });
       return;
     }
     if (notif.notif_type === "direct_message" || rawRoute.startsWith("chat/")) {
-      navigate({ to: "/messages" });
+      void navigate({ to: "/messages" });
       return;
     }
     if (notif.notif_type === "news_highlight" || rawRoute.startsWith("news")) {
-      navigate({ to: "/news" });
+      void navigate({ to: "/news" });
       return;
     }
     if (rawRoute.startsWith("communities/") || rawRoute.startsWith("clubs/") || communityId) {
@@ -374,11 +347,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
           .replace(/^(communities|clubs)\//, "")
           .split("/")[0]
           ?.trim();
-      if (clubId) {
-        navigate({ to: "/clubs/$id", params: { id: clubId } });
-      } else {
-        navigate({ to: "/clubs" });
-      }
+      void navigate(clubId ? { to: "/clubs/$id", params: { id: clubId } } : { to: "/clubs" });
       return;
     }
     if (
@@ -391,7 +360,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
       notif.notif_type === "channel_message" ||
       notif.notif_type === "community_notice"
     ) {
-      navigate({ to: "/clubs" });
+      void navigate({ to: "/clubs" });
       return;
     }
     if (
@@ -400,7 +369,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
       notif.notif_type === "garage_comment" ||
       notif.notif_type === "service_reminder"
     ) {
-      navigate({ to: "/garage" });
+      void navigate({ to: "/garage" });
       return;
     }
     if (
@@ -411,21 +380,19 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
       notif.notif_type === "club_comment" ||
       notif.notif_type === "club_post_mention"
     ) {
-      navigate({ to: "/" });
+      void navigate({ to: "/" });
       return;
     }
     if (rawRoute.startsWith("profile/")) {
       const targetUser = rawRoute.replace(/^profile\//, "").trim();
-      if (targetUser) {
-        navigate({ to: "/id/$username", params: { username: targetUser } });
-      }
+      if (targetUser) void navigate({ to: "/id/$username", params: { username: targetUser } });
       return;
     }
     if (
       (notif.notif_type === "friend_request" || notif.notif_type === "friend_accept") &&
       notif.actor_username
     ) {
-      navigate({ to: "/id/$username", params: { username: notif.actor_username } });
+      void navigate({ to: "/id/$username", params: { username: notif.actor_username } });
     }
   };
 
@@ -445,287 +412,54 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
     clearAllMyNotifications().catch(() => {});
   };
 
-  if (!isAuthenticated) {
-    return <div className="min-h-screen bg-background text-foreground antialiased">{children}</div>;
-  }
-
+  const myProfilePath = user?.username ? `/id/${encodeURIComponent(user.username)}` : "/id/me";
   const isAdministrator = isAdminRole(user?.role);
   const isModerator = isModeratorRole(user?.role);
-  const canAccessAdminSection = canAccessAdmin(user?.role);
-  const canAccessPartner = canAccessPartnerPortal(user?.role);
-
-  const myProfilePath = user?.username ? `/id/${encodeURIComponent(user.username)}` : "/id/me";
-
-  interface NavLeafItem {
-    id: string;
-    label: string;
-    to?: string;
-    search?: Record<string, string>;
-    icon: LucideIcon;
-    exact?: boolean;
-    children?: NavLeafItem[];
-  }
-
-  interface NavGroupItem {
-    id: string;
-    label: string;
-    icon: LucideIcon;
-    items: NavLeafItem[];
-  }
-
-  const adminMenuItems: NavLeafItem[] = isAdministrator
-    ? [
-        {
-          id: "admin-overview",
-          label: "Overview & Analytics",
-          to: "/admin",
-          search: { tab: "overview" },
-          icon: BarChart3,
-        },
-        {
-          id: "admin-users",
-          label: "Users & Roles",
-          to: "/admin",
-          search: { tab: "users" },
-          icon: Users,
-        },
-        {
-          id: "admin-subscriptions",
-          label: "Subscriptions & Tiers",
-          to: "/admin",
-          search: { tab: "subscriptions" },
-          icon: Crown,
-        },
-        {
-          id: "admin-cosmetics",
-          label: "Cosmetics & Pricing",
-          to: "/admin",
-          search: { tab: "cosmetics" },
-          icon: Sparkles,
-        },
-        {
-          id: "admin-trips",
-          label: "Trip Records",
-          to: "/trip-records",
-          icon: MapPin,
-        },
-        {
-          id: "admin-analytics",
-          label: "Telemetry Analytics",
-          to: "/analytics",
-          icon: Activity,
-        },
-        {
-          id: "admin-master",
-          label: "Master Data",
-          icon: Database,
-          children: [
-            {
-              id: "master-brands",
-              label: "Brand & Motorcycle",
-              to: "/admin",
-              search: { tab: "master", sub: "brands" },
-              icon: Wrench,
-            },
-            {
-              id: "master-components",
-              label: "Components",
-              to: "/admin",
-              search: { tab: "master", sub: "components" },
-              icon: Sliders,
-            },
-            {
-              id: "master-notifications",
-              label: "Notification Templates",
-              to: "/admin",
-              search: { tab: "master", sub: "notifications" },
-              icon: Bell,
-            },
-            {
-              id: "master-emails",
-              label: "Email Templates",
-              to: "/admin",
-              search: { tab: "master", sub: "emails" },
-              icon: Mail,
-            },
-            {
-              id: "master-settings",
-              label: "General Settings",
-              to: "/admin",
-              search: { tab: "master", sub: "settings" },
-              icon: Settings,
-            },
-            {
-              id: "master-menus",
-              label: "App Menus",
-              to: "/admin",
-              search: { tab: "master", sub: "menus" },
-              icon: Settings,
-            },
-          ],
-        },
-        {
-          id: "admin-news",
-          label: "News Desk",
-          to: "/admin",
-          search: { tab: "news" },
-          icon: Newspaper,
-        },
-        {
-          id: "admin-broadcast",
-          label: "Push Broadcast",
-          to: "/admin",
-          search: { tab: "broadcast" },
-          icon: Megaphone,
-        },
-        {
-          id: "admin-events",
-          label: "REVV Events",
-          to: "/admin",
-          search: { tab: "events" },
-          icon: Calendar,
-        },
-        {
-          id: "admin-banners",
-          label: "Top Banners",
-          to: "/admin",
-          search: { tab: "banners" },
-          icon: ImageIcon,
-        },
-        {
-          id: "admin-partners",
-          label: "Partner Programs",
-          to: "/admin",
-          search: { tab: "partners" },
-          icon: Handshake,
-        },
-        {
-          id: "admin-support",
-          label: "Support Inbox",
-          to: "/admin",
-          search: { tab: "support" },
-          icon: LifeBuoy,
-        },
-        {
-          id: "admin-legal",
-          label: "Privacy & Legal",
-          to: "/admin",
-          search: { tab: "legal" },
-          icon: Scale,
-        },
-        {
-          id: "admin-health",
-          label: "System Health",
-          to: "/admin",
-          search: { tab: "maintenance" },
-          icon: Activity,
-        },
-      ]
-    : isModerator
-      ? [
-          {
-            id: "admin-overview",
-            label: "Overview & Analytics",
-            to: "/admin",
-            search: { tab: "overview" },
-            icon: LayoutDashboard,
-          },
-          {
-            id: "admin-news",
-            label: "Moderator News Desk",
-            to: "/admin",
-            search: { tab: "news" },
-            icon: Newspaper,
-          },
-          {
-            id: "mod-event-queue",
-            label: "Submitted Events Queue",
-            to: "/trip-planner",
-            search: { tab: "review" },
-            icon: Compass,
-          },
-          {
-            id: "mod-analytics",
-            label: "Telemetry Analytics",
-            to: "/analytics",
-            icon: BarChart3,
-          },
-        ]
-      : [];
-
-  const navGroups: NavGroupItem[] = [
-    {
-      id: "social",
-      label: "Social",
-      icon: Home,
-      items: [
-        { id: "home", label: "Feed", to: "/", icon: Home, exact: true },
-        { id: "clubs", label: "Clubs", to: "/clubs", icon: Users },
-        { id: "leaderboard", label: "Leaderboard", to: "/leaderboard", icon: Trophy },
-        { id: "news", label: "News", to: "/news", icon: FileText },
-      ],
-    },
-    {
-      id: "riding",
-      label: "Riding",
-      icon: Compass,
-      items: [
-        { id: "garage", label: "Garage", to: "/garage", icon: Wrench },
-        { id: "rides", label: "Routes & Radar", to: "/rides", icon: Compass },
-        { id: "trip-planner", label: "Trip Planner", to: "/trip-planner", icon: MapPin },
-      ],
-    },
-    {
-      id: "you",
-      label: "You",
-      icon: User,
-      items: [
-        { id: "messages", label: "Messages", to: "/messages", icon: MessageSquare },
-        { id: "profile", label: "Profile", to: myProfilePath, icon: User },
-        ...(canAccessPartner
-          ? [
-              {
-                id: "partner-portal",
-                label: "Partner Program",
-                to: "/partner/dashboard",
-                icon: Handshake,
-              },
-            ]
-          : []),
-      ],
-    },
-    ...(canAccessAdminSection
-      ? [
-          {
-            id: "admin",
-            label: isAdministrator ? "Operations" : "Moderation",
-            icon: LayoutDashboard,
-            items: adminMenuItems,
-          },
-        ]
-      : []),
-  ];
-
   const currentPath = location.pathname;
   const currentSearchObj = (location.search ?? {}) as Record<string, string | undefined>;
   const currentTab = currentSearchObj["tab"];
   const currentSub = currentSearchObj["sub"];
 
+  const navGroups = useMemo(
+    () => buildEnterpriseNavGroups({ role: user?.role, myProfilePath }),
+    [user?.role, myProfilePath],
+  );
+
   const isLeafActive = (item: NavLeafItem): boolean => {
-    if (!item.to) return false;
     if (item.to === "/admin") {
       if (currentPath !== "/admin") return false;
       const targetTab =
         item.search?.["tab"] ?? (isModerator && !isAdministrator ? "news" : "overview");
       const effectiveTab = currentTab ?? (isModerator && !isAdministrator ? "news" : "overview");
       if (effectiveTab !== targetTab) return false;
-      if (item.search?.["sub"]) {
-        return (currentSub ?? "brands") === item.search["sub"];
-      }
+      if (item.search?.["sub"]) return currentSub === item.search["sub"];
       return true;
+    }
+    if (item.search?.["tab"]) {
+      return currentPath === item.to && currentTab === item.search["tab"];
     }
     return item.exact ? currentPath === item.to : currentPath.startsWith(item.to);
   };
+
+  const activeNavLabel = useMemo(() => {
+    const match = flattenNavItems(navGroups).find((item) => {
+      if (item.to === "/admin") {
+        if (currentPath !== "/admin") return false;
+        const targetTab =
+          item.search?.["tab"] ?? (isModerator && !isAdministrator ? "news" : "overview");
+        const effectiveTab = currentTab ?? (isModerator && !isAdministrator ? "news" : "overview");
+        if (effectiveTab !== targetTab) return false;
+        if (item.search?.["sub"]) return currentSub === item.search["sub"];
+        return true;
+      }
+      return item.exact ? currentPath === item.to : currentPath.startsWith(item.to);
+    });
+    return match?.label ?? "Workspace";
+  }, [navGroups, currentPath, currentTab, currentSub, isModerator, isAdministrator]);
+
+  if (!isAuthenticated) {
+    return <div className="min-h-screen bg-background text-foreground antialiased">{children}</div>;
+  }
 
   const toggleGroup = (id: string) => {
     setExpandedGroups((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -734,24 +468,14 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
   const renderNavTree = (onNavigate?: () => void, collapsed = false) => {
     if (collapsed) {
       const flatItems: NavLeafItem[] = navGroups.flatMap((group) =>
-        group.items.flatMap((item): NavLeafItem[] => {
-          const firstChild = item.children?.[0];
-          if (firstChild) {
-            return [
-              {
-                id: item.id,
-                label: item.label,
-                to: firstChild.to ?? "/admin",
-                ...(firstChild.search ? { search: firstChild.search } : {}),
-                icon: item.icon,
-              },
-            ];
-          }
-          return [item];
-        }),
+        group.items.map((item) =>
+          item.children?.[0]
+            ? { ...item, ...item.children[0], id: item.id, icon: item.icon, label: item.label }
+            : item,
+        ),
       );
       return (
-        <div className="space-y-1.5">
+        <div className="space-y-1">
           {flatItems.map((item) => {
             const Icon = item.icon;
             const active =
@@ -761,19 +485,19 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
             return (
               <Link
                 key={item.id}
-                to={item.to ?? "/"}
+                to={item.to}
                 search={item.search as never}
                 onClick={onNavigate}
                 title={item.label}
                 aria-label={item.label}
                 className={cn(
-                  "mx-auto flex h-11 w-11 items-center justify-center rounded-xl transition-all",
+                  "mx-auto flex h-10 w-10 items-center justify-center rounded-lg transition-colors",
                   active
-                    ? "bg-primary/15 text-primary border border-primary/35 shadow-xs"
-                    : "text-foreground/75 hover:bg-secondary hover:text-foreground",
+                    ? "bg-primary/14 text-primary border border-primary/30"
+                    : "text-muted-foreground hover:bg-secondary hover:text-foreground",
                 )}
               >
-                <Icon className="size-5 shrink-0" />
+                <Icon className="size-[18px] shrink-0" />
               </Link>
             );
           })}
@@ -782,72 +506,68 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
     }
 
     return (
-      <div className="space-y-3.5">
+      <div className="space-y-4">
         {navGroups.map((group) => {
-          const GroupIcon = group.icon;
           const isGroupOpen = expandedGroups[group.id] ?? true;
           return (
             <div key={group.id} className="space-y-1">
               <button
                 type="button"
                 onClick={() => toggleGroup(group.id)}
-                className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground transition hover:bg-secondary/60 hover:text-foreground"
+                className="flex w-full items-center justify-between px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/85 transition hover:text-foreground"
               >
-                <span className="flex items-center gap-2">
-                  <GroupIcon className="size-3.5 text-primary" />
-                  <span>{group.label}</span>
-                </span>
+                <span>{group.label}</span>
                 {isGroupOpen ? (
-                  <ChevronDown className="size-3.5" />
+                  <ChevronDown className="size-3" />
                 ) : (
-                  <ChevronRight className="size-3.5" />
+                  <ChevronRight className="size-3" />
                 )}
               </button>
 
               {isGroupOpen && (
-                <div className="ml-2.5 space-y-0.5 border-l border-border/70 pl-2">
+                <div className="space-y-0.5">
                   {group.items.map((item) => {
                     const Icon = item.icon;
                     if (item.children && item.children.length > 0) {
                       const isSubOpen = expandedGroups[item.id] ?? currentTab === "master";
                       return (
-                        <div key={item.id} className="space-y-1">
+                        <div key={item.id} className="space-y-0.5">
                           <button
                             type="button"
                             onClick={() => toggleGroup(item.id)}
                             className={cn(
-                              "flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition-all",
+                              "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors",
                               currentPath === "/admin" && currentTab === "master"
-                                ? "bg-primary/15 text-primary font-semibold"
-                                : "text-foreground/85 hover:bg-secondary hover:text-foreground",
+                                ? "bg-primary/12 text-primary font-semibold"
+                                : "text-foreground/80 hover:bg-secondary/80 hover:text-foreground",
                             )}
                           >
-                            <span className="flex items-center gap-2.5">
+                            <span className="flex items-center gap-2.5 min-w-0">
                               <Icon className="size-4 shrink-0" />
-                              <span>{item.label}</span>
+                              <span className="truncate">{item.label}</span>
                             </span>
                             {isSubOpen ? (
-                              <ChevronDown className="size-4" />
+                              <ChevronDown className="size-3.5" />
                             ) : (
-                              <ChevronRight className="size-4" />
+                              <ChevronRight className="size-3.5" />
                             )}
                           </button>
                           {isSubOpen && (
-                            <div className="ml-3 space-y-0.5 border-l border-border/70 pl-2.5">
+                            <div className="ml-4 space-y-0.5 border-l border-border/70 pl-2">
                               {item.children.map((sub) => {
                                 const SubIcon = sub.icon;
                                 const subActive = isLeafActive(sub);
                                 return (
                                   <Link
                                     key={sub.id}
-                                    to={sub.to ?? "/admin"}
+                                    to={sub.to}
                                     search={sub.search as never}
                                     onClick={onNavigate}
                                     className={cn(
-                                      "flex items-center gap-2.5 rounded-xl px-3 py-1.5 text-xs font-medium transition-all",
+                                      "flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors",
                                       subActive
-                                        ? "bg-primary/15 text-primary font-semibold"
-                                        : "text-foreground/80 hover:bg-secondary hover:text-foreground",
+                                        ? "bg-primary/12 text-primary font-semibold"
+                                        : "text-muted-foreground hover:bg-secondary/80 hover:text-foreground",
                                     )}
                                   >
                                     <SubIcon className="size-3.5 shrink-0" />
@@ -865,14 +585,14 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
                     return (
                       <Link
                         key={item.id}
-                        to={item.to ?? "/"}
+                        to={item.to}
                         search={item.search as never}
                         onClick={onNavigate}
                         className={cn(
-                          "flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-all",
+                          "flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors",
                           active
-                            ? "bg-primary/15 text-primary font-semibold shadow-2xs"
-                            : "text-foreground/85 hover:bg-secondary hover:text-foreground",
+                            ? "bg-primary/12 text-primary font-semibold"
+                            : "text-foreground/80 hover:bg-secondary/80 hover:text-foreground",
                         )}
                       >
                         <Icon
@@ -902,6 +622,8 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
     currentPath === "/leaderboard" ||
     currentPath === "/analytics" ||
     currentPath === "/trip-records" ||
+    currentPath === "/trip-planner" ||
+    currentPath.startsWith("/partner/") ||
     currentPath === "/admin";
 
   const mobileBottomItems = [
@@ -914,14 +636,16 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground antialiased md:flex-row">
+      <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} groups={navGroups} />
+
       {/* Mobile Top App Bar */}
       <header className="sticky top-0 z-40 flex h-14 w-full items-center justify-between border-b border-border bg-background/95 px-3.5 backdrop-blur-md md:hidden">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open Navigation Menu"
-            className="rounded-xl border border-border bg-secondary/60 p-2 text-foreground transition hover:bg-secondary"
+            className="rounded-lg border border-border bg-secondary/60 p-2 text-foreground transition hover:bg-secondary"
           >
             <Menu className="size-4" />
           </button>
@@ -930,16 +654,23 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
           </Link>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setCommandOpen(true)}
+            aria-label="Quick search"
+            className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-secondary/60 text-foreground"
+          >
+            <Search className="size-4" />
+          </button>
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex size-9 items-center justify-center rounded-xl border border-border bg-secondary/60 text-foreground"
+            className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-secondary/60 text-foreground"
           >
             {resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </button>
-
           <NotificationsPopover
             open={mobileNotifOpen}
             onOpenChange={setMobileNotifOpen}
@@ -955,7 +686,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
               <button
                 type="button"
                 aria-label="Open Notifications"
-                className="relative inline-flex size-9 items-center justify-center rounded-xl border border-border bg-secondary/60 text-foreground transition hover:bg-secondary"
+                className="relative inline-flex size-8 items-center justify-center rounded-lg border border-border bg-secondary/60 text-foreground"
               >
                 <Bell className="size-4" />
                 {unreadCount > 0 && (
@@ -966,236 +697,129 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
               </button>
             }
           />
-
           {user && (
             <Link
               to={myProfilePath}
-              className="flex items-center gap-1.5 rounded-full border border-border bg-secondary/50 py-0.5 pl-0.5 pr-2.5 text-xs font-medium"
+              className="flex items-center gap-1 rounded-full border border-border bg-secondary/50 py-0.5 pl-0.5 pr-2 text-xs font-medium"
             >
               <RevvAvatar
                 src={user.avatar_url}
                 name={user.username ?? "Rider"}
                 frameCode={user.equipped_frame_code}
                 showVerifiedBadge={user.is_verified_profile}
-                size={26}
+                size={24}
               />
-              <span className="max-w-[76px] truncate">@{user.username}</span>
-              {user.is_verified_profile && <VerifiedCheckBadge size={13} />}
+              <span className="max-w-[68px] truncate">@{user.username}</span>
             </Link>
           )}
         </div>
       </header>
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex md:hidden">
-          <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
-            onClick={() => setMobileOpen(false)}
-          />
-          <div className="relative z-10 flex w-72 max-w-[82vw] flex-col border-r border-border bg-card p-5 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-border pb-4">
-              <Link to="/" onClick={() => setMobileOpen(false)}>
-                <Wordmark className="text-2xl" />
-              </Link>
-              <div className="flex items-center gap-1.5">
-                <LanguageSwitcher compact />
-                <button
-                  type="button"
-                  onClick={() => setMobileOpen(false)}
-                  aria-label="Close navigation menu"
-                  className="rounded-lg p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground"
-                >
-                  <X className="size-5" />
-                </button>
-              </div>
-            </div>
-
-            <nav className="mt-4 flex-1 overflow-y-auto pr-1">
-              {renderNavTree(() => setMobileOpen(false))}
-            </nav>
-
-            <div className="border-t border-border pt-4">
-              {user && (
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3">
-                    <RevvAvatar
-                      src={user.avatar_url}
-                      name={user.first_name || user.username || "Rider"}
-                      frameCode={user.equipped_frame_code}
-                      showVerifiedBadge={user.is_verified_profile}
-                      size={36}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex min-w-0 items-center gap-1 font-display text-sm font-bold">
-                        <span className="truncate">{user.first_name || user.username}</span>
-                        {user.is_verified_profile && <VerifiedCheckBadge size={14} />}
-                      </div>
-                      <div className="truncate text-xs text-muted-foreground">@{user.username}</div>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      logout();
-                      setMobileOpen(false);
-                    }}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-secondary py-2 text-xs font-semibold text-foreground/85 transition hover:bg-destructive/15 hover:text-destructive"
-                  >
-                    <LogOut className="size-3.5" />
-                    Sign Out
-                  </button>
-                </div>
-              )}
-            </div>
+      {/* Mobile Drawer Sheet */}
+      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+        <SheetContent side="left" className="gap-4">
+          <div className="flex items-center justify-between border-b border-border pb-3 pr-8">
+            <Link to="/" onClick={() => setMobileOpen(false)}>
+              <Wordmark className="text-2xl" />
+            </Link>
+            <LanguageSwitcher compact />
           </div>
-        </div>
-      )}
+          <nav className="flex-1 overflow-y-auto pr-1">
+            {renderNavTree(() => setMobileOpen(false))}
+          </nav>
+          {user && (
+            <div className="border-t border-border pt-3 space-y-2.5">
+              <div className="flex items-center gap-2.5">
+                <RevvAvatar
+                  src={user.avatar_url}
+                  name={user.first_name || user.username || "Rider"}
+                  frameCode={user.equipped_frame_code}
+                  showVerifiedBadge={user.is_verified_profile}
+                  size={34}
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-bold text-foreground">
+                    {user.first_name || user.username}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">@{user.username}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  logout();
+                  setMobileOpen(false);
+                }}
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-secondary py-2 text-xs font-semibold text-foreground/85 hover:bg-destructive/15 hover:text-destructive"
+              >
+                <LogOut className="size-3.5" />
+                Sign Out
+              </button>
+            </div>
+          )}
+        </SheetContent>
+      </Sheet>
 
-      {/* Desktop Left Sidebar */}
+      {/* Desktop Left Sidebar Rail */}
       <aside
         className={cn(
-          "sticky top-0 z-30 hidden h-screen shrink-0 flex-col border-r border-border bg-card/90 backdrop-blur-xl transition-[width] duration-200 md:flex",
-          sidebarCollapsed ? "w-[74px]" : "w-64",
+          "sticky top-0 z-30 hidden h-screen shrink-0 flex-col border-r border-border bg-card/95 backdrop-blur-xl transition-[width] duration-200 md:flex",
+          sidebarCollapsed ? "w-[68px]" : "w-64",
         )}
       >
         <div
           className={cn(
-            "flex border-b border-border",
-            sidebarCollapsed ? "flex-col items-center gap-3 p-3" : "flex-col gap-2.5 p-4",
+            "flex h-14 items-center border-b border-border px-3",
+            sidebarCollapsed ? "justify-center" : "justify-between px-4",
           )}
         >
-          <div className="flex w-full items-center justify-between gap-2">
-            {!sidebarCollapsed ? (
-              <Link to="/" className="inline-block transition-opacity hover:opacity-85">
-                <Wordmark className="text-2xl" />
-              </Link>
-            ) : (
-              <Link
-                to="/"
-                title="REVV Home"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 font-display text-sm font-black text-primary"
-              >
-                R
-              </Link>
-            )}
-            <div className="flex items-center gap-1.5">
-              {!sidebarCollapsed && (
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  title={resolvedTheme === "dark" ? "Light mode" : "Dark mode"}
-                  aria-label="Toggle theme"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background/80 text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
-                >
-                  {resolvedTheme === "dark" ? (
-                    <Sun className="size-4" />
-                  ) : (
-                    <Moon className="size-4" />
-                  )}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={toggleSidebarCollapsed}
-                title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-                aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background/80 text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
-              >
-                {sidebarCollapsed ? (
-                  <PanelLeftOpen className="size-4" />
-                ) : (
-                  <PanelLeftClose className="size-4" />
-                )}
-              </button>
-            </div>
-          </div>
-
+          {!sidebarCollapsed ? (
+            <Link to="/" className="inline-flex items-center transition-opacity hover:opacity-85">
+              <Wordmark className="text-2xl" />
+            </Link>
+          ) : (
+            <Link
+              to="/"
+              title="REVV Home"
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-sm font-black text-primary"
+            >
+              R
+            </Link>
+          )}
           {!sidebarCollapsed && (
-            <div className="flex items-center justify-between gap-2">
-              <LanguageSwitcher compact />
-              <NotificationsPopover
-                open={desktopNotifOpen}
-                onOpenChange={setDesktopNotifOpen}
-                notifications={notifications}
-                unreadCount={unreadCount}
-                onMarkAllRead={handleMarkAllRead}
-                onClearAll={handleClearAll}
-                onOpenNotification={handleOpenNotification}
-                onDismissNotification={handleDismissNotification}
-                side="right"
-                align="start"
-                trigger={
-                  <button
-                    type="button"
-                    aria-label="Open Notifications"
-                    className="relative inline-flex items-center gap-1.5 rounded-xl border border-border bg-secondary/70 px-2.5 py-1.5 text-xs font-semibold text-foreground transition hover:bg-secondary"
-                  >
-                    <Bell className="size-3.5 text-primary" />
-                    <span>Alerts</span>
-                    {unreadCount > 0 && (
-                      <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
-                        {unreadCount > 99 ? "99+" : unreadCount}
-                      </span>
-                    )}
-                  </button>
-                }
-              />
-            </div>
+            <button
+              type="button"
+              onClick={toggleSidebarCollapsed}
+              title="Collapse sidebar"
+              aria-label="Collapse sidebar"
+              className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              <PanelLeftClose className="size-4" />
+            </button>
           )}
         </div>
 
-        <nav className="flex-1 space-y-2 overflow-y-auto px-2.5 py-4">
+        {sidebarCollapsed && (
+          <div className="flex justify-center border-b border-border/70 py-2">
+            <button
+              type="button"
+              onClick={toggleSidebarCollapsed}
+              title="Expand sidebar"
+              aria-label="Expand sidebar"
+              className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              <PanelLeftOpen className="size-4" />
+            </button>
+          </div>
+        )}
+
+        <nav className="flex-1 overflow-y-auto px-2.5 py-4">
           {renderNavTree(undefined, sidebarCollapsed)}
-          {sidebarCollapsed && (
-            <div className="flex flex-col items-center gap-1.5 pt-2">
-              <NotificationsPopover
-                open={desktopNotifOpen}
-                onOpenChange={setDesktopNotifOpen}
-                notifications={notifications}
-                unreadCount={unreadCount}
-                onMarkAllRead={handleMarkAllRead}
-                onClearAll={handleClearAll}
-                onOpenNotification={handleOpenNotification}
-                onDismissNotification={handleDismissNotification}
-                side="right"
-                align="end"
-                trigger={
-                  <button
-                    type="button"
-                    title="Notifications"
-                    aria-label="Notifications"
-                    className="relative flex h-11 w-11 items-center justify-center rounded-xl text-foreground/75 transition hover:bg-secondary hover:text-foreground"
-                  >
-                    <Bell className="size-5 shrink-0" />
-                    {unreadCount > 0 && (
-                      <span className="absolute right-1.5 top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
-                        {unreadCount}
-                      </span>
-                    )}
-                  </button>
-                }
-              />
-              <button
-                type="button"
-                onClick={toggleTheme}
-                title={resolvedTheme === "dark" ? "Light mode" : "Dark mode"}
-                aria-label="Toggle theme"
-                className="flex h-11 w-11 items-center justify-center rounded-xl text-foreground/75 transition hover:bg-secondary hover:text-foreground"
-              >
-                {resolvedTheme === "dark" ? (
-                  <Sun className="size-5" />
-                ) : (
-                  <Moon className="size-5" />
-                )}
-              </button>
-            </div>
-          )}
         </nav>
 
-        <div className="border-t border-border bg-secondary/25 p-3">
-          {user ? (
-            sidebarCollapsed ? (
+        <div className="border-t border-border bg-secondary/20 p-2.5">
+          {user &&
+            (sidebarCollapsed ? (
               <div className="flex flex-col items-center gap-2">
                 <Link to={myProfilePath} title={`@${user.username}`}>
                   <RevvAvatar
@@ -1203,7 +827,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
                     name={user.username ?? "Rider"}
                     frameCode={user.equipped_frame_code}
                     showVerifiedBadge={user.is_verified_profile}
-                    size={38}
+                    size={34}
                   />
                 </Link>
                 <button
@@ -1211,79 +835,124 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
                   onClick={logout}
                   title="Sign Out"
                   aria-label="Sign Out"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-secondary/60 text-muted-foreground transition hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
+                  className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-destructive/15 hover:text-destructive"
                 >
                   <LogOut className="size-4" />
                 </button>
               </div>
             ) : (
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <Link
                   to={myProfilePath}
-                  className="group flex items-center gap-3 rounded-xl p-1.5 transition hover:bg-secondary/70"
+                  className="group flex items-center gap-2.5 rounded-lg p-1.5 transition hover:bg-secondary/70"
                 >
                   <RevvAvatar
                     src={user.avatar_url}
                     name={user.first_name || user.username || "Rider"}
                     frameCode={user.equipped_frame_code}
                     showVerifiedBadge={user.is_verified_profile}
-                    size={38}
+                    size={34}
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="flex min-w-0 items-center gap-1 text-sm font-bold text-foreground transition-colors group-hover:text-primary">
+                    <div className="flex min-w-0 items-center gap-1 text-xs font-bold text-foreground group-hover:text-primary">
                       <span className="truncate">{user.first_name || user.username}</span>
-                      {user.is_verified_profile && <VerifiedCheckBadge size={14} />}
+                      {user.is_verified_profile && <VerifiedCheckBadge size={13} />}
                     </div>
-                    <div className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
+                    <div className="flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground">
                       <span className="truncate">@{user.username}</span>
                       {isAdministrator && (
-                        <ShieldCheck className="inline size-3.5 shrink-0 text-primary" />
+                        <ShieldCheck className="inline size-3 shrink-0 text-primary" />
                       )}
                     </div>
                   </div>
                 </Link>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={logout}
-                    className="flex flex-1 min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-border bg-background/70 px-3 py-1.5 text-xs font-semibold text-foreground/85 transition hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
-                  >
-                    <LogOut className="size-3.5" />
-                    Sign Out
-                  </button>
-                  <Link
-                    to="/privacy"
-                    className="rounded-xl border border-border bg-background/70 px-2.5 py-2 text-xs font-medium text-muted-foreground hover:text-primary"
-                  >
-                    Legal
-                  </Link>
-                </div>
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-background/80 px-3 py-1.5 text-xs font-semibold text-muted-foreground transition hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
+                >
+                  <LogOut className="size-3.5" />
+                  Sign Out
+                </button>
               </div>
-            )
-          ) : (
-            <Link
-              to="/login"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-2.5 text-sm font-semibold text-primary-foreground shadow-xs"
-            >
-              <LogIn className="size-4" />
-              {!sidebarCollapsed && <span>Sign In</span>}
-            </Link>
-          )}
+            ))}
         </div>
       </aside>
 
-      {/* Main Content */}
-      <main className="min-w-0 flex-1 overflow-y-auto pb-20 md:pb-6">
-        <div
-          className={cn(
-            "animate-fade-in",
-            isDashboardPage && "mx-auto max-w-7xl p-4 sm:p-6 lg:p-8",
-          )}
-        >
-          {children}
-        </div>
-      </main>
+      {/* Main Content Area + Desktop Sticky Utility Bar */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-20 hidden h-14 items-center justify-between gap-4 border-b border-border bg-background/85 px-6 backdrop-blur-md md:flex">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <span className="font-semibold text-foreground">{activeNavLabel}</span>
+            <span className="text-border">·</span>
+            <span className="font-mono text-[11px]">{currentPath}</span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCommandOpen(true)}
+              className="inline-flex h-8 items-center gap-2 rounded-lg border border-border bg-secondary/50 px-3 text-xs text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
+            >
+              <Search className="size-3.5" />
+              <span>Quick jump...</span>
+              <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">
+                ⌘K
+              </kbd>
+            </button>
+
+            <LanguageSwitcher compact />
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={resolvedTheme === "dark" ? "Light mode" : "Dark mode"}
+              aria-label="Toggle theme"
+              className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              {resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            </button>
+
+            <NotificationsPopover
+              open={desktopNotifOpen}
+              onOpenChange={setDesktopNotifOpen}
+              notifications={notifications}
+              unreadCount={unreadCount}
+              onMarkAllRead={handleMarkAllRead}
+              onClearAll={handleClearAll}
+              onOpenNotification={handleOpenNotification}
+              onDismissNotification={handleDismissNotification}
+              side="bottom"
+              align="end"
+              trigger={
+                <button
+                  type="button"
+                  aria-label="Open Notifications"
+                  className="relative inline-flex size-8 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                >
+                  <Bell className="size-4" />
+                  {unreadCount > 0 && (
+                    <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                      {unreadCount > 99 ? "99+" : unreadCount}
+                    </span>
+                  )}
+                </button>
+              }
+            />
+          </div>
+        </header>
+
+        <main className="min-w-0 flex-1 overflow-y-auto pb-20 md:pb-8">
+          <div
+            className={cn(
+              "animate-fade-in",
+              isDashboardPage && "mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8",
+            )}
+          >
+            {children}
+          </div>
+        </main>
+      </div>
 
       {/* Mobile Bottom Navigation */}
       <nav

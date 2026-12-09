@@ -212,13 +212,13 @@ function RidesHubPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 space-y-6">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border/70 pb-5">
         <div>
-          <p className="text-[11px] font-mono uppercase tracking-widest text-primary">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-primary">
             Cockpit Parity Hub
           </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground">
-            Rides, Clubs & Support
+          <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            Rides, Clubs &amp; Support
           </h1>
         </div>
 

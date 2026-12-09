@@ -13,6 +13,18 @@ import {
   Users,
   Zap,
 } from "lucide-react";
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import { ChartCard } from "@/components/ui/chart-card";
 import { RequireRole } from "@/components/revv/RequireRole";
 import {
   type AdminAnalyticsResponse,
@@ -100,11 +112,6 @@ function AdminAnalyticsPage() {
   }, [data?.user_metrics, search, sortBy]);
 
   const s = data?.summary;
-  const maxDailyKm = Math.max(1, ...(data?.daily_series.map((d) => d.distance_km) ?? [1]));
-  const maxHourlyTrips = Math.max(
-    1,
-    ...(data?.hourly_distribution.map((h) => h.trips_count) ?? [1]),
-  );
   const totalBucketTrips = Math.max(
     1,
     (data?.distance_buckets ?? []).reduce((acc, b) => acc + b.count, 0),
@@ -113,16 +120,16 @@ function AdminAnalyticsPage() {
   return (
     <div className="p-4 sm:p-8 max-w-7xl mx-auto space-y-8 pb-20">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-border/70 pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-primary">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
             <BarChart3 className="size-3.5" />
             <span>Admin Data Science &amp; Telemetry</span>
           </div>
-          <h1 className="mt-2 font-display text-2xl sm:text-3xl font-black uppercase tracking-tight">
+          <h1 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Rider Analytics &amp; User Metrics
           </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground">
+          <p className="mt-1 text-sm text-muted-foreground">
             Real-time cohort engagement (DAU/WAU/MAU), distance histograms, riding hour
             distributions, and throttled user login telemetry.
           </p>
@@ -131,7 +138,7 @@ function AdminAnalyticsPage() {
           type="button"
           onClick={() => void loadAnalytics()}
           disabled={loading}
-          className="inline-flex items-center gap-2 self-start rounded-xl border border-border bg-secondary/50 px-4 py-2.5 font-mono text-xs font-bold uppercase hover:bg-secondary disabled:opacity-50"
+          className="inline-flex items-center gap-2 self-start rounded-lg border border-border bg-secondary/60 px-4 py-2 text-xs font-semibold hover:bg-secondary disabled:opacity-50"
         >
           <RefreshCw className={cn("size-3.5", loading && "animate-spin")} />
           <span>Refresh Data</span>
@@ -201,55 +208,63 @@ function AdminAnalyticsPage() {
           {/* Charts Row 1: 14-Day Distance & Activity Trend + Distance Distribution */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* 14-Day Trend */}
-            <div className="lg:col-span-2 rounded-2xl border border-border bg-card p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="font-display text-sm font-black uppercase tracking-wider">
-                    14-Day Ride Distance &amp; Active Riders Trend
-                  </h2>
-                  <p className="text-xs text-muted-foreground">
-                    Daily kilometers ridden (bars) vs active riders &amp; trips (UTC)
-                  </p>
-                </div>
-                <span className="font-mono text-[11px] text-primary">LAST 14 DAYS</span>
+            <ChartCard
+              title="14-Day Ride Distance & Active Riders Trend"
+              description="Daily kilometers ridden vs active riders & trips (UTC)"
+              className="lg:col-span-2"
+              actions={<span className="font-mono text-[11px] font-semibold text-primary">LAST 14 DAYS</span>}
+            >
+              <div className="h-56 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart
+                    data={data.daily_series.map((d) => ({ ...d, shortDay: d.day.slice(5) }))}
+                    margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+                  >
+                    <defs>
+                      <linearGradient id="analyticsKmFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.4} />
+                        <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                    <XAxis
+                      dataKey="shortDay"
+                      tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <YAxis
+                      tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "var(--popover)",
+                        border: "1px solid var(--border)",
+                        borderRadius: "10px",
+                        fontSize: "12px",
+                        color: "var(--popover-foreground)",
+                      }}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="distance_km"
+                      name="Distance (km)"
+                      stroke="var(--primary)"
+                      strokeWidth={2}
+                      fill="url(#analyticsKmFill)"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
               </div>
-
-              <div className="h-52 flex items-end gap-2 pt-6 pb-2 border-b border-border/60">
-                {data.daily_series.map((d) => {
-                  const pct = Math.max(4, Math.round((d.distance_km / maxDailyKm) * 100));
-                  const shortDay = d.day.slice(5); // MM-DD
-                  return (
-                    <div
-                      key={d.day}
-                      className="flex-1 flex flex-col items-center gap-1.5 group relative"
-                    >
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-7 z-10 whitespace-nowrap rounded bg-popover px-2 py-0.5 font-mono text-[10px] text-foreground shadow border border-border">
-                        {d.distance_km} km • {d.trips_count} trips • {d.active_riders} riders
-                      </div>
-                      <div className="w-full h-36 flex items-end justify-center">
-                        <div
-                          style={{ height: `${pct}%` }}
-                          className="w-full max-w-[26px] rounded-t-md bg-gradient-to-t from-primary/60 to-primary transition-all group-hover:brightness-125"
-                        />
-                      </div>
-                      <span className="font-mono text-[9px] text-muted-foreground">{shortDay}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            </ChartCard>
 
             {/* Distance Distribution Buckets */}
-            <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
-              <div>
-                <h2 className="font-display text-sm font-black uppercase tracking-wider">
-                  Trip Distance Distribution
-                </h2>
-                <p className="text-xs text-muted-foreground">
-                  Segmentation of rides by distance range
-                </p>
-              </div>
-
+            <ChartCard
+              title="Trip Distance Distribution"
+              description="Segmentation of rides by distance range"
+            >
               <div className="space-y-3 pt-1">
                 {data.distance_buckets.length === 0 ? (
                   <p className="text-xs text-muted-foreground py-8 text-center">
@@ -263,7 +278,7 @@ function AdminAnalyticsPage() {
                         <div className="flex items-center justify-between font-mono text-xs">
                           <span className="text-foreground font-semibold">{b.label}</span>
                           <span className="text-muted-foreground">
-                            {b.count} trips ({share}%) • {b.distance_km.toFixed(1)} km
+                            {b.count} trips ({share}%) · {b.distance_km.toFixed(1)} km
                           </span>
                         </div>
                         <div className="h-2.5 w-full rounded-full bg-secondary overflow-hidden">
@@ -277,48 +292,57 @@ function AdminAnalyticsPage() {
                   })
                 )}
               </div>
-            </div>
+            </ChartCard>
           </div>
 
           {/* Charts Row 2: 24-Hour Riding Clock + Top Garage Brands */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 rounded-2xl border border-border bg-card p-5 space-y-4">
-              <div>
-                <h2 className="font-display text-sm font-black uppercase tracking-wider">
-                  Hourly Riding Distribution (00:00 – 23:00 UTC)
-                </h2>
-                <p className="text-xs text-muted-foreground">
-                  Peak departure hours across all recorded rides
-                </p>
+            <ChartCard
+              title="Hourly Riding Distribution (00:00 – 23:00 UTC)"
+              description="Peak departure hours across all recorded rides"
+              className="lg:col-span-2"
+            >
+              <div className="h-44 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={data.hourly_distribution.map((h) => ({
+                      ...h,
+                      label: `${String(h.hour_wib).padStart(2, "0")}:00`,
+                    }))}
+                    margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                    <XAxis
+                      dataKey="label"
+                      interval={3}
+                      tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <YAxis
+                      tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "var(--popover)",
+                        border: "1px solid var(--border)",
+                        borderRadius: "10px",
+                        fontSize: "12px",
+                        color: "var(--popover-foreground)",
+                      }}
+                    />
+                    <Bar
+                      dataKey="trips_count"
+                      name="Trips"
+                      fill="var(--success)"
+                      radius={[4, 4, 0, 0]}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
               </div>
-              <div className="h-40 flex items-end gap-1.5 pt-4 pb-1 border-b border-border/60">
-                {data.hourly_distribution.map((h) => {
-                  const pct = Math.max(4, Math.round((h.trips_count / maxHourlyTrips) * 100));
-                  return (
-                    <div
-                      key={h.hour_wib}
-                      className="flex-1 flex flex-col items-center gap-1 group relative"
-                    >
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-6 z-10 whitespace-nowrap rounded bg-popover px-1.5 py-0.5 font-mono text-[10px] border border-border">
-                        {String(h.hour_wib).padStart(2, "0")}:00 — {h.trips_count} trips
-                      </div>
-                      <div className="w-full h-28 flex items-end justify-center">
-                        <div
-                          style={{ height: `${pct}%` }}
-                          className={cn(
-                            "w-full rounded-t",
-                            h.trips_count > 0 ? "bg-emerald-400/80" : "bg-secondary/60",
-                          )}
-                        />
-                      </div>
-                      <span className="font-mono text-[9px] text-muted-foreground">
-                        {String(h.hour_wib).padStart(2, "0")}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            </ChartCard>
 
             <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
               <div>

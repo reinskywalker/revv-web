@@ -4,6 +4,8 @@ import { Globe2, RefreshCw, ShieldCheck } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { RichHtmlContent } from "@/components/revv/RichHtmlContent";
 import { fetchLegalDocuments, type LegalDocumentItem } from "@/lib/api";
+import { useAuth } from "@/lib/auth-context";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -20,6 +22,7 @@ export const Route = createFileRoute("/privacy")({
 });
 
 function PrivacyCompliancePage() {
+  const { isAuthenticated } = useAuth();
   const [docs, setDocs] = useState<LegalDocumentItem[]>([]);
   const [selectedSlug, setSelectedSlug] = useState<string>("");
   const [loading, setLoading] = useState(true);
@@ -48,7 +51,12 @@ function PrivacyCompliancePage() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader />
 
-      <section className="relative overflow-hidden border-b border-border/60 bg-background pt-32 pb-16">
+      <section
+        className={cn(
+          "relative overflow-hidden border-b border-border/60 bg-background pb-14",
+          isAuthenticated ? "pt-8" : "pt-32",
+        )}
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/2 h-[380px] w-[620px] -translate-x-1/2 rounded-full opacity-20 blur-3xl"

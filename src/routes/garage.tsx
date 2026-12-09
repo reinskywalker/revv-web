@@ -38,6 +38,7 @@ import {
 } from "@/lib/api-rider";
 import { useAuth } from "@/lib/auth-context";
 import { getErrorMessage } from "@/lib/utils";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/garage")({
   head: () => ({
@@ -64,7 +65,14 @@ function GaragePage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [notice, setNotice] = useState<{ type: "success" | "error"; message: string } | null>(null);
+  const setNotice = useCallback(
+    (next: { type: "success" | "error"; message: string } | null) => {
+      if (!next) return;
+      if (next.type === "error") toast.error(next.message);
+      else toast.success(next.message);
+    },
+    [],
+  );
 
   const [editingBike, setEditingBike] = useState<GarageMotorcycle | null>(null);
   const [odometerBike, setOdometerBike] = useState<GarageMotorcycle | null>(null);
@@ -109,15 +117,21 @@ function GaragePage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [setNotice]);
 
-  const handleMaintenanceError = useCallback((message: string) => {
-    setNotice({ type: "error", message });
-  }, []);
+  const handleMaintenanceError = useCallback(
+    (message: string) => {
+      setNotice({ type: "error", message });
+    },
+    [setNotice],
+  );
 
-  const handleMaintenanceNotice = useCallback((message: string) => {
-    setNotice({ type: "success", message });
-  }, []);
+  const handleMaintenanceNotice = useCallback(
+    (message: string) => {
+      setNotice({ type: "success", message });
+    },
+    [setNotice],
+  );
 
   const handleSelectCatalogBrand = async (brandIdStr: string) => {
     setSelectedBrandId(brandIdStr);
@@ -292,11 +306,11 @@ function GaragePage() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 border-b border-border/50 pb-6 sm:flex-row sm:items-center">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-primary">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
             <Bike className="size-3.5" />
             <span>Digital Garage Telemetry</span>
           </div>
-          <h1 className="font-display mt-1 text-3xl font-black uppercase tracking-tight text-foreground sm:text-4xl">
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             My Machines
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -305,45 +319,25 @@ function GaragePage() {
         </div>
 
         {/* Quick Fleet Stats */}
-        <div className="flex items-center gap-4">
-          <div className="rounded-xl border border-border bg-card/60 px-4 py-2.5 text-right backdrop-blur">
-            <span className="font-mono text-[10px] uppercase text-muted-foreground block">
+        <div className="flex items-center gap-3">
+          <div className="rounded-xl border border-border bg-card/70 px-4 py-2.5 text-right backdrop-blur">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">
               Fleet Size
             </span>
-            <span className="font-display text-xl font-black text-foreground">
+            <span className="tabular-nums text-xl font-bold text-foreground">
               {garage.length} {garage.length === 1 ? "Unit" : "Units"}
             </span>
           </div>
-          <div className="rounded-xl border border-border bg-card/60 px-4 py-2.5 text-right backdrop-blur">
-            <span className="font-mono text-[10px] uppercase text-muted-foreground block">
+          <div className="rounded-xl border border-border bg-card/70 px-4 py-2.5 text-right backdrop-blur">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">
               Total Logged
             </span>
-            <span className="font-display text-xl font-black text-primary">
-              {totalKm.toLocaleString()} KM
+            <span className="tabular-nums text-xl font-bold text-primary">
+              {totalKm.toLocaleString()} km
             </span>
           </div>
         </div>
       </div>
-
-      {/* Notice Banner */}
-      {notice && (
-        <div
-          className={`flex items-center justify-between rounded-xl border p-4 text-xs font-mono ${
-            notice.type === "success"
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-              : "border-destructive/30 bg-destructive/10 text-destructive"
-          }`}
-        >
-          <span>{notice.message}</span>
-          <button
-            type="button"
-            onClick={() => setNotice(null)}
-            className="text-muted-foreground hover:text-foreground"
-          >
-            ✕
-          </button>
-        </div>
-      )}
 
       <div className="grid gap-8 lg:grid-cols-3">
         {/* ADD MOTORCYCLE FORM */}

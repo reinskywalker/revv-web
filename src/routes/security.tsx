@@ -15,6 +15,7 @@ import {
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { useAuth } from "@/lib/auth-context";
 import { useI18n, type WebLocale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/security")({
   head: () => ({
@@ -714,7 +715,12 @@ function SecurityPage() {
           }}
           aria-hidden="true"
         />
-        <div className="relative mx-auto w-full max-w-6xl px-6 pb-20 pt-28 sm:pt-32">
+        <div
+          className={cn(
+            "relative mx-auto w-full max-w-6xl px-6 pb-20",
+            isAuthenticated ? "pt-8" : "pt-28 sm:pt-32",
+          )}
+        >
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">
             <ShieldCheck className="size-3.5" />
             {c.eyebrow}

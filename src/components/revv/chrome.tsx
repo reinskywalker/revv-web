@@ -133,7 +133,12 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const { isAuthenticated } = useAuth();
   const { t } = useI18n();
+
+  if (isAuthenticated) {
+    return null;
+  }
 
   return (
     <footer className="border-t border-border/80 bg-card/40">

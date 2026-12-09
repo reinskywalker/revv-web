@@ -165,16 +165,16 @@ function AdminTripRecordsPage() {
   return (
     <div className="p-4 sm:p-8 max-w-7xl mx-auto space-y-6 pb-20">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-border/70 pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-primary">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
             <Compass className="size-3.5" />
             <span>Admin Telemetry Inspector</span>
           </div>
-          <h1 className="mt-2 font-display text-2xl sm:text-3xl font-black uppercase tracking-tight">
+          <h1 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Rider Trip Records
           </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground">
+          <p className="mt-1 text-sm text-muted-foreground">
             Inspect recent rides across all riders or browse per rider (sorted A–Z) with expandable
             trip cards and interactive GPS map telemetry.
           </p>
@@ -187,7 +187,7 @@ function AdminTripRecordsPage() {
               ? void loadRecent(1, false, search)
               : void loadRiders(1, false, search)
           }
-          className="inline-flex items-center gap-2 self-start rounded-xl border border-border bg-secondary/50 px-4 py-2.5 font-mono text-xs font-bold uppercase hover:bg-secondary"
+          className="inline-flex items-center gap-2 self-start rounded-lg border border-border bg-secondary/60 px-4 py-2 text-xs font-semibold hover:bg-secondary"
         >
           <RefreshCw className="size-3.5" />
           <span>Refresh</span>

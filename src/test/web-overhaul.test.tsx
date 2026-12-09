@@ -1,7 +1,40 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
+
+const mockNavigate = vi.fn();
+const mockUseAuth = vi.fn(() => ({
+  isAuthenticated: false,
+  isLoading: false,
+  user: null,
+  login: vi.fn(),
+  logout: vi.fn(),
+  refreshUser: vi.fn(),
+}));
+
+vi.mock("@tanstack/react-router", () => ({
+  Link: ({
+    to,
+    children,
+    ...props
+  }: AnchorHTMLAttributes<HTMLAnchorElement> & { to?: string; children?: ReactNode }) => (
+    <a href={to ?? "#"} {...props}>
+      {children}
+    </a>
+  ),
+  useNavigate: () => mockNavigate,
+}));
+
+vi.mock("@/lib/auth-context", () => ({
+  useAuth: () => mockUseAuth(),
+}));
+
 import { AppOpenBanner } from "@/components/revv/AppOpenBanner";
+import { SiteFooter } from "@/components/revv/chrome";
+import { CommandPalette } from "@/components/revv/command-palette";
 import { RevvAvatar } from "@/components/revv/RevvAvatar";
+import { buildEnterpriseNavGroups, flattenNavItems } from "@/lib/nav-config";
+import { I18nProvider } from "@/lib/i18n";
 import {
   clearSavedSession,
   fetchPublicUserAchievements,
@@ -242,5 +275,102 @@ describe("Web Overhaul: AppOpenBanner, ThemeProvider, RevvAvatar & Country Curre
       "Rey Skywalker",
     );
     expect(formatDuration(3900)).toBe("1h 5m");
+  });
+
+  it("enforces backend-aligned RBAC across the 6 enterprise navigation groups", () => {
+    const riderGroups = buildEnterpriseNavGroups({
+      role: "rider",
+      myProfilePath: "/id/alex",
+    });
+    expect(riderGroups.map((g) => g.id)).toEqual(["feed", "community", "garage"]);
+    const riderItems = flattenNavItems(riderGroups);
+    expect(riderItems.some((item) => item.id === "profile" && item.to === "/id/alex")).toBe(true);
+    expect(riderItems.some((item) => item.to === "/analytics")).toBe(false);
+
+    const partnerGroups = buildEnterpriseNavGroups({
+      role: "partner",
+      myProfilePath: "/id/partner",
+    });
+    expect(partnerGroups.map((g) => g.id)).toEqual(["feed", "community", "garage", "partner"]);
+
+    const modGroups = buildEnterpriseNavGroups({
+      role: "moderator",
+      myProfilePath: "/id/mod",
+    });
+    expect(modGroups.map((g) => g.id)).toEqual(["feed", "community", "garage", "editorial"]);
+    const modItems = flattenNavItems(modGroups);
+    expect(modItems.map((i) => i.id)).toContain("admin-partners");
+    expect(modItems.map((i) => i.id)).not.toContain("admin-analytics");
+    expect(modItems.map((i) => i.id)).not.toContain("admin-trips");
+    expect(modItems.map((i) => i.id)).not.toContain("admin-reports");
+
+    const adminGroups = buildEnterpriseNavGroups({
+      role: "administrator",
+      myProfilePath: "/id/admin",
+    });
+    expect(adminGroups.map((g) => g.id)).toEqual([
+      "feed",
+      "community",
+      "garage",
+      "partner",
+      "editorial",
+      "platform",
+    ]);
+    const adminItems = flattenNavItems(adminGroups);
+    expect(adminItems.some((item) => item.id === "master-brands")).toBe(true);
+    expect(adminItems.some((item) => item.to === "/analytics")).toBe(true);
+  });
+
+  it("isolates SiteFooter to public views and supports CommandPalette keyboard navigation", () => {
+    Element.prototype.scrollIntoView = vi.fn();
+    globalThis.ResizeObserver ??= class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+
+    mockUseAuth.mockReturnValue({
+      isAuthenticated: false,
+      isLoading: false,
+      user: null,
+      login: vi.fn(),
+      logout: vi.fn(),
+      refreshUser: vi.fn(),
+    });
+    const publicRender = render(
+      <I18nProvider>
+        <SiteFooter />
+      </I18nProvider>,
+    );
+    expect(publicRender.container.querySelector("footer")).not.toBeNull();
+    publicRender.unmount();
+
+    mockUseAuth.mockReturnValue({
+      isAuthenticated: true,
+      isLoading: false,
+      user: null,
+      login: vi.fn(),
+      logout: vi.fn(),
+      refreshUser: vi.fn(),
+    });
+    const authedRender = render(
+      <I18nProvider>
+        <SiteFooter />
+      </I18nProvider>,
+    );
+    expect(authedRender.container.firstChild).toBeNull();
+    authedRender.unmount();
+
+    const groups = buildEnterpriseNavGroups({ role: "rider", myProfilePath: "/id/alex" });
+    const onOpenChange = vi.fn();
+    mockNavigate.mockClear();
+
+    render(<CommandPalette open={true} onOpenChange={onOpenChange} groups={groups} />);
+    fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+
+    fireEvent.click(screen.getByText("Digital Garage"));
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(mockNavigate).toHaveBeenCalledWith({ to: "/garage", search: undefined });
   });
 });

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { toast } from "sonner";
 import {
   ArrowDown,
   ArrowUp,
@@ -165,7 +166,14 @@ function TripPlannerPage() {
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(
     initialSearch.get("plan") ?? null,
   );
-  const [notice, setNotice] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
+  const setNotice = useCallback(
+    (next: { kind: "ok" | "err"; text: string } | null) => {
+      if (!next) return;
+      if (next.kind === "err") toast.error(next.text);
+      else toast.success(next.text);
+    },
+    [],
+  );
 
   // Create / Edit modal state
   const [editorOpen, setEditorOpen] = useState(false);
@@ -237,7 +245,7 @@ function TripPlannerPage() {
     } finally {
       setLoading(false);
     }
-  }, [clubFilter, isAuthenticated]);
+  }, [clubFilter, isAuthenticated, setNotice]);
 
   useEffect(() => {
     void loadAll();
@@ -525,9 +533,12 @@ function TripPlannerPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-border/70 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-primary">
+            Route &amp; Pack Operations
+          </p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
             Trip Planner &amp; Club Queue
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -538,28 +549,12 @@ function TripPlannerPage() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90"
         >
           <Plus className="size-4" />
           New Trip Plan
         </button>
       </div>
-
-      {notice && (
-        <div
-          className={cn(
-            "flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium",
-            notice.kind === "ok"
-              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-              : "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300",
-          )}
-        >
-          <span>{notice.text}</span>
-          <button type="button" onClick={() => setNotice(null)} aria-label="Dismiss notice">
-            <X className="size-4" />
-          </button>
-        </div>
-      )}
 
       {/* Tabs & Club Filter */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">

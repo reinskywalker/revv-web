@@ -1,9 +1,15 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, CalendarClock, Globe, Loader2, Save } from "lucide-react";
+import { CalendarClock, Globe, Loader2, Save } from "lucide-react";
 import { RequireRole } from "@/components/revv/RequireRole";
 import { WysiwygBannerEditor } from "@/components/shared/WysiwygBannerEditor";
+import { PageHeader } from "@/components/ui/page-header";
 import type { BannerFontFamily } from "@/lib/api-cosmetics-admin";
+import {
+  CURRENCY_OPTIONS,
+  formatNumericPrice,
+  toSubmittedPriceLabel,
+} from "@/lib/currency-format";
 import {
   createPartnerProgram,
   type PartnerGeoScope,
@@ -61,56 +67,6 @@ function CreatePartnerProgramPage() {
   const [normalPriceLabel, setNormalPriceLabel] = useState("");
   const [memberPriceLabel, setMemberPriceLabel] = useState("");
   const [actionUrl, setActionUrl] = useState("");
-
-  const DEFAULT_CURRENCY_CFG = { symbol: "Rp", thousand: ".", decimal: ",", decimals: 0 };
-  const CURRENCY_CONFIG: Record<
-    string,
-    { symbol: string; thousand: string; decimal: string; decimals: number }
-  > = {
-    IDR: DEFAULT_CURRENCY_CFG,
-    USD: { symbol: "USD", thousand: ",", decimal: ".", decimals: 2 },
-    SGD: { symbol: "SGD", thousand: ",", decimal: ".", decimals: 2 },
-    MYR: { symbol: "RM", thousand: ",", decimal: ".", decimals: 2 },
-    EUR: { symbol: "EUR", thousand: ".", decimal: ",", decimals: 2 },
-    AUD: { symbol: "AUD", thousand: ",", decimal: ".", decimals: 2 },
-    JPY: { symbol: "JPY", thousand: ",", decimal: ".", decimals: 0 },
-    GBP: { symbol: "GBP", thousand: ",", decimal: ".", decimals: 2 },
-    CUSTOM: { symbol: "", thousand: ",", decimal: ".", decimals: 2 },
-  };
-
-  const formatNumericPrice = (raw: string, cur: string): string => {
-    if (cur === "CUSTOM") return raw;
-    const cfg = CURRENCY_CONFIG[cur] ?? DEFAULT_CURRENCY_CFG;
-    // Allow free text if user types % or letters (e.g., "20% OFF", "FREE")
-    if (/[a-zA-Z%]/.test(raw) && !/^(Rp|USD|SGD|MYR|RM|EUR|AUD|JPY|GBP)\s*/i.test(raw)) {
-      return raw;
-    }
-    const stripped = raw.replace(/^(Rp|USD|SGD|MYR|RM|EUR|AUD|JPY|GBP)\s*/i, "");
-    const normalized =
-      cfg.decimal === ","
-        ? stripped.replace(/\./g, "").replace(",", ".")
-        : stripped.replace(/,/g, "");
-    const clean = normalized.replace(/[^0-9.]/g, "");
-    if (!clean) return "";
-    const parts = clean.split(".");
-    const intRaw = parts[0] || "0";
-    const decRaw = parts[1];
-    const intFormatted = intRaw.replace(/\B(?=(\d{3})+(?!\d))/g, cfg.thousand);
-    const hasDot = clean.includes(".");
-    if (hasDot && cfg.decimals > 0) {
-      const decPart = (decRaw ?? "").slice(0, cfg.decimals);
-      return `${intFormatted}${cfg.decimal}${decPart}`;
-    }
-    return intFormatted;
-  };
-
-  const toSubmittedPriceLabel = (raw: string, cur: string): string | null => {
-    const trimmed = raw.trim();
-    if (!trimmed) return null;
-    if (cur === "CUSTOM" || /[a-zA-Z%]/.test(trimmed)) return trimmed;
-    const cfg = CURRENCY_CONFIG[cur] ?? DEFAULT_CURRENCY_CFG;
-    return cfg.symbol ? `${cfg.symbol} ${trimmed}` : trimmed;
-  };
   const [expiresAt, setExpiresAt] = useState(defaultExpiryLocalValue);
   const [maxQuota, setMaxQuota] = useState("100");
   const [isBoosted, setIsBoosted] = useState(false);
@@ -164,24 +120,15 @@ function CreatePartnerProgramPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6">
-      <div className="flex items-center justify-between gap-3">
-        <div>
-          <Link
-            to="/partner/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground"
-          >
-            <ArrowLeft className="size-3.5" />
-            Back to Partner Dashboard
-          </Link>
-          <h1 className="mt-1.5 font-display text-2xl font-black tracking-tight text-foreground">
-            Create Booking Pass Program
-          </h1>
-          <p className="text-xs text-muted-foreground">
-            Generic digital booking pass valid anytime until expiration — ideal for big bike
-            training, track days, coaching, and brand/oil collaborations.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Partner Booking Pass"
+        title="Create Booking Pass Program"
+        description="Generic digital booking pass valid anytime until expiration — ideal for big bike training, track days, coaching, and brand/oil collaborations."
+        breadcrumbs={[
+          { label: "Partner Portal", to: "/partner/dashboard" },
+          { label: "Create Program" },
+        ]}
+      />
 
       {error && (
         <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 font-mono text-xs text-destructive">

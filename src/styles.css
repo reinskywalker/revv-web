@@ -4,8 +4,8 @@
 @custom-variant dark (&:where(.dark, .dark *, :root:not(.light), :root:not(.light) *));
 
 @theme inline {
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-background: var(--background);
@@ -185,16 +185,19 @@
   overscroll-behavior: contain;
 }
 
-/* Global typography legibility & theme-safe contrast overrides */
+/* Typography helpers — keep monospace authentic while giving numeric readouts clean tabular alignment */
 .font-mono {
-  font-family: var(--font-sans) !important;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 code,
 pre,
 kbd,
 .code-mono {
-  font-family: var(--font-mono) !important;
+  font-family: var(--font-mono);
 }
 
 :root.light .text-emerald-400 {

@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { toast } from "sonner";
 import {
   AlertTriangle,
   AtSign,
@@ -29,6 +30,9 @@ import {
 import { ConfirmDialog } from "@/components/revv/ConfirmDialog";
 import { RequireRole } from "@/components/revv/RequireRole";
 import { RichTextEditor } from "@/components/revv/RichTextEditor";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import { AdminOverviewAnalyticsPanel } from "@/components/admin/AdminOverviewAnalyticsPanel";
 import { AdminCosmeticsPanel } from "@/components/admin/AdminCosmeticsPanel";
 import {
@@ -263,12 +267,15 @@ function AdminPage() {
   const [activeSubTab, setActiveSubTab] = useState<AdminSubTab>("overview");
   const [activeMasterSub, setActiveMasterSub] = useState<MasterSubTab>("brands");
   const [loading, setLoading] = useState(true);
-  const [notice, setNotice] = useState<string | null>(null);
-  useEffect(() => {
-    if (!notice) return;
-    const timer = window.setTimeout(() => setNotice(null), 3500);
-    return () => window.clearTimeout(timer);
-  }, [notice]);
+  const loadedResourcesRef = useRef<Set<string>>(new Set());
+  const setNotice = useCallback((msg: string | null) => {
+    if (!msg) return;
+    if (/failed|error|unable|choose|cannot|invalid/i.test(msg)) {
+      toast.error(msg);
+    } else {
+      toast.success(msg);
+    }
+  }, []);
   const [pendingConfirm, setPendingConfirm] = useState<AdminConfirmAction | null>(null);
   const [confirmBusy, setConfirmBusy] = useState(false);
 
@@ -385,87 +392,111 @@ function AdminPage() {
     }
   };
 
-  const refreshAllAdminData = useCallback(async () => {
-    try {
-      setLoading(true);
-      let failedCount = 0;
-      const track = <T,>(promise: Promise<T>, fallback: T): Promise<T> =>
-        promise.catch(() => {
-          failedCount += 1;
-          return fallback;
-        });
+  const loadTabData = useCallback(
+    async (tab: AdminSubTab, { force = false }: { force?: boolean } = {}) => {
+      try {
+        const cache = loadedResourcesRef.current;
+        if (force) {
+          cache.delete("dashboard");
+          cache.delete(tab);
+        }
+        const needDashboard = !cache.has("dashboard");
+        const needTab = !cache.has(tab);
+        if (!needDashboard && !needTab) {
+          setLoading(false);
+          return;
+        }
+        setLoading(true);
+        let failedCount = 0;
+        const track = <T,>(promise: Promise<T>, fallback: T): Promise<T> =>
+          promise.catch(() => {
+            failedCount += 1;
+            return fallback;
+          });
 
-      if (isModerator && !isSuperuser) {
-        const [statsRes, newsRes] = await Promise.all([
-          track(fetchAdminDashboard(), null),
-          track(fetchAdminNewsArticles(), []),
-        ]);
-        if (statsRes) setAdminStats(statsRes);
-        setAdminNews(newsRes);
+        if (needDashboard) {
+          const stats = await track(fetchAdminDashboard(), null);
+          if (stats) setAdminStats(stats);
+          cache.add("dashboard");
+        }
+
+        if (tab === "overview" && isSuperuser && (force || !cache.has("analytics"))) {
+          const analyticsRes = await track(fetchAdminAnalytics(), null);
+          if (analyticsRes) setAnalyticsData(analyticsRes);
+          cache.add("analytics");
+        } else if (
+          (tab === "users" || tab === "subscriptions") &&
+          isSuperuser &&
+          (force || !cache.has("users"))
+        ) {
+          setAdminUsers(await track(fetchAdminUsers(), []));
+          cache.add("users");
+        } else if (tab === "master" && isSuperuser && (force || !cache.has("master"))) {
+          const [brands, motos, comps, notifs, emails, settings] = await Promise.all([
+            track(fetchAdminBrands(), []),
+            track(fetchAdminMotorcycles(), []),
+            track(fetchAdminComponents(), []),
+            track(fetchAdminNotificationTemplates(), []),
+            track(fetchAdminEmailTemplates(), []),
+            track(fetchAdminGeneralSettings(), []),
+          ]);
+          setAdminBrands(brands);
+          setAdminMotorcycles(motos);
+          setAdminComponents(comps);
+          setNotifTemplates(notifs);
+          setEmailTemplates(emails);
+          setGeneralSettings(settings);
+          cache.add("master");
+        } else if (tab === "news" && (force || !cache.has("news"))) {
+          setAdminNews(await track(fetchAdminNewsArticles(), []));
+          cache.add("news");
+        } else if (tab === "broadcast" && isSuperuser && (force || !cache.has("broadcast"))) {
+          const [broadcasts, newsRes, users] = await Promise.all([
+            track(fetchAdminBroadcasts(), []),
+            cache.has("news") && !force
+              ? Promise.resolve(adminNews)
+              : track(fetchAdminNewsArticles(), []),
+            cache.has("users") && !force
+              ? Promise.resolve(adminUsers)
+              : track(fetchAdminUsers(), []),
+          ]);
+          setAdminBroadcasts(broadcasts);
+          setAdminNews(newsRes);
+          setAdminUsers(users);
+          cache.add("broadcast");
+          cache.add("news");
+          cache.add("users");
+        } else if (tab === "maintenance" && isSuperuser && (force || !cache.has("maintenance"))) {
+          const sysStatus = await track(fetchAdminSystemStatus(), null);
+          if (sysStatus) {
+            setSystemStatus(sysStatus);
+            setIsMaintenance(sysStatus.is_maintenance);
+            setStatusTitle(sysStatus.title);
+            setStatusMessage(sysStatus.message);
+            setStatusIcon(sysStatus.icon);
+          }
+          cache.add("maintenance");
+        }
+
+        cache.add(tab);
         if (failedCount > 0) {
           setNotice(
             `${failedCount} administrator data request${failedCount === 1 ? "" : "s"} failed to load.`,
           );
         }
-        return;
+      } catch (err) {
+        setNotice(err instanceof Error ? err.message : "Failed to load administrator data.");
+      } finally {
+        setLoading(false);
       }
+    },
+    [adminNews, adminUsers, isSuperuser, setNotice],
+  );
 
-      const [
-        stats,
-        analyticsRes,
-        users,
-        brands,
-        motos,
-        comps,
-        notifs,
-        emails,
-        settings,
-        newsRes,
-        broadcasts,
-        sysStatus,
-      ] = await Promise.all([
-        track(fetchAdminDashboard(), null),
-        track(fetchAdminAnalytics(), null),
-        track(fetchAdminUsers(), []),
-        track(fetchAdminBrands(), []),
-        track(fetchAdminMotorcycles(), []),
-        track(fetchAdminComponents(), []),
-        track(fetchAdminNotificationTemplates(), []),
-        track(fetchAdminEmailTemplates(), []),
-        track(fetchAdminGeneralSettings(), []),
-        track(fetchAdminNewsArticles(), []),
-        track(fetchAdminBroadcasts(), []),
-        track(fetchAdminSystemStatus(), null),
-      ]);
-      setAdminStats(stats);
-      setAnalyticsData(analyticsRes);
-      setAdminUsers(users);
-      setAdminBrands(brands);
-      setAdminMotorcycles(motos);
-      setAdminComponents(comps);
-      setNotifTemplates(notifs);
-      setEmailTemplates(emails);
-      setGeneralSettings(settings);
-      setAdminNews(newsRes);
-      setAdminBroadcasts(broadcasts);
-      if (sysStatus) {
-        setSystemStatus(sysStatus);
-        setIsMaintenance(sysStatus.is_maintenance);
-        setStatusTitle(sysStatus.title);
-        setStatusMessage(sysStatus.message);
-        setStatusIcon(sysStatus.icon);
-      }
-      if (failedCount > 0) {
-        setNotice(
-          `${failedCount} administrator data request${failedCount === 1 ? "" : "s"} failed to load.`,
-        );
-      }
-    } catch (err) {
-      setNotice(err instanceof Error ? err.message : "Failed to load administrator data.");
-    } finally {
-      setLoading(false);
-    }
-  }, [isModerator, isSuperuser]);
+  const refreshAllAdminData = useCallback(
+    () => loadTabData(activeSubTab, { force: true }),
+    [activeSubTab, loadTabData],
+  );
 
   const handleSaveSystemStatus = async (overrideMaintenance?: boolean) => {
     setIsSavingStatus(true);
@@ -497,11 +528,11 @@ function AdminPage() {
 
   useEffect(() => {
     if (isAuthenticated && canEnterConsole) {
-      refreshAllAdminData();
+      void loadTabData(activeSubTab);
     } else {
       setLoading(false);
     }
-  }, [isAuthenticated, canEnterConsole, refreshAllAdminData]);
+  }, [isAuthenticated, canEnterConsole, activeSubTab, loadTabData]);
 
   const accessibleSections = ADMIN_SECTIONS.filter((sec) => isSuperuser || !sec.superuserOnly);
   const currentSection =
@@ -513,49 +544,33 @@ function AdminPage() {
   const domainSections = accessibleSections.filter((sec) => sec.domain === activeDomain);
 
   return (
-    <div className="animate-fade-in mx-auto max-w-6xl space-y-8 pb-12">
-      {/* Clean Workspace Header (Apple / Linear / Stripe hierarchy) */}
-      <div className="flex flex-col justify-between gap-5 border-b border-border/70 pb-6 sm:flex-row sm:items-end">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground">
-            <Link to="/" className="transition-colors hover:text-foreground">
-              Feed
-            </Link>
-            <span>/</span>
-            <span className="text-foreground">
-              {isSuperuser ? "Admin Console" : "Editorial Desk"}
-            </span>
-            {currentSection && (
-              <>
-                <span>/</span>
-                <span className="font-semibold text-primary">{currentSection.label}</span>
-              </>
-            )}
-          </div>
-          <h1 className="display-heading text-3xl text-foreground sm:text-4xl">
-            {currentSection?.label ?? (isSuperuser ? "Admin Console" : "Moderator News Desk")}
-          </h1>
-          <p className="max-w-2xl text-sm text-muted-foreground">
-            {currentSection?.summary}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/60 px-3 py-1.5 text-xs font-semibold text-foreground">
-            <ShieldCheck className="size-3.5 text-primary" />
-            {user?.role}
-          </span>
-          <button
-            type="button"
-            onClick={refreshAllAdminData}
-            disabled={loading}
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-xs font-semibold text-foreground shadow-2xs transition hover:bg-secondary disabled:opacity-50"
-          >
-            <RefreshCw className={cn("size-3.5 text-muted-foreground", loading && "animate-spin")} />
-            Sync Data
-          </button>
-        </div>
-      </div>
+    <div className="animate-fade-in mx-auto max-w-6xl space-y-6 pb-12">
+      <PageHeader
+        breadcrumbs={[
+          { label: "Feed", to: "/" },
+          { label: isSuperuser ? "Admin Console" : "Editorial Desk", to: "/admin" },
+          ...(currentSection ? [{ label: currentSection.label }] : []),
+        ]}
+        title={currentSection?.label ?? (isSuperuser ? "Admin Console" : "Moderator News Desk")}
+        description={currentSection?.summary}
+        actions={
+          <>
+            <Badge variant="secondary" className="gap-1.5 px-2.5 py-1">
+              <ShieldCheck className="size-3.5 text-primary" />
+              {user?.role}
+            </Badge>
+            <Button
+              variant="outline"
+              size="sm"
+              loading={loading}
+              onClick={() => void refreshAllAdminData()}
+            >
+              {!loading && <RefreshCw className="size-3.5 text-muted-foreground" />}
+              Sync Data
+            </Button>
+          </>
+        }
+      />
 
       {/* Separation of Concerns: Domain Bar + Context Sub-Tabs (Miller's Law) */}
       <div className="space-y-3">
@@ -612,23 +627,6 @@ function AdminPage() {
           </div>
         )}
       </div>
-
-      {/* Floating Top-Right Toast */}
-      {notice && (
-        <div
-          role="status"
-          className="fixed right-5 top-5 z-50 flex max-w-sm items-center justify-between gap-3 rounded-xl border border-primary/40 bg-card/95 px-4 py-3 text-xs font-semibold text-foreground shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-top-2"
-        >
-          <span className="leading-snug">{notice}</span>
-          <button
-            type="button"
-            onClick={() => setNotice(null)}
-            className="shrink-0 rounded-md px-1.5 py-0.5 text-[11px] font-bold text-primary hover:bg-primary/15"
-          >
-            ✕
-          </button>
-        </div>
-      )}
 
       {loading ? (
         <div className="panel-card flex items-center justify-center py-24">

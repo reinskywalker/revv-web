@@ -15,6 +15,7 @@ import { AuthProvider } from "../lib/auth-context";
 import { I18nProvider } from "../lib/i18n";
 import { ThemeProvider } from "../lib/theme-context";
 import { AppShellLayout } from "../components/revv/app-shell-layout";
+import { Toaster } from "../components/ui/toaster";
 
 function NotFoundComponent() {
   return (
@@ -158,7 +159,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@500;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
       },
       {
         rel: "stylesheet",
@@ -210,6 +211,7 @@ function RootComponent() {
             <AppShellLayout>
               <Outlet />
             </AppShellLayout>
+            <Toaster />
           </AuthProvider>
         </I18nProvider>
       </ThemeProvider>

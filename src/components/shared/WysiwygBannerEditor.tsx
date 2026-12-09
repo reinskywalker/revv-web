@@ -134,6 +134,19 @@ export function WysiwygBannerEditor({
   const [uploadError, setUploadError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (typeof document === "undefined") return;
+    const id = "revv-banner-preview-fonts";
+    if (!document.getElementById(id)) {
+      const link = document.createElement("link");
+      link.id = id;
+      link.rel = "stylesheet";
+      link.href =
+        "https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@500;700&display=swap";
+      document.head.appendChild(link);
+    }
+  }, []);
+
+  useEffect(() => {
     return () => {
       if (rawObjectUrl) URL.revokeObjectURL(rawObjectUrl);
     };

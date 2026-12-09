@@ -1,10 +1,8 @@
 import { useMemo, useState } from "react";
 import {
   Activity,
-  BarChart3,
   ChevronDown,
   ChevronUp,
-  Clock,
   Compass,
   Gauge,
   Search,
@@ -12,6 +10,18 @@ import {
   Users,
   Zap,
 } from "lucide-react";
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import { ChartCard, StatCard } from "@/components/ui";
 import { type AdminAnalyticsResponse, type AdminDashboardStats } from "@/lib/api";
 import { formatDateTime as formatShortDate } from "@/lib/date";
 
@@ -82,14 +92,6 @@ export function AdminOverviewAnalyticsPanel({
     return list;
   }, [analytics?.user_metrics, search, sortBy]);
 
-  const maxDailyKm = useMemo(
-    () => Math.max(1, ...(analytics?.daily_series.map((d) => d.distance_km) ?? [1])),
-    [analytics?.daily_series],
-  );
-  const maxHourlyTrips = useMemo(
-    () => Math.max(1, ...(analytics?.hourly_distribution.map((h) => h.trips_count) ?? [1])),
-    [analytics?.hourly_distribution],
-  );
   const totalBucketTrips = useMemo(
     () => Math.max(1, analytics?.distance_buckets.reduce((acc, item) => acc + item.count, 0) ?? 1),
     [analytics?.distance_buckets],
@@ -171,51 +173,64 @@ export function AdminOverviewAnalyticsPanel({
 
           <div className="grid gap-6 lg:grid-cols-2">
             {/* 14-Day Trend */}
-            <div className="hud-card p-6 space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="font-display text-sm font-black uppercase tracking-wider flex items-center gap-2">
-                    <BarChart3 className="size-4 text-primary" />
-                    14-Day Distance &amp; Active Riders
-                  </h3>
-                  <p className="text-sm text-foreground/75">
-                    Daily ride kilometers aggregated from telemetry
-                  </p>
-                </div>
+            <ChartCard
+              title="14-Day Distance & Active Riders"
+              description="Daily ride kilometers aggregated from telemetry"
+            >
+              <div className="h-52 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart
+                    data={analytics.daily_series.map((d) => ({
+                      ...d,
+                      shortDay: d.day.slice(5),
+                    }))}
+                    margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+                  >
+                    <defs>
+                      <linearGradient id="revvKmFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.4} />
+                        <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                    <XAxis
+                      dataKey="shortDay"
+                      tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <YAxis
+                      tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "var(--popover)",
+                        border: "1px solid var(--border)",
+                        borderRadius: "10px",
+                        fontSize: "12px",
+                        color: "var(--popover-foreground)",
+                      }}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="distance_km"
+                      name="Distance (km)"
+                      stroke="var(--primary)"
+                      strokeWidth={2}
+                      fill="url(#revvKmFill)"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
               </div>
-              <div className="h-44 flex items-end gap-1.5 pt-4">
-                {analytics.daily_series.map((d) => {
-                  const pct = Math.max(4, Math.round((d.distance_km / maxDailyKm) * 100));
-                  return (
-                    <div key={d.day} className="flex-1 flex flex-col items-center gap-1 group">
-                      <span className="text-xs text-foreground/75 opacity-0 group-hover:opacity-100 transition-opacity">
-                        {d.distance_km.toFixed(0)}
-                      </span>
-                      <div className="w-full bg-secondary/40 rounded-t-md h-32 flex items-end overflow-hidden">
-                        <div
-                          style={{ height: `${pct}%` }}
-                          className="w-full bg-primary/80 group-hover:bg-primary transition-all rounded-t-md"
-                          title={`${d.day}: ${d.distance_km} km · ${d.trips_count} trips`}
-                        />
-                      </div>
-                      <span className="text-xs text-foreground/75">{d.day.slice(8)}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            </ChartCard>
 
             {/* Distance Buckets */}
-            <div className="hud-card p-6 space-y-4">
-              <div>
-                <h3 className="font-display text-sm font-black uppercase tracking-wider flex items-center gap-2">
-                  <Compass className="size-4 text-sky-400" />
-                  Trip Distance Distribution
-                </h3>
-                <p className="text-sm text-foreground/75">
-                  Segmentation of completed trips across distance brackets
-                </p>
-              </div>
+            <ChartCard
+              title="Trip Distance Distribution"
+              description="Segmentation of completed trips across distance brackets"
+            >
               <div className="space-y-3 pt-1">
                 {analytics.distance_buckets.map((b) => {
                   const pct = Math.round((b.count / totalBucketTrips) * 100);
@@ -229,7 +244,7 @@ export function AdminOverviewAnalyticsPanel({
                       </div>
                       <div className="h-2.5 w-full rounded-full bg-secondary/50 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-sky-400 transition-all"
+                          className="h-full rounded-full bg-sky-500 transition-all"
                           style={{ width: `${Math.max(2, pct)}%` }}
                         />
                       </div>
@@ -237,51 +252,62 @@ export function AdminOverviewAnalyticsPanel({
                   );
                 })}
               </div>
-            </div>
+            </ChartCard>
 
             {/* Hourly Riding Distribution (WIB) */}
-            <div className="hud-card p-6 space-y-4">
-              <div>
-                <h3 className="font-display text-sm font-black uppercase tracking-wider flex items-center gap-2">
-                  <Clock className="size-4 text-amber-400" />
-                  24-Hour Riding Activity (WIB / GMT+7)
-                </h3>
-                <p className="text-sm text-foreground/75">
-                  Peak sunmori &amp; commuting departure hours
-                </p>
+            <ChartCard
+              title="24-Hour Riding Activity (WIB / GMT+7)"
+              description="Peak sunmori & commuting departure hours"
+            >
+              <div className="h-44 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={analytics.hourly_distribution.map((h) => ({
+                      ...h,
+                      label: `${String(h.hour_wib).padStart(2, "0")}:00`,
+                    }))}
+                    margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                    <XAxis
+                      dataKey="label"
+                      interval={3}
+                      tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <YAxis
+                      tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "var(--popover)",
+                        border: "1px solid var(--border)",
+                        borderRadius: "10px",
+                        fontSize: "12px",
+                        color: "var(--popover-foreground)",
+                      }}
+                    />
+                    <Bar
+                      dataKey="trips_count"
+                      name="Trips"
+                      fill="var(--warning)"
+                      radius={[4, 4, 0, 0]}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
               </div>
-              <div className="h-36 flex items-end gap-1 pt-2">
-                {analytics.hourly_distribution.map((h) => {
-                  const pct = Math.max(4, Math.round((h.trips_count / maxHourlyTrips) * 100));
-                  return (
-                    <div key={h.hour_wib} className="flex-1 flex flex-col items-center gap-1 group">
-                      <div className="w-full h-28 bg-secondary/30 rounded-t flex items-end overflow-hidden">
-                        <div
-                          style={{ height: `${pct}%` }}
-                          className="w-full bg-amber-400/80 group-hover:bg-amber-400 rounded-t transition-all"
-                          title={`${String(h.hour_wib).padStart(2, "0")}:00 WIB — ${h.trips_count} trips`}
-                        />
-                      </div>
-                      {h.hour_wib % 4 === 0 ? (
-                        <span className="text-xs text-foreground/75">
-                          {String(h.hour_wib).padStart(2, "0")}
-                        </span>
-                      ) : (
-                        <span className="text-xs text-transparent">·</span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            </ChartCard>
 
             {/* Top Garage Brands */}
-            <div className="hud-card p-6 space-y-4">
+            <div className="rounded-xl border border-border bg-card p-5 space-y-4">
               <div>
-                <h3 className="font-display text-sm font-black uppercase tracking-wider">
+                <h3 className="text-base font-semibold tracking-tight">
                   Top Motorcycle Brands in Garage
                 </h3>
-                <p className="text-sm text-foreground/75">
+                <p className="text-xs text-muted-foreground">
                   Distribution across registered rider garages
                 </p>
               </div>

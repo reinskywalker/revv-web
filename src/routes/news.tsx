@@ -17,6 +17,8 @@ import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { ModalShell } from "@/components/revv/ModalShell";
 import { RichHtmlContent } from "@/components/revv/RichHtmlContent";
 import { fetchNewsArticles, resolveMediaUrl, type NewsArticle } from "@/lib/api";
+import { useAuth } from "@/lib/auth-context";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/news")({
   head: () => ({
@@ -48,6 +50,7 @@ export const Route = createFileRoute("/news")({
 });
 
 export function NewsPage() {
+  const { isAuthenticated } = useAuth();
   const [articles, setArticles] = useState<NewsArticle[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -107,7 +110,12 @@ export function NewsPage() {
       <SiteHeader />
 
       <main className="panel flex-1">
-        <div className="mx-auto w-full max-w-6xl px-6 pb-24 pt-32">
+        <div
+          className={cn(
+            "mx-auto w-full max-w-6xl px-6",
+            isAuthenticated ? "pt-8 pb-20" : "pt-32 pb-24",
+          )}
+        >
           {/* Section Breadcrumb & Refresh */}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="eyebrow-panel">REVV Garage Desk</p>

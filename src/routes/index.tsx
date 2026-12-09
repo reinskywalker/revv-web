@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { toast } from "sonner";
 import {
   ArrowRight,
   Camera,
@@ -20,7 +21,6 @@ import {
   Search,
   Send,
   ShieldCheck,
-  Sparkles,
   Trash2,
   User,
   UserCheck,
@@ -155,7 +155,14 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [searchResults, setSearchResults] = useState<SocialRiderSearchResult[]>([]);
   const [isSearching, setIsSearching] = useState(false);
-  const [actionNotice, setActionNotice] = useState<string | null>(null);
+  const setActionNotice = useCallback((msg: string | null) => {
+    if (!msg) return;
+    if (/failed|error|unable|could not/i.test(msg)) {
+      toast.error(msg);
+    } else {
+      toast.success(msg);
+    }
+  }, []);
 
   // Active tab on mobile / small screens
   const [activeTab, setActiveTab] = useState<"feed" | "friends">("feed");
@@ -413,24 +420,16 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
         <div>
           <div className="flex items-center gap-2">
             <span className="flex size-2 rounded-full bg-emerald-500 animate-pulse" />
-            <h1 className="font-display text-2xl font-black uppercase text-foreground tracking-tight">
-              Rider Community & Feed
+            <h1 className="text-2xl font-bold text-foreground tracking-tight">
+              Rider Community &amp; Feed
             </h1>
           </div>
-          <p className="font-mono text-xs text-muted-foreground mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             Welcome back,{" "}
-            <span className="font-bold text-foreground">@{user?.username || "rider"}</span>. Road
+            <span className="font-semibold text-foreground">@{user?.username || "rider"}</span>. Road
             alerts, maintenance logs, and brotherhood chatter.
           </p>
         </div>
-
-        {/* Action toast notice */}
-        {actionNotice && (
-          <div className="inline-flex items-center gap-2 rounded-lg border border-primary/40 bg-primary/10 px-3.5 py-1.5 font-mono text-xs text-primary animate-fade-in shadow-sm">
-            <Sparkles className="size-3.5" />
-            <span>{actionNotice}</span>
-          </div>
-        )}
       </div>
 
       {/* Mobile Tab Switcher */}

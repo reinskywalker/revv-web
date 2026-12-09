@@ -64,7 +64,7 @@ export function ConfirmDialog({
             </div>
             <h3
               id="confirm-dialog-title"
-              className="font-display text-lg font-black uppercase tracking-tight"
+              className="text-base font-bold tracking-tight"
             >
               {title}
             </h3>
@@ -87,7 +87,7 @@ export function ConfirmDialog({
             type="button"
             disabled={busy}
             onClick={onCancel}
-            className="min-h-[44px] rounded-lg border border-border bg-secondary/40 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-foreground hover:bg-secondary disabled:opacity-50"
+            className="min-h-[40px] rounded-lg border border-border bg-secondary/50 px-4 py-2 text-xs font-semibold text-foreground hover:bg-secondary disabled:opacity-50"
           >
             {cancelLabel}
           </button>
