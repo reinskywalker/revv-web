@@ -1,8 +1,22 @@
 import type { ApiResponse, AuthTokens } from "./api-types";
 
 export const PLAY_STORE_URL =
+  import.meta.env["VITE_PLAY_STORE_URL"]?.trim() ||
   "https://play.google.com/store/apps/details?id=com.revv.revv_frontend";
-export const APP_STORE_URL = "https://apps.apple.com/search?term=REVV";
+export const APP_STORE_URL =
+  import.meta.env["VITE_APP_STORE_URL"]?.trim() ||
+  "https://apps.apple.com/search?term=REVV";
+
+export function getPublicSiteUrl(): string {
+  const envUrl = import.meta.env["VITE_PUBLIC_SITE_URL"]?.trim();
+  if (envUrl && envUrl.length > 0) {
+    return envUrl.replace(/\/+$/, "");
+  }
+  if (typeof window !== "undefined" && window.location.origin) {
+    return window.location.origin.replace(/\/+$/, "");
+  }
+  return "https://revv.one";
+}
 
 export function normalizeApiBaseUrl(url: string): string {
   const trimmed = url.trim().replace(/\/+$/, "");

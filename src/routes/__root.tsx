@@ -16,6 +16,9 @@ import { I18nProvider } from "../lib/i18n";
 import { ThemeProvider } from "../lib/theme-context";
 import { AppShellLayout } from "../components/revv/app-shell-layout";
 import { Toaster } from "../components/ui/toaster";
+import { getPublicSiteUrl } from "../lib/api-core";
+
+const PUBLIC_SITE_URL = getPublicSiteUrl();
 
 function NotFoundComponent() {
   return (
@@ -79,20 +82,20 @@ const jsonLdWebsite = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://revv.one/#website",
-      url: "https://revv.one",
+      "@id": `${PUBLIC_SITE_URL}/#website`,
+      url: PUBLIC_SITE_URL,
       name: "REVV",
       description:
         "Friendly Neighborhood Riding Companion: turn-by-turn navigation, rider feed, communities, group voice intercom, and digital garage.",
       publisher: {
         "@type": "Organization",
         name: "REVV",
-        url: "https://revv.one",
+        url: PUBLIC_SITE_URL,
       },
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://revv.one/#app",
+      "@id": `${PUBLIC_SITE_URL}/#app`,
       name: "REVV",
       operatingSystem: "Web, iOS, Android",
       applicationCategory: "NavigationApplication, SocialNetworkingApplication",
@@ -136,7 +139,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Start rides, share routes, and stay connected with your crews. Every road has a story.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://revv.one" },
+      { property: "og:url", content: PUBLIC_SITE_URL },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "REVV- Web — Friendly Neighborhood Riding Companion" },
       {
@@ -150,7 +153,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     links: [
-      { rel: "canonical", href: "https://revv.one" },
+      { rel: "canonical", href: PUBLIC_SITE_URL },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",
