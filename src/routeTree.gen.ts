@@ -33,6 +33,7 @@ import { Route as NewsIndexRouteImport } from './routes/news/index'
 import { Route as NewsSlugRouteImport } from './routes/news/$slug'
 import { Route as PartnerDashboardRouteImport } from './routes/partner.dashboard'
 import { Route as PartnerProgramsCreateRouteImport } from './routes/partner.programs.create'
+import { Route as NewsYearMonthDaySlugRouteImport } from './routes/news/$year/$month/$day/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -154,6 +155,11 @@ const PartnerProgramsCreateRoute = PartnerProgramsCreateRouteImport.update({
   path: '/partner/programs/create',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsYearMonthDaySlugRoute = NewsYearMonthDaySlugRouteImport.update({
+  id: '/news/$year/$month/$day/$slug',
+  path: '/news/$year/$month/$day/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -180,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/clubs/': typeof ClubsIndexRoute
   '/news/': typeof NewsIndexRoute
   '/partner/programs/create': typeof PartnerProgramsCreateRoute
+  '/news/$year/$month/$day/$slug': typeof NewsYearMonthDaySlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -206,6 +213,7 @@ export interface FileRoutesByTo {
   '/clubs': typeof ClubsIndexRoute
   '/news': typeof NewsIndexRoute
   '/partner/programs/create': typeof PartnerProgramsCreateRoute
+  '/news/$year/$month/$day/$slug': typeof NewsYearMonthDaySlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -233,6 +241,7 @@ export interface FileRoutesById {
   '/clubs/': typeof ClubsIndexRoute
   '/news/': typeof NewsIndexRoute
   '/partner/programs/create': typeof PartnerProgramsCreateRoute
+  '/news/$year/$month/$day/$slug': typeof NewsYearMonthDaySlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -261,6 +270,7 @@ export interface FileRouteTypes {
     | '/clubs/'
     | '/news/'
     | '/partner/programs/create'
+    | '/news/$year/$month/$day/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -287,6 +297,7 @@ export interface FileRouteTypes {
     | '/clubs'
     | '/news'
     | '/partner/programs/create'
+    | '/news/$year/$month/$day/$slug'
   id:
     | '__root__'
     | '/'
@@ -313,6 +324,7 @@ export interface FileRouteTypes {
     | '/clubs/'
     | '/news/'
     | '/partner/programs/create'
+    | '/news/$year/$month/$day/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -340,6 +352,7 @@ export interface RootRouteChildren {
   ClubsIndexRoute: typeof ClubsIndexRoute
   NewsIndexRoute: typeof NewsIndexRoute
   PartnerProgramsCreateRoute: typeof PartnerProgramsCreateRoute
+  NewsYearMonthDaySlugRoute: typeof NewsYearMonthDaySlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -512,6 +525,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PartnerProgramsCreateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news/$year/$month/$day/$slug': {
+      id: '/news/$year/$month/$day/$slug'
+      path: '/news/$year/$month/$day/$slug'
+      fullPath: '/news/$year/$month/$day/$slug'
+      preLoaderRoute: typeof NewsYearMonthDaySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -540,6 +560,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClubsIndexRoute: ClubsIndexRoute,
   NewsIndexRoute: NewsIndexRoute,
   PartnerProgramsCreateRoute: PartnerProgramsCreateRoute,
+  NewsYearMonthDaySlugRoute: NewsYearMonthDaySlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

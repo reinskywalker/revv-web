@@ -15,7 +15,11 @@ import {
 } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { fetchNewsArticles, resolveMediaUrl, type NewsArticle } from "@/lib/api";
-import { buildNewsSlugParam } from "@/lib/news-seo";
+import {
+  buildNewsArticlePath,
+  buildNewsSlugParam,
+  getNewsDateParts,
+} from "@/lib/news-seo";
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
 
@@ -74,14 +78,23 @@ export function NewsPage() {
   }, []);
 
   const copyArticleLink = async (article: NewsArticle) => {
-    const slugParam = buildNewsSlugParam(article);
-    const url = `https://revv.one/news/${slugParam}`;
+    const url = `https://revv.one${buildNewsArticlePath(article)}`;
     try {
       await navigator.clipboard.writeText(url);
       toast.success("Article link copied to clipboard");
     } catch {
       toast.error("Could not copy link");
     }
+  };
+
+  const articleRouteParams = (article: NewsArticle) => {
+    const { year, month, day } = getNewsDateParts(article.published_at);
+    return {
+      year,
+      month,
+      day,
+      slug: buildNewsSlugParam(article),
+    };
   };
 
   const categories = [
@@ -247,8 +260,8 @@ export function NewsPage() {
                 highlightArticle.cover_image_url || highlightArticle.thumbnail_url,
               ) && (
                 <Link
-                  to="/news/$slug"
-                  params={{ slug: buildNewsSlugParam(highlightArticle) }}
+                  to="/news/$year/$month/$day/$slug"
+                  params={articleRouteParams(highlightArticle)}
                   className="mb-6 block overflow-hidden rounded-xl border border-panel-border/60"
                 >
                   <img
@@ -280,8 +293,8 @@ export function NewsPage() {
 
               <h2 className="display-heading-panel mt-4 text-2xl transition-colors hover:text-primary md:text-3xl">
                 <Link
-                  to="/news/$slug"
-                  params={{ slug: buildNewsSlugParam(highlightArticle) }}
+                  to="/news/$year/$month/$day/$slug"
+                  params={articleRouteParams(highlightArticle)}
                 >
                   {highlightArticle.title}
                 </Link>
@@ -318,8 +331,8 @@ export function NewsPage() {
                     Copy Link
                   </button>
                   <Link
-                    to="/news/$slug"
-                    params={{ slug: buildNewsSlugParam(highlightArticle) }}
+                    to="/news/$year/$month/$day/$slug"
+                    params={articleRouteParams(highlightArticle)}
                     className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-primary transition-opacity hover:opacity-80"
                   >
                     <BookOpen className="size-4" />
@@ -334,15 +347,15 @@ export function NewsPage() {
           {!loading && listArticles.length > 0 && (
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {listArticles.map((article) => {
-                const slugParam = buildNewsSlugParam(article);
+                const routeParams = articleRouteParams(article);
                 return (
                   <article
                     key={article.id}
                     className="group flex flex-col justify-between rounded-xl border border-panel-border bg-panel-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
                   >
                     <Link
-                      to="/news/$slug"
-                      params={{ slug: slugParam }}
+                      to="/news/$year/$month/$day/$slug"
+                      params={routeParams}
                       className="block flex-1"
                     >
                       {resolveMediaUrl(article.thumbnail_url || article.cover_image_url) && (

@@ -1326,6 +1326,7 @@ function NewsCmsTab({
   const [deleteBusy, setDeleteBusy] = useState(false);
 
   const [title, setTitle] = useState("");
+  const [customSlug, setCustomSlug] = useState("");
   const [category, setCategory] = useState("EDITORIAL");
   const [authorName, setAuthorName] = useState("REVV Editorial");
   const [readingMinutes, setReadingMinutes] = useState(4);
@@ -1339,6 +1340,7 @@ function NewsCmsTab({
   const resetForm = () => {
     setEditingId(null);
     setTitle("");
+    setCustomSlug("");
     setCategory("EDITORIAL");
     setAuthorName("REVV Editorial");
     setReadingMinutes(4);
@@ -1353,6 +1355,7 @@ function NewsCmsTab({
   const selectForEdit = (article: NewsArticle) => {
     setEditingId(article.id);
     setTitle(article.title);
+    setCustomSlug(article.slug || "");
     setCategory(article.category || "EDITORIAL");
     setAuthorName(article.author_name || "REVV Editorial");
     setReadingMinutes(article.reading_time_minutes || 3);
@@ -1399,6 +1402,7 @@ function NewsCmsTab({
       if (editingId) {
         const res = await updateAdminNewsArticle(editingId, {
           title: title.trim(),
+          ...(customSlug.trim() ? { slug: customSlug.trim() } : {}),
           summary: summary.trim() || title.trim(),
           content: content.trim(),
           category: category.trim() || "EDITORIAL",
@@ -1417,6 +1421,7 @@ function NewsCmsTab({
       } else {
         const res = await createAdminNewsArticle({
           title: title.trim(),
+          ...(customSlug.trim() ? { slug: customSlug.trim() } : {}),
           summary: summary.trim() || title.trim(),
           content: content.trim(),
           category: category.trim() || "EDITORIAL",
@@ -1634,6 +1639,38 @@ function NewsCmsTab({
             placeholder="Write article headline..."
             className="w-full border-none bg-transparent font-display text-2xl font-extrabold tracking-tight text-foreground placeholder:text-muted-foreground/50 focus:outline-none sm:text-3xl"
           />
+
+          {/* Custom SEO URL Slug (optional — auto-generated from headline if blank) */}
+          <div className="rounded-xl border border-border/70 bg-secondary/20 px-3.5 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label
+                htmlFor="news-custom-slug"
+                className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
+              >
+                URL Slug (optional — auto-trimmed at 72 chars)
+              </label>
+              <span className="truncate font-mono text-[11px] text-primary/90">
+                {(() => {
+                  const now = new Date().toISOString().slice(0, 10).split("-");
+                  const previewSlug =
+                    (customSlug.trim() || title.trim())
+                      .toLowerCase()
+                      .replace(/[^a-z0-9]+/g, "-")
+                      .replace(/^-+|-+$/g, "")
+                      .slice(0, 72) || "article-slug";
+                  return `https://revv.one/news/${now[0]}/${now[1]}/${now[2]}/${previewSlug}`;
+                })()}
+              </span>
+            </div>
+            <input
+              id="news-custom-slug"
+              type="text"
+              value={customSlug}
+              onChange={(e) => setCustomSlug(e.target.value)}
+              placeholder="e.g. riders-can-test-drive-the-latest-motorcycles-at-imos-2026"
+              className="mt-1.5 w-full rounded-lg border border-border/60 bg-background/60 px-3 py-1.5 font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground/50 focus:border-primary"
+            />
+          </div>
 
           {/* Summary Lead */}
           <textarea

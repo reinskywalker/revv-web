@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SEED_NEWS_ARTICLES, fetchNewsArticles } from "@/lib/api";
-import { buildNewsSlugParam } from "@/lib/news-seo";
+import { buildNewsArticlePath } from "@/lib/news-seo";
 
 function escapeXml(value: string): string {
   return value
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         ];
 
         const newsUrls: SitemapEntry[] = sourceArticles.map((art) => ({
-          loc: `https://revv.one/news/${buildNewsSlugParam(art)}`,
+          loc: `https://revv.one${buildNewsArticlePath(art)}`,
           lastmod: art.published_at ? art.published_at.slice(0, 10) : undefined,
           changefreq: "weekly",
           priority: "0.8",

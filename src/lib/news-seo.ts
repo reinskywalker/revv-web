@@ -1,5 +1,7 @@
 import type { NewsArticle } from "./api-types";
 
+const MAX_SLUG_LENGTH = 72;
+
 const UUID_SUFFIX_REGEX =
   /--([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
 
@@ -64,33 +66,84 @@ const STOP_WORDS = new Set([
   "oleh",
 ]);
 
-export function slugifyNewsTitle(input: string): string {
-  return input
+/**
+ * Converts a headline or custom slug into a clean URL slug, truncating long
+ * headlines at a word boundary (max 72 chars).
+ */
+export function slugifyNewsTitle(input: string, maxLength = MAX_SLUG_LENGTH): string {
+  const normalized = input
     .toLowerCase()
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 80);
+    .replace(/^-+|-+$/g, "");
+
+  if (normalized.length <= maxLength) {
+    return normalized;
+  }
+
+  const sliced = normalized.slice(0, maxLength);
+  const lastDash = sliced.lastIndexOf("-");
+  if (lastDash >= 16) {
+    return sliced.slice(0, lastDash).replace(/-+$/g, "");
+  }
+  return sliced.replace(/-+$/g, "");
 }
 
 /**
- * Builds an SEO-friendly, collision-proof URL parameter:
- * `<title-slug>--<uuid>`.
+ * Extracts `{ year, month, day }` (YYYY/MM/DD) deterministically from an ISO
+ * `published_at` timestamp so SSR and client routing match without hydration drift.
+ */
+export function getNewsDateParts(publishedAt?: string | null): {
+  year: string;
+  month: string;
+  day: string;
+} {
+  const isoMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(publishedAt?.trim() ?? "");
+  if (isoMatch) {
+    return {
+      year: isoMatch[1]!,
+      month: isoMatch[2]!,
+      day: isoMatch[3]!,
+    };
+  }
+  const parsed = publishedAt ? new Date(publishedAt) : new Date();
+  const safeDate = Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+  const iso = safeDate.toISOString().slice(0, 10);
+  return {
+    year: iso.slice(0, 4),
+    month: iso.slice(5, 7),
+    day: iso.slice(8, 10),
+  };
+}
+
+/**
+ * Returns the canonical slug segment for a news article (falling back to
+ * slugified title or UUID when the title has no ASCII letters).
  */
 export function buildNewsSlugParam(
   article: Pick<NewsArticle, "id" | "slug" | "title">,
 ): string {
-  const cleanSlug =
+  return (
     (article.slug ? slugifyNewsTitle(article.slug) : "") ||
-    slugifyNewsTitle(article.title);
-  if (!cleanSlug) return article.id;
-  return `${cleanSlug}--${article.id}`;
+    slugifyNewsTitle(article.title) ||
+    article.id
+  );
 }
 
 /**
- * Extracts the backend lookup key (UUID if present as `--<uuid>`, otherwise
- * the raw slug/id parameter).
+ * Builds the standard news-portal URL path: `/news/YYYY/MM/DD/<slug>`.
+ */
+export function buildNewsArticlePath(
+  article: Pick<NewsArticle, "id" | "slug" | "title" | "published_at">,
+): string {
+  const { year, month, day } = getNewsDateParts(article.published_at);
+  const slug = buildNewsSlugParam(article);
+  return `/news/${year}/${month}/${day}/${slug}`;
+}
+
+/**
+ * Extracts the backend lookup key (supports clean slugs, UUIDs, and legacy `<slug>--<uuid>`).
  */
 export function extractNewsLookupKey(slugParam: string): string {
   const trimmed = slugParam.trim();

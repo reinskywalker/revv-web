@@ -21,6 +21,13 @@ describe("App routing", () => {
     expect(router.matchRoutes("/news").at(-1)?.routeId).toBe("/news/");
     expect(
       router
+        .matchRoutes(
+          "/news/2026/12/10/riders-can-test-drive-the-latest-motorcycles-at-imos-2026",
+        )
+        .at(-1)?.routeId,
+    ).toBe("/news/$year/$month/$day/$slug");
+    expect(
+      router
         .matchRoutes("/news/test-article--44444444-5555-6666-7777-888888888801")
         .at(-1)?.routeId,
     ).toBe("/news/$slug");
