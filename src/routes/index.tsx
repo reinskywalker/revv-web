@@ -108,12 +108,6 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const { isAuthenticated, user } = useAuth();
-
-  if (isAuthenticated) {
-    return <AuthenticatedHome user={user} />;
-  }
-
   return <MarketingLandingPage />;
 }
 

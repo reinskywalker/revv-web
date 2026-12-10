@@ -457,7 +457,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
     return match?.label ?? "Workspace";
   }, [navGroups, currentPath, currentTab, currentSub, isModerator, isAdministrator]);
 
-  if (!isAuthenticated) {
+  if (!isAuthenticated || currentPath === "/") {
     return <div className="min-h-screen bg-background text-foreground antialiased">{children}</div>;
   }
 

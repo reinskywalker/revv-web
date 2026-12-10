@@ -23,6 +23,7 @@ vi.mock("@tanstack/react-router", () => ({
     </a>
   ),
   useNavigate: () => mockNavigate,
+  useLocation: () => ({ pathname: "/clubs" }),
 }));
 
 vi.mock("@/lib/auth-context", () => ({

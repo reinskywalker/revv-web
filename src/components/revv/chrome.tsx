@@ -1,24 +1,36 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { LayoutDashboard, Menu, Moon, Sun, X } from "lucide-react";
 import { Wordmark } from "./wordmark";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useAuth } from "@/lib/auth-context";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme-context";
+import { canAccessAdmin, canAccessPartnerPortal } from "@/lib/utils";
 
 const navLinkClass =
   "text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground whitespace-nowrap";
 
 export function SiteHeader() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const { t } = useI18n();
   const { resolvedTheme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
 
-  if (isAuthenticated) {
+  if (isAuthenticated && location.pathname !== "/") {
     return null;
   }
+
+  const displayName =
+    [user?.first_name, user?.last_name].filter(Boolean).join(" ").trim() ||
+    (user?.username ? `@${user.username}` : null) ||
+    "CMS";
+  const cmsTarget = canAccessAdmin(user?.role)
+    ? "/admin"
+    : canAccessPartnerPortal(user?.role)
+      ? "/partner/dashboard"
+      : "/rides";
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-md">
@@ -83,12 +95,22 @@ export function SiteHeader() {
             <LanguageSwitcher compact />
           </div>
 
-          <Link
-            to="/login"
-            className="rounded-full bg-primary px-4 py-2 font-display text-xs sm:text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 whitespace-nowrap"
-          >
-            {t("nav.signIn")}
-          </Link>
+          {isAuthenticated ? (
+            <Link
+              to={cmsTarget}
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-display text-xs sm:text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 whitespace-nowrap max-w-[180px]"
+            >
+              <LayoutDashboard className="size-3.5 shrink-0" />
+              <span className="truncate">{displayName}</span>
+            </Link>
+          ) : (
+            <Link
+              to="/login"
+              className="rounded-full bg-primary px-4 py-2 font-display text-xs sm:text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 whitespace-nowrap"
+            >
+              {t("nav.signIn")}
+            </Link>
+          )}
 
           <button
             type="button"
@@ -135,8 +157,9 @@ export function SiteHeader() {
 export function SiteFooter() {
   const { isAuthenticated } = useAuth();
   const { t } = useI18n();
+  const location = useLocation();
 
-  if (isAuthenticated) {
+  if (isAuthenticated && location.pathname !== "/") {
     return null;
   }
 
