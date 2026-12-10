@@ -1105,10 +1105,10 @@ function MarketingLandingPage() {
           alt="A crew of sport motorcycle riders on the road"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        {/* Balanced theme-aware vignette & gradient overlay for dark & light modes */}
+        {/* Balanced theme-aware vignette & gradient overlay: bg-background/15 in light mode, bg-background/30 in dark mode */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-background/30"
+          className="pointer-events-none absolute inset-0 bg-background/15 dark:bg-background/30"
         />
         <div
           aria-hidden
