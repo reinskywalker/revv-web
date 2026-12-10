@@ -1105,18 +1105,18 @@ function MarketingLandingPage() {
           alt="A crew of sport motorcycle riders on the road"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        {/* Stronger theme-aware vignette & gradient overlay for crisp text readability in dark & light modes */}
+        {/* Balanced theme-aware vignette & gradient overlay for dark & light modes */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-background/35"
+          className="pointer-events-none absolute inset-0 bg-background/30"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,var(--background)_96%)] opacity-80"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_32%,var(--background)_96%)] opacity-60"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/35"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/95 via-background/50 to-background/25"
         />
 
         <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-4 pb-14 pt-24 sm:px-6 sm:pb-16 sm:pt-28">
