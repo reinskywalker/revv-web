@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -60,6 +61,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState<ThemeMode>("dark");
   const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("dark");
   const [hydrated, setHydrated] = useState(false);
+  const [shockwaveKey, setShockwaveKey] = useState<number | null>(null);
+  const shockwaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const stored = readStoredMode();
@@ -104,9 +107,24 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (shockwaveTimerRef.current) {
+        clearTimeout(shockwaveTimerRef.current);
+      }
+    };
+  }, []);
+
   const toggleTheme = useCallback(() => {
     const next: ResolvedTheme = resolvedTheme === "dark" ? "light" : "dark";
     setMode(next);
+    setShockwaveKey((k) => (k ?? 0) + 1);
+    if (shockwaveTimerRef.current) {
+      clearTimeout(shockwaveTimerRef.current);
+    }
+    shockwaveTimerRef.current = setTimeout(() => {
+      setShockwaveKey(null);
+    }, 540);
   }, [resolvedTheme, setMode]);
 
   const contextValue = useMemo(
@@ -114,7 +132,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     [mode, resolvedTheme, setMode, toggleTheme],
   );
 
-  return <ThemeContext.Provider value={contextValue}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={contextValue}>
+      {children}
+      {shockwaveKey !== null && (
+        <div
+          key={shockwaveKey}
+          aria-hidden="true"
+          className="revv-theme-shockwave"
+        />
+      )}
+    </ThemeContext.Provider>
+  );
 }
 
 export function useTheme(): ThemeContextValue {

@@ -1105,18 +1105,18 @@ function MarketingLandingPage() {
           alt="A crew of sport motorcycle riders on the road"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        {/* Subtle vignette & bottom gradient overlay keeping the crew photo bright and clear */}
+        {/* Stronger theme-aware vignette & gradient overlay for crisp text readability in dark & light modes */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-black/15"
+          className="pointer-events-none absolute inset-0 bg-background/35"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(9,9,11,0.34)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,var(--background)_96%)] opacity-80"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-background/25 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/35"
         />
 
         <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-4 pb-14 pt-24 sm:px-6 sm:pb-16 sm:pt-28">
@@ -1262,14 +1262,14 @@ function MarketingLandingPage() {
               alt="Motorcycle rider and digital garage care"
               className="size-full object-cover object-center"
             />
-            {/* Subtle theme-aware vignette adapting cleanly to dark & light modes */}
+            {/* Theme-aware vignette adapting cleanly to dark & light modes */}
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_62%,var(--background)_100%)] opacity-25"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_38%,var(--background)_100%)] opacity-60"
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/30 via-transparent to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-background/15 to-background/20"
             />
           </div>
         </div>
