@@ -16,12 +16,12 @@ import { Route as GarageRouteImport } from './routes/garage'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MessagesRouteImport } from './routes/messages'
-import { Route as NewsRouteImport } from './routes/news'
 import { Route as PlansRouteImport } from './routes/plans'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RidesRouteImport } from './routes/rides'
 import { Route as SecurityRouteImport } from './routes/security'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TripPlannerRouteImport } from './routes/trip-planner'
 import { Route as TripRecordsRouteImport } from './routes/trip-records'
 import { Route as ClubsIndexRouteImport } from './routes/clubs/index'
@@ -29,6 +29,8 @@ import { Route as ClubsIdRouteImport } from './routes/clubs/$id'
 import { Route as CommunityIdRouteImport } from './routes/community/$id'
 import { Route as ETokenRouteImport } from './routes/e/$token'
 import { Route as IdUsernameRouteImport } from './routes/id/$username'
+import { Route as NewsIndexRouteImport } from './routes/news/index'
+import { Route as NewsSlugRouteImport } from './routes/news/$slug'
 import { Route as PartnerDashboardRouteImport } from './routes/partner.dashboard'
 import { Route as PartnerProgramsCreateRouteImport } from './routes/partner.programs.create'
 
@@ -67,11 +69,6 @@ const MessagesRoute = MessagesRouteImport.update({
   path: '/messages',
   getParentRoute: () => rootRouteImport,
 } as any)
-const NewsRoute = NewsRouteImport.update({
-  id: '/news',
-  path: '/news',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PlansRoute = PlansRouteImport.update({
   id: '/plans',
   path: '/plans',
@@ -95,6 +92,11 @@ const RidesRoute = RidesRouteImport.update({
 const SecurityRoute = SecurityRouteImport.update({
   id: '/security',
   path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TripPlannerRoute = TripPlannerRouteImport.update({
@@ -132,6 +134,16 @@ const IdUsernameRoute = IdUsernameRouteImport.update({
   path: '/id/$username',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsIndexRoute = NewsIndexRouteImport.update({
+  id: '/news/',
+  path: '/news/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsSlugRoute = NewsSlugRouteImport.update({
+  id: '/news/$slug',
+  path: '/news/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PartnerDashboardRoute = PartnerDashboardRouteImport.update({
   id: '/partner/dashboard',
   path: '/partner/dashboard',
@@ -151,20 +163,22 @@ export interface FileRoutesByFullPath {
   '/leaderboard': typeof LeaderboardRoute
   '/login': typeof LoginRoute
   '/messages': typeof MessagesRoute
-  '/news': typeof NewsRoute
   '/plans': typeof PlansRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/rides': typeof RidesRoute
   '/security': typeof SecurityRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trip-planner': typeof TripPlannerRoute
   '/trip-records': typeof TripRecordsRoute
   '/clubs/$id': typeof ClubsIdRoute
   '/community/$id': typeof CommunityIdRoute
   '/e/$token': typeof ETokenRoute
   '/id/$username': typeof IdUsernameRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/partner/dashboard': typeof PartnerDashboardRoute
   '/clubs/': typeof ClubsIndexRoute
+  '/news/': typeof NewsIndexRoute
   '/partner/programs/create': typeof PartnerProgramsCreateRoute
 }
 export interface FileRoutesByTo {
@@ -175,20 +189,22 @@ export interface FileRoutesByTo {
   '/leaderboard': typeof LeaderboardRoute
   '/login': typeof LoginRoute
   '/messages': typeof MessagesRoute
-  '/news': typeof NewsRoute
   '/plans': typeof PlansRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/rides': typeof RidesRoute
   '/security': typeof SecurityRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trip-planner': typeof TripPlannerRoute
   '/trip-records': typeof TripRecordsRoute
   '/clubs/$id': typeof ClubsIdRoute
   '/community/$id': typeof CommunityIdRoute
   '/e/$token': typeof ETokenRoute
   '/id/$username': typeof IdUsernameRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/partner/dashboard': typeof PartnerDashboardRoute
   '/clubs': typeof ClubsIndexRoute
+  '/news': typeof NewsIndexRoute
   '/partner/programs/create': typeof PartnerProgramsCreateRoute
 }
 export interface FileRoutesById {
@@ -200,20 +216,22 @@ export interface FileRoutesById {
   '/leaderboard': typeof LeaderboardRoute
   '/login': typeof LoginRoute
   '/messages': typeof MessagesRoute
-  '/news': typeof NewsRoute
   '/plans': typeof PlansRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/rides': typeof RidesRoute
   '/security': typeof SecurityRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trip-planner': typeof TripPlannerRoute
   '/trip-records': typeof TripRecordsRoute
   '/clubs/$id': typeof ClubsIdRoute
   '/community/$id': typeof CommunityIdRoute
   '/e/$token': typeof ETokenRoute
   '/id/$username': typeof IdUsernameRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/partner/dashboard': typeof PartnerDashboardRoute
   '/clubs/': typeof ClubsIndexRoute
+  '/news/': typeof NewsIndexRoute
   '/partner/programs/create': typeof PartnerProgramsCreateRoute
 }
 export interface FileRouteTypes {
@@ -226,20 +244,22 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/login'
     | '/messages'
-    | '/news'
     | '/plans'
     | '/privacy'
     | '/register'
     | '/rides'
     | '/security'
+    | '/sitemap.xml'
     | '/trip-planner'
     | '/trip-records'
     | '/clubs/$id'
     | '/community/$id'
     | '/e/$token'
     | '/id/$username'
+    | '/news/$slug'
     | '/partner/dashboard'
     | '/clubs/'
+    | '/news/'
     | '/partner/programs/create'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -250,20 +270,22 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/login'
     | '/messages'
-    | '/news'
     | '/plans'
     | '/privacy'
     | '/register'
     | '/rides'
     | '/security'
+    | '/sitemap.xml'
     | '/trip-planner'
     | '/trip-records'
     | '/clubs/$id'
     | '/community/$id'
     | '/e/$token'
     | '/id/$username'
+    | '/news/$slug'
     | '/partner/dashboard'
     | '/clubs'
+    | '/news'
     | '/partner/programs/create'
   id:
     | '__root__'
@@ -274,20 +296,22 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/login'
     | '/messages'
-    | '/news'
     | '/plans'
     | '/privacy'
     | '/register'
     | '/rides'
     | '/security'
+    | '/sitemap.xml'
     | '/trip-planner'
     | '/trip-records'
     | '/clubs/$id'
     | '/community/$id'
     | '/e/$token'
     | '/id/$username'
+    | '/news/$slug'
     | '/partner/dashboard'
     | '/clubs/'
+    | '/news/'
     | '/partner/programs/create'
   fileRoutesById: FileRoutesById
 }
@@ -299,20 +323,22 @@ export interface RootRouteChildren {
   LeaderboardRoute: typeof LeaderboardRoute
   LoginRoute: typeof LoginRoute
   MessagesRoute: typeof MessagesRoute
-  NewsRoute: typeof NewsRoute
   PlansRoute: typeof PlansRoute
   PrivacyRoute: typeof PrivacyRoute
   RegisterRoute: typeof RegisterRoute
   RidesRoute: typeof RidesRoute
   SecurityRoute: typeof SecurityRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TripPlannerRoute: typeof TripPlannerRoute
   TripRecordsRoute: typeof TripRecordsRoute
   ClubsIdRoute: typeof ClubsIdRoute
   CommunityIdRoute: typeof CommunityIdRoute
   ETokenRoute: typeof ETokenRoute
   IdUsernameRoute: typeof IdUsernameRoute
+  NewsSlugRoute: typeof NewsSlugRoute
   PartnerDashboardRoute: typeof PartnerDashboardRoute
   ClubsIndexRoute: typeof ClubsIndexRoute
+  NewsIndexRoute: typeof NewsIndexRoute
   PartnerProgramsCreateRoute: typeof PartnerProgramsCreateRoute
 }
 
@@ -367,13 +393,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MessagesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/news': {
-      id: '/news'
-      path: '/news'
-      fullPath: '/news'
-      preLoaderRoute: typeof NewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/plans': {
       id: '/plans'
       path: '/plans'
@@ -407,6 +426,13 @@ declare module '@tanstack/react-router' {
       path: '/security'
       fullPath: '/security'
       preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trip-planner': {
@@ -458,6 +484,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IdUsernameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news/': {
+      id: '/news/'
+      path: '/news'
+      fullPath: '/news/'
+      preLoaderRoute: typeof NewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/$slug': {
+      id: '/news/$slug'
+      path: '/news/$slug'
+      fullPath: '/news/$slug'
+      preLoaderRoute: typeof NewsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/partner/dashboard': {
       id: '/partner/dashboard'
       path: '/partner/dashboard'
@@ -483,20 +523,22 @@ const rootRouteChildren: RootRouteChildren = {
   LeaderboardRoute: LeaderboardRoute,
   LoginRoute: LoginRoute,
   MessagesRoute: MessagesRoute,
-  NewsRoute: NewsRoute,
   PlansRoute: PlansRoute,
   PrivacyRoute: PrivacyRoute,
   RegisterRoute: RegisterRoute,
   RidesRoute: RidesRoute,
   SecurityRoute: SecurityRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TripPlannerRoute: TripPlannerRoute,
   TripRecordsRoute: TripRecordsRoute,
   ClubsIdRoute: ClubsIdRoute,
   CommunityIdRoute: CommunityIdRoute,
   ETokenRoute: ETokenRoute,
   IdUsernameRoute: IdUsernameRoute,
+  NewsSlugRoute: NewsSlugRoute,
   PartnerDashboardRoute: PartnerDashboardRoute,
   ClubsIndexRoute: ClubsIndexRoute,
+  NewsIndexRoute: NewsIndexRoute,
   PartnerProgramsCreateRoute: PartnerProgramsCreateRoute,
 }
 export const routeTree = rootRouteImport

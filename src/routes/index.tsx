@@ -42,7 +42,7 @@ import {
 } from "@/components/revv/cockpit-showcase-i18n";
 import { Wordmark } from "@/components/revv/wordmark";
 import heroRiders from "@/assets/hero-riders.webp";
-import bikeDetail from "@/assets/bike-detail.jpg";
+import bikeDetail from "@/assets/bike-detail.webp";
 import {
   acceptFriendRequest,
   createFeedComment,
@@ -1098,24 +1098,28 @@ function MarketingLandingPage() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
 
-      {/* Hero — REVV matrix backdrop + framed panoramic crew shot + vignette */}
+      {/* Hero — full-bleed responsive identity with subtle vignette */}
       <section className="relative flex min-h-screen flex-col overflow-hidden bg-background">
-        {/* Subtle REVV telemetry dot-matrix background */}
+        <img
+          src={heroRiders}
+          alt="A crew of sport motorcycle riders on the road"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        {/* Theme-aware vignette & gradient overlay for readability and clean edges */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-35"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, rgba(239, 68, 68, 0.24) 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
+          className="pointer-events-none absolute inset-0 bg-black/35"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(220,38,38,0.12),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_38%,rgba(9,9,11,0.68)_100%)]"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/30"
         />
 
-        <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-4 pb-12 pt-22 sm:px-6 sm:pb-16 sm:pt-24">
+        <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-4 pb-14 pt-24 sm:px-6 sm:pb-16 sm:pt-28">
           {/* Top-right compact pulsing Open Beta chip */}
           <div className="flex w-full justify-end">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/45 bg-background/85 px-3 py-1 backdrop-blur-md shadow-[0_0_18px_rgba(239,68,68,0.22)] animate-pulse">
@@ -1133,53 +1137,21 @@ function MarketingLandingPage() {
             </div>
           </div>
 
-          {/* Centerpiece: REVV. wordmark + tagline directly below + Matrix-framed panoramic photo */}
-          <div className="mt-5 flex flex-col items-center text-center sm:mt-6">
-            <Wordmark className="text-[clamp(3.25rem,13vw,8.5rem)] leading-none" />
-            <p className="eyebrow mt-3 text-[11px] tracking-[0.22em] text-muted-foreground sm:text-xs">
+          <div className="flex flex-col items-center pt-[8vh] text-center sm:pt-[10vh]">
+            <Wordmark className="text-[clamp(3.75rem,15vw,10.5rem)] leading-none" />
+            <p className="eyebrow mt-3 text-[11px] tracking-[0.22em] text-foreground/85 sm:text-xs">
               {copy.heroEyebrow}
             </p>
-
-            {/* Matrix-bordered panoramic frame matching natural aspect ratio so image never stretches */}
-            <div className="relative mt-6 w-full overflow-hidden rounded-2xl border border-primary/30 bg-card/60 p-1.5 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.85)] sm:mt-8 sm:rounded-3xl sm:p-2">
-              {/* Matrix grid border sheen */}
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 opacity-40"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(to right, rgba(239,68,68,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(239,68,68,0.12) 1px, transparent 1px)",
-                  backgroundSize: "18px 18px",
-                }}
-              />
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-black sm:aspect-[21/9] sm:rounded-2xl">
-                <img
-                  src={heroRiders}
-                  alt="A crew of sport motorcycle riders on the road"
-                  className="h-full w-full object-cover object-center"
-                />
-                {/* Soft edge & bottom vignette blending photo into the matrix frame */}
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_45%,rgba(9,9,11,0.72)_100%)]"
-                />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-transparent to-background/25"
-                />
-              </div>
-            </div>
           </div>
 
-          {/* Hero editorial copy & CTAs */}
-          <div className="mt-8 max-w-2xl sm:mt-10">
+          <div className="mt-12 max-w-2xl sm:mt-16">
             <div className="flex gap-2" aria-hidden>
               <span className="h-1 flex-1 rounded-full bg-primary" />
               <span className="h-1 flex-1 rounded-full bg-border" />
               <span className="h-1 flex-1 rounded-full bg-border" />
             </div>
-            <p className="eyebrow mt-4 text-primary sm:mt-5">{copy.heroStep}</p>
-            <h1 className="display-heading mt-3 text-[clamp(2rem,5.5vw,4rem)] sm:mt-4">
+            <p className="eyebrow mt-5 text-primary">{copy.heroStep}</p>
+            <h1 className="display-heading mt-3 text-[clamp(2.1rem,6vw,4.5rem)] sm:mt-4">
               {copy.heroTitle}
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-foreground/85 sm:mt-5 sm:text-lg">
@@ -1284,11 +1256,20 @@ function MarketingLandingPage() {
               </Link>
             </div>
           </div>
-          <div className="relative aspect-4/3 overflow-hidden rounded-2xl border border-border shadow-2xl">
+          <div className="relative aspect-4/3 overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
             <img
               src={bikeDetail}
-              alt="Motorcycle workshop mechanic inspecting suspension"
-              className="size-full object-cover"
+              alt="Motorcycle rider and digital garage care"
+              className="size-full object-cover object-center"
+            />
+            {/* Theme-aware vignette adapting smoothly to dark & light modes */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_48%,var(--background)_100%)] opacity-60"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/75 via-transparent to-background/20"
             />
           </div>
         </div>

@@ -18,7 +18,12 @@ describe("App routing", () => {
 
     expect(router.matchRoutes("/login").at(-1)?.routeId).toBe("/login");
     expect(router.matchRoutes("/register").at(-1)?.routeId).toBe("/register");
-    expect(router.matchRoutes("/news").at(-1)?.routeId).toBe("/news");
+    expect(router.matchRoutes("/news").at(-1)?.routeId).toBe("/news/");
+    expect(
+      router
+        .matchRoutes("/news/test-article--44444444-5555-6666-7777-888888888801")
+        .at(-1)?.routeId,
+    ).toBe("/news/$slug");
   });
 
   it("matches dedicated application routes (/garage, /rides, /messages, /admin)", () => {

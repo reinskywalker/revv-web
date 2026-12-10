@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { toast } from "sonner";
 import {
   BookOpen,
   Calendar,
   Clock,
-  Layers,
-  Newspaper,
+  Copy,
   RefreshCw,
   Search,
   Sparkles,
@@ -14,13 +14,12 @@ import {
   X,
 } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
-import { ModalShell } from "@/components/revv/ModalShell";
-import { RichHtmlContent } from "@/components/revv/RichHtmlContent";
 import { fetchNewsArticles, resolveMediaUrl, type NewsArticle } from "@/lib/api";
+import { buildNewsSlugParam } from "@/lib/news-seo";
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/news")({
+export const Route = createFileRoute("/news/")({
   head: () => ({
     meta: [
       { title: "Motorcycle News & Tech Hub — REVV- Web" },
@@ -56,7 +55,6 @@ export function NewsPage() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeArticle, setActiveArticle] = useState<NewsArticle | null>(null);
 
   const loadArticles = async () => {
     setLoading(true);
@@ -75,14 +73,16 @@ export function NewsPage() {
     void loadArticles();
   }, []);
 
-  useEffect(() => {
-    if (!activeArticle) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveArticle(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeArticle]);
+  const copyArticleLink = async (article: NewsArticle) => {
+    const slugParam = buildNewsSlugParam(article);
+    const url = `https://revv.one/news/${slugParam}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success("Article link copied to clipboard");
+    } catch {
+      toast.error("Could not copy link");
+    }
+  };
 
   const categories = [
     "ALL",
@@ -149,7 +149,6 @@ export function NewsPage() {
 
           {/* Search & Categories Bar */}
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            {/* Category Chips */}
             <div className="flex flex-wrap gap-2" aria-label="Categories">
               {categories.map((category) => (
                 <button
@@ -167,7 +166,6 @@ export function NewsPage() {
               ))}
             </div>
 
-            {/* Search Input */}
             <div className="relative min-w-[240px]">
               <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-panel-muted" />
               <input
@@ -179,6 +177,7 @@ export function NewsPage() {
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery("")}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-panel-muted hover:text-panel-fg"
                 >
@@ -228,6 +227,7 @@ export function NewsPage() {
               </p>
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => {
                     setSearchQuery("");
                     setSelectedCategory("ALL");
@@ -242,11 +242,15 @@ export function NewsPage() {
 
           {/* Highlight Article */}
           {!loading && highlightArticle && (
-            <div className="mt-12 overflow-hidden rounded-2xl border border-panel-border bg-panel-card p-6 shadow-sm transition-shadow hover:shadow-md md:p-8">
+            <article className="mt-12 overflow-hidden rounded-2xl border border-panel-border bg-panel-card p-6 shadow-sm transition-shadow hover:shadow-md md:p-8">
               {resolveMediaUrl(
                 highlightArticle.cover_image_url || highlightArticle.thumbnail_url,
               ) && (
-                <div className="mb-6 overflow-hidden rounded-xl border border-panel-border/60">
+                <Link
+                  to="/news/$slug"
+                  params={{ slug: buildNewsSlugParam(highlightArticle) }}
+                  className="mb-6 block overflow-hidden rounded-xl border border-panel-border/60"
+                >
                   <img
                     src={
                       resolveMediaUrl(
@@ -255,9 +259,9 @@ export function NewsPage() {
                     }
                     alt={highlightArticle.title}
                     loading="lazy"
-                    className="h-56 w-full object-cover md:h-72"
+                    className="h-56 w-full object-cover transition-transform duration-300 hover:scale-[1.01] md:h-72"
                   />
-                </div>
+                </Link>
               )}
               <div className="flex flex-wrap items-center gap-3">
                 <span className="flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-primary">
@@ -274,11 +278,13 @@ export function NewsPage() {
                 </span>
               </div>
 
-              <h2
-                onClick={() => setActiveArticle(highlightArticle)}
-                className="display-heading-panel mt-4 cursor-pointer text-2xl transition-colors hover:text-primary md:text-3xl"
-              >
-                {highlightArticle.title}
+              <h2 className="display-heading-panel mt-4 text-2xl transition-colors hover:text-primary md:text-3xl">
+                <Link
+                  to="/news/$slug"
+                  params={{ slug: buildNewsSlugParam(highlightArticle) }}
+                >
+                  {highlightArticle.title}
+                </Link>
               </h2>
               <p className="mt-3 text-lg leading-relaxed text-panel-muted">
                 {highlightArticle.summary}
@@ -301,150 +307,104 @@ export function NewsPage() {
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setActiveArticle(highlightArticle)}
-                  className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-primary transition-opacity hover:opacity-80"
-                >
-                  <BookOpen className="size-4" />
-                  Read Full Article
-                </button>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => void copyArticleLink(highlightArticle)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-panel-border bg-panel px-3 py-1.5 font-mono text-xs font-semibold text-panel-muted transition-colors hover:text-panel-fg"
+                    title="Copy article link"
+                  >
+                    <Copy className="size-3.5" />
+                    Copy Link
+                  </button>
+                  <Link
+                    to="/news/$slug"
+                    params={{ slug: buildNewsSlugParam(highlightArticle) }}
+                    className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-primary transition-opacity hover:opacity-80"
+                  >
+                    <BookOpen className="size-4" />
+                    Read Full Article
+                  </Link>
+                </div>
               </div>
-            </div>
+            </article>
           )}
 
           {/* Articles Grid */}
           {!loading && listArticles.length > 0 && (
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {listArticles.map((article) => (
-                <article
-                  key={article.id}
-                  onClick={() => setActiveArticle(article)}
-                  className="group flex cursor-pointer flex-col justify-between rounded-xl border border-panel-border bg-panel-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <div>
-                    {resolveMediaUrl(article.thumbnail_url || article.cover_image_url) && (
-                      <div className="mb-4 overflow-hidden rounded-lg border border-panel-border/60">
-                        <img
-                          src={
-                            resolveMediaUrl(article.thumbnail_url || article.cover_image_url) ??
-                            undefined
-                          }
-                          alt={article.title}
-                          loading="lazy"
-                          className="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                        />
+              {listArticles.map((article) => {
+                const slugParam = buildNewsSlugParam(article);
+                return (
+                  <article
+                    key={article.id}
+                    className="group flex flex-col justify-between rounded-xl border border-panel-border bg-panel-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+                  >
+                    <Link
+                      to="/news/$slug"
+                      params={{ slug: slugParam }}
+                      className="block flex-1"
+                    >
+                      {resolveMediaUrl(article.thumbnail_url || article.cover_image_url) && (
+                        <div className="mb-4 overflow-hidden rounded-lg border border-panel-border/60">
+                          <img
+                            src={
+                              resolveMediaUrl(article.thumbnail_url || article.cover_image_url) ??
+                              undefined
+                            }
+                            alt={article.title}
+                            loading="lazy"
+                            className="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                          />
+                        </div>
+                      )}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="rounded bg-panel px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-panel-foreground">
+                          {article.category}
+                        </span>
+                        <span className="flex items-center gap-1 font-mono text-xs text-panel-muted">
+                          <Clock className="size-3" />
+                          {article.reading_time_minutes}m
+                        </span>
                       </div>
-                    )}
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="rounded bg-panel px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-panel-foreground">
-                        {article.category}
+
+                      <h3 className="display-heading-panel mt-4 text-xl leading-tight transition-colors group-hover:text-primary">
+                        {article.title}
+                      </h3>
+
+                      <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-panel-muted">
+                        {article.summary}
+                      </p>
+                    </Link>
+
+                    <div className="mt-6 flex items-center justify-between border-t border-panel-border/50 pt-4 text-xs text-panel-muted">
+                      <span className="font-mono uppercase tracking-wider truncate">
+                        {article.author_name}
                       </span>
-                      <span className="flex items-center gap-1 font-mono text-xs text-panel-muted">
-                        <Clock className="size-3" />
-                        {article.reading_time_minutes}m
-                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span>
+                          {new Date(article.published_at).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                          })}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => void copyArticleLink(article)}
+                          title="Copy article link"
+                          className="rounded p-1 text-panel-muted transition-colors hover:bg-panel hover:text-panel-fg"
+                        >
+                          <Copy className="size-3.5" />
+                        </button>
+                      </div>
                     </div>
-
-                    <h3 className="display-heading-panel mt-4 text-xl leading-tight transition-colors group-hover:text-primary">
-                      {article.title}
-                    </h3>
-
-                    <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-panel-muted">
-                      {article.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-panel-border/50 pt-4 text-xs text-panel-muted">
-                    <span className="font-mono uppercase tracking-wider">
-                      {article.author_name}
-                    </span>
-                    <span>
-                      {new Date(article.published_at).toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                      })}
-                    </span>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           )}
         </div>
       </main>
-
-      {/* Article Modal */}
-      <ModalShell
-        open={Boolean(activeArticle)}
-        onClose={() => setActiveArticle(null)}
-        maxWidthClass="max-w-3xl"
-        backdropClassName="bg-black/75 backdrop-blur-md"
-        panelClassName="relative max-h-[90vh] overflow-y-auto bg-card p-6 text-foreground md:p-10"
-        ariaLabel={activeArticle?.title ?? "Article dispatch"}
-      >
-        {activeArticle && (
-          <>
-            <button
-              onClick={() => setActiveArticle(null)}
-              className="absolute right-5 top-5 rounded-lg border border-border/80 bg-secondary/50 p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-              aria-label="Close article"
-            >
-              <X className="size-5" />
-            </button>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded bg-primary px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-primary-foreground">
-                {activeArticle.category}
-              </span>
-              <span className="flex items-center gap-1 font-mono text-xs text-muted-foreground">
-                <Clock className="size-3.5" />
-                {activeArticle.reading_time_minutes} min read
-              </span>
-            </div>
-
-            <h2 className="display-heading mt-4 text-2xl text-foreground md:text-3xl">
-              {activeArticle.title}
-            </h2>
-
-            <div className="mt-3 flex items-center gap-3 border-b border-border/60 pb-4 font-mono text-xs text-muted-foreground">
-              <span>
-                By <strong className="text-foreground">{activeArticle.author_name}</strong>
-              </span>
-              <span>•</span>
-              <span>
-                {new Date(activeArticle.published_at).toLocaleDateString("en-US", {
-                  month: "long",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-              </span>
-            </div>
-
-            {resolveMediaUrl(activeArticle.cover_image_url || activeArticle.thumbnail_url) && (
-              <div className="mt-5 overflow-hidden rounded-xl border border-border/70">
-                <img
-                  src={
-                    resolveMediaUrl(activeArticle.cover_image_url || activeArticle.thumbnail_url) ??
-                    undefined
-                  }
-                  alt={activeArticle.title}
-                  className="max-h-80 w-full object-cover"
-                />
-              </div>
-            )}
-
-            <div className="mt-6">
-              <RichHtmlContent html={activeArticle.content} variant="dark" />
-            </div>
-
-            <div className="mt-8 flex justify-end border-t border-border/60 pt-4">
-              <button onClick={() => setActiveArticle(null)} className="btn-primary">
-                Close Dispatch
-              </button>
-            </div>
-          </>
-        )}
-      </ModalShell>
 
       <SiteFooter />
     </div>
