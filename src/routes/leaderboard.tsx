@@ -527,95 +527,91 @@ function PodiumCard({
   const isFirst = rankNum === 1;
   const isSecond = rankNum === 2;
   const badgeColors = isFirst
-    ? "border-amber-500/60 bg-amber-500/15 text-amber-700 dark:text-amber-300"
+    ? "border-amber-400/60 bg-amber-500/20 text-amber-300"
     : isSecond
-      ? "border-slate-400/50 bg-slate-500/15 text-slate-700 dark:text-slate-200"
-      : "border-orange-500/50 bg-orange-500/15 text-orange-700 dark:text-orange-300";
+      ? "border-slate-300/45 bg-slate-400/15 text-slate-200"
+      : "border-orange-400/50 bg-orange-500/15 text-orange-300";
   const cardBorder = isFirst
-    ? "border-amber-500/55 shadow-[0_18px_45px_-20px_rgba(245,158,11,0.45)] md:pb-7"
+    ? "border-amber-500/60 bg-[#171C28] shadow-[0_20px_50px_-20px_rgba(245,158,11,0.4)] md:-translate-y-2"
     : isSecond
-      ? "border-slate-400/40"
-      : "border-orange-500/40";
-  const stepBg = isFirst
-    ? "bg-amber-500/20 text-amber-600 dark:text-amber-300 border-amber-500/40"
-    : isSecond
-      ? "bg-slate-500/15 text-slate-600 dark:text-slate-300 border-slate-400/35"
-      : "bg-orange-500/15 text-orange-600 dark:text-orange-300 border-orange-500/35";
+      ? "border-slate-400/35 bg-[#141822]"
+      : "border-orange-500/35 bg-[#141822]";
 
   return (
     <Link
       to="/id/$username"
       params={{ username: rider.username }}
       className={cn(
-        "rounded-2xl border bg-card p-5 transition hover:border-primary/60 flex flex-col justify-between gap-4",
+        "rounded-3xl border p-6 transition hover:border-primary/60 flex flex-col justify-between gap-5",
         cardBorder,
       )}
     >
-      <div className="flex flex-col items-center text-center gap-2.5 pt-1">
-        <div className="relative">
+      <div className="flex flex-col items-center text-center gap-3">
+        <div className="flex flex-col items-center gap-2">
           {isFirst && (
-            <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 flex size-6 items-center justify-center rounded-full bg-amber-500 text-slate-950 shadow-md">
-              <Crown className="size-3.5" />
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-slate-950 shadow-sm">
+              <Crown className="size-3" />
+              #1 Leader
             </span>
           )}
-          <RevvAvatar
-            src={rider.avatar_url}
-            name={rider.display_name}
-            frameCode={rider.equipped_frame_code}
-            showVerifiedBadge={rider.is_verified_profile}
-            size={isFirst ? 64 : 52}
-          />
+          <div className="relative z-0">
+            <RevvAvatar
+              src={rider.avatar_url}
+              name={rider.display_name}
+              frameCode={rider.equipped_frame_code}
+              showVerifiedBadge={rider.is_verified_profile}
+              size={isFirst ? 68 : 56}
+            />
+          </div>
         </div>
-        <div className="min-w-0 w-full">
-          <span
-            className={cn(
-              "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-black mb-1.5",
-              badgeColors,
-            )}
-          >
-            <Award className="size-3" />#{rankNum}
-          </span>
-          <h3 className="flex items-center justify-center gap-1.5 font-display text-base font-black text-foreground truncate">
+
+        <div className="min-w-0 w-full space-y-1">
+          {!isFirst && (
+            <span
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-black",
+                badgeColors,
+              )}
+            >
+              <Award className="size-3" />#{rankNum}
+            </span>
+          )}
+          <h3 className="flex items-center justify-center gap-1.5 font-display text-lg font-black text-foreground truncate">
             <span className="truncate">{rider.display_name}</span>
             {rider.is_verified_profile && <VerifiedCheckBadge size={16} />}
           </h3>
-          <p className="text-xs text-muted-foreground truncate">@{rider.username}</p>
+          <p className="text-xs text-slate-300/80 truncate">@{rider.username}</p>
           {rider.primary_bike && (
-            <p className="text-[11px] font-semibold text-primary truncate mt-0.5">
-              {rider.primary_bike}
-            </p>
+            <p className="text-xs font-semibold text-primary truncate">{rider.primary_bike}</p>
           )}
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 rounded-xl bg-secondary/40 p-3 text-center">
+      <div className="grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-black/25 p-3.5 text-center">
         <div>
-          <span className="text-[10px] font-semibold text-muted-foreground block">DISTANCE</span>
-          <span className="text-sm font-black tabular-nums text-primary">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">
+            Distance
+          </span>
+          <span className="mt-0.5 block text-sm font-black tabular-nums text-primary">
             {rider.total_distance_km.toFixed(1)} km
           </span>
         </div>
         <div>
-          <span className="text-[10px] font-semibold text-muted-foreground block">TRIPS</span>
-          <span className="text-sm font-bold tabular-nums text-foreground">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">
+            Trips
+          </span>
+          <span className="mt-0.5 block text-sm font-bold tabular-nums text-foreground">
             {rider.total_trips}
           </span>
         </div>
         <div>
-          <span className="text-[10px] font-semibold text-muted-foreground block">TIME</span>
-          <span className="text-sm font-bold tabular-nums text-foreground">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">
+            Time
+          </span>
+          <span className="mt-0.5 block text-sm font-bold tabular-nums text-foreground">
             {formatDurationHours(rider.total_duration_seconds)}
           </span>
         </div>
-      </div>
-
-      <div
-        className={cn(
-          "rounded-xl border py-1.5 text-center text-xs font-black tracking-widest uppercase",
-          stepBg,
-        )}
-      >
-        Podium #{rankNum}
       </div>
     </Link>
   );

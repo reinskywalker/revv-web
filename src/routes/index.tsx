@@ -1266,264 +1266,283 @@ function MarketingLandingPage() {
       </section>
 
       {/* Story Progress Bar (01/03 -> 02/03 -> 03/03 auto-advancing every 4s with 0->100% fill & fade) */}
-      <section className="border-t border-border bg-background py-14 sm:py-20">
+      <section className="bg-background py-10 sm:py-16">
         <style>{`
           @keyframes revvStoryProgressFill {
             from { width: 0%; }
             to { width: 100%; }
           }
         `}</style>
-        <div className="mx-auto w-full max-w-6xl px-6">
-          <div className="max-w-2xl">
-            <div className="flex gap-2" role="tablist" aria-label="Story highlights">
-              {copy.heroSlides.map((slide, idx) => {
-                const active = idx === slideIdx;
-                const completed = idx < slideIdx;
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="rounded-3xl border border-white/10 bg-[#151A24] p-6 sm:p-10 shadow-2xl">
+            <div className="max-w-2xl">
+              <div className="flex gap-2.5" role="tablist" aria-label="Story highlights">
+                {copy.heroSlides.map((slide, idx) => {
+                  const active = idx === slideIdx;
+                  const completed = idx < slideIdx;
+                  return (
+                    <button
+                      key={slide.step}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      aria-label={slide.step}
+                      onClick={() => handleSelectSlide(idx)}
+                      className="group flex-1 py-2 text-left focus:outline-none"
+                    >
+                      <span className="relative block h-1.5 w-full overflow-hidden rounded-full bg-white/15 transition-colors group-hover:bg-primary/30">
+                        {completed && <span className="absolute inset-0 rounded-full bg-primary" />}
+                        {active && (
+                          <span
+                            key={`progress-${slideIdx}`}
+                            className="absolute inset-y-0 left-0 rounded-full bg-primary"
+                            style={{ animation: "revvStoryProgressFill 4000ms linear forwards" }}
+                          />
+                        )}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div
+                className={`transition-opacity duration-300 ${
+                  slideVisible ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                <p className="eyebrow mt-4 text-primary">{activeSlide.step}</p>
+                <h1 className="display-heading mt-3 text-[clamp(2rem,5.2vw,4rem)] text-white sm:mt-4">
+                  {activeSlide.title}
+                </h1>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200 sm:mt-5 sm:text-lg">
+                  {activeSlide.subtitle}
+                </p>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-4">
+                <Link to="/login" className="btn-primary">
+                  {copy.heroCtaPrimary}
+                  <ArrowRight className="size-5" />
+                </Link>
+                <Link
+                  to="/leaderboard"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10"
+                >
+                  {copy.heroCtaSecondary}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pillars — editorial three-column card grid */}
+      <section className="bg-background pb-14 sm:pb-20">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="grid gap-5 md:grid-cols-3">
+            {copy.pillars.map((pillar) => (
+              <div
+                key={pillar.number}
+                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#151A24] p-7 sm:p-8 shadow-lg"
+              >
+                <div>
+                  <span className="inline-flex items-center rounded-full bg-primary/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary">
+                    {pillar.number}
+                  </span>
+                  <h3 className="display-heading mt-5 text-2xl font-bold uppercase text-white">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-3 text-base leading-relaxed text-slate-200/90">
+                    {pillar.body}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Mobile Cockpit Showcase */}
+      <CockpitShowcaseSection />
+
+      {/* Everything REVV Can Do — High-Contrast Feature Card (Motouring-inspired clean readability) */}
+      <section className="bg-background py-14 sm:py-20">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="rounded-3xl bg-[#F5F5F0] p-7 text-[#111318] shadow-2xl sm:p-12">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#E11D48]">
+                  {copy.capabilitiesEyebrow}
+                </p>
+                <h2 className="display-heading mt-3 text-[clamp(1.8rem,4vw,2.85rem)] font-black text-[#111318]">
+                  {copy.capabilitiesTitle}
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-[#475569] sm:text-lg">
+                  {copy.capabilitiesSubtitle}
+                </p>
+              </div>
+              <Link
+                to="/login"
+                className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#E11D48] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#BE123C]"
+              >
+                {copy.heroCtaPrimary}
+                <ArrowRight className="size-4" />
+              </Link>
+            </div>
+
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {copy.capabilities.map((cap) => {
+                const Icon = capabilityIcon(cap.key);
                 return (
-                  <button
-                    key={slide.step}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    aria-label={slide.step}
-                    onClick={() => handleSelectSlide(idx)}
-                    className="group flex-1 py-2 text-left focus:outline-none"
+                  <div
+                    key={cap.key}
+                    className="flex flex-col rounded-2xl border border-black/8 bg-white p-6 shadow-xs transition hover:border-[#E11D48]/40 hover:shadow-md"
                   >
-                    <span className="relative block h-1.5 w-full overflow-hidden rounded-full bg-border transition-colors group-hover:bg-primary/25">
-                      {completed && <span className="absolute inset-0 rounded-full bg-primary" />}
-                      {active && (
-                        <span
-                          key={`progress-${slideIdx}`}
-                          className="absolute inset-y-0 left-0 rounded-full bg-primary"
-                          style={{ animation: "revvStoryProgressFill 4000ms linear forwards" }}
-                        />
-                      )}
-                    </span>
-                  </button>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="flex size-10 items-center justify-center rounded-xl bg-[#E11D48]/10 text-[#E11D48]">
+                        <Icon className="size-5" />
+                      </span>
+                      <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                        {cap.badge}
+                      </span>
+                    </div>
+                    <h3 className="font-display mt-4 text-lg font-extrabold text-[#111318]">
+                      {cap.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#475569]">{cap.body}</p>
+                  </div>
                 );
               })}
             </div>
-
-            <div
-              className={`transition-opacity duration-300 ${
-                slideVisible ? "opacity-100" : "opacity-0"
-              }`}
-            >
-              <p className="eyebrow mt-4 text-primary">{activeSlide.step}</p>
-              <h1 className="display-heading mt-3 text-[clamp(2.1rem,5.5vw,4.2rem)] sm:mt-4">
-                {activeSlide.title}
-              </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg">
-                {activeSlide.subtitle}
-              </p>
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-4">
-              <Link to="/login" className="btn-primary">
-                {copy.heroCtaPrimary}
-                <ArrowRight className="size-5" />
-              </Link>
-              <Link to="/leaderboard" className="btn-ghost">
-                {copy.heroCtaSecondary}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Pillars — editorial three-column grid */}
-      <section className="border-t border-border bg-background">
-        <div className="mx-auto grid w-full max-w-6xl divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
-          {copy.pillars.map((pillar) => (
-            <div key={pillar.number} className="flex flex-col justify-between p-9 md:p-12">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-primary">
-                  {pillar.number}
-                </span>
-                <h3 className="display-heading mt-6 text-2xl font-bold uppercase text-foreground">
-                  {pillar.title}
-                </h3>
-                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                  {pillar.body}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Interactive Mobile Cockpit Showcase — 1:1 Flutter Replica (@reinskywalker) */}
-      <CockpitShowcaseSection />
-
-      {/* Everything REVV Can Do — Friendly UX Feature Overview */}
-      <section className="border-t border-border bg-background">
-        <div className="mx-auto w-full max-w-6xl px-6 py-24">
-          <div className="max-w-3xl">
-            <p className="eyebrow text-primary">{copy.capabilitiesEyebrow}</p>
-            <h2 className="display-heading mt-4 text-[clamp(1.9rem,4vw,3rem)] font-black text-foreground">
-              {copy.capabilitiesTitle}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              {copy.capabilitiesSubtitle}
-            </p>
-          </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {copy.capabilities.map((cap) => {
-              const Icon = capabilityIcon(cap.key);
-              return (
-                <div
-                  key={cap.key}
-                  className="flex flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="flex size-10 items-center justify-center rounded-xl bg-primary/12 text-primary">
-                      <Icon className="size-5" />
-                    </span>
-                    <span className="rounded-full border border-border bg-secondary/70 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                      {cap.badge}
-                    </span>
-                  </div>
-                  <h3 className="font-display mt-5 text-lg font-extrabold text-foreground">
-                    {cap.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                    {cap.body}
-                  </p>
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>
 
       {/* Feature showcase: Digital Garage */}
-      <section className="relative overflow-hidden border-t border-border bg-card">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-2">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-              <Wrench className="size-3.5" />
-              {copy.garageTag}
-            </div>
-            <h2 className="display-heading mt-6 text-[clamp(2rem,4.5vw,3.25rem)] font-black uppercase text-foreground">
-              {copy.garageTitle}
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              {copy.garageBody}
-            </p>
-            <div className="mt-8">
-              <Link to="/login" className="btn-primary">
-                {copy.garageCta}
-                <ArrowRight className="size-5" />
-              </Link>
-            </div>
-          </div>
-          <div className="relative aspect-4/3 overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
-            <img
-              src={bikeDetail}
-              alt="Motorcycle rider and digital garage care"
-              className="size-full object-cover object-center"
-            />
-            {/* Theme-aware vignette adapting cleanly to dark & light modes */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_38%,var(--background)_100%)] opacity-60"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-background/15 to-background/20"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Feature showcase: Navigation HUD — Real Lightweight Map (KFC Kemayoran → Senayan City) */}
-      <section className="relative overflow-hidden border-t border-border bg-background">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-2">
-          <div className="order-2 lg:order-1">
-            <JakartaRouteLiveMap />
-          </div>
-          <div className="order-1 lg:order-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-              <Navigation className="size-3.5" />
-              {copy.navTag}
-            </div>
-            <h2 className="display-heading mt-6 text-[clamp(2rem,4.5vw,3.25rem)] font-black uppercase text-foreground">
-              {copy.navTitle}
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              {copy.navBody}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Security, Encryption & Compliance Showcase (UU PDP Komdigi, GDPR, ISO/IEC 27001) */}
-      <section className="relative overflow-hidden border-t border-border bg-card">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            background:
-              "radial-gradient(ellipse at 15% 20%, rgba(16, 185, 129, 0.25) 0%, transparent 60%)",
-          }}
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto w-full max-w-6xl px-6 py-24">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-500">
-                <ShieldCheck className="size-3.5" />
-                {copy.securityEyebrow}
+      <section className="bg-background pb-14 sm:pb-20">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="grid items-center gap-10 rounded-3xl border border-white/10 bg-[#151A24] p-7 shadow-2xl sm:p-12 lg:grid-cols-2">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+                <Wrench className="size-3.5" />
+                {copy.garageTag}
               </div>
-              <h2 className="display-heading mt-5 text-[clamp(1.9rem,4vw,3rem)] font-black text-foreground">
-                {copy.securityTitle}
+              <h2 className="display-heading mt-5 text-[clamp(1.9rem,4.2vw,3rem)] font-black uppercase text-white">
+                {copy.garageTitle}
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                {copy.securitySubtitle}
-              </p>
+              <p className="mt-4 text-base leading-relaxed text-slate-200">{copy.garageBody}</p>
+              <div className="mt-7">
+                <Link to="/login" className="btn-primary">
+                  {copy.garageCta}
+                  <ArrowRight className="size-5" />
+                </Link>
+              </div>
             </div>
-            <Link to="/security" className="btn-primary w-fit shrink-0">
-              {copy.securityCta}
-              <ArrowRight className="size-5" />
-            </Link>
+            <div className="relative aspect-4/3 overflow-hidden rounded-2xl border border-white/10 bg-[#0F131B] shadow-xl">
+              <img
+                src={bikeDetail}
+                alt="Motorcycle rider and digital garage care"
+                className="size-full object-cover object-center"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15"
+              />
+            </div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-8 flex flex-wrap gap-2.5">
-            {copy.securityBadges.map((badge) => (
-              <span
-                key={badge}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3.5 py-1.5 text-xs font-semibold text-foreground"
-              >
-                <CheckCircle2 className="size-3.5 text-emerald-500" />
-                {badge}
-              </span>
-            ))}
+      {/* Feature showcase: Navigation HUD — Static Cached Route Preview */}
+      <section className="bg-background pb-14 sm:pb-20">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="grid items-center gap-10 rounded-3xl border border-white/10 bg-[#151A24] p-7 shadow-2xl sm:p-12 lg:grid-cols-2">
+            <div className="order-2 lg:order-1">
+              <JakartaRouteLiveMap />
+            </div>
+            <div className="order-1 lg:order-2">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+                <Navigation className="size-3.5" />
+                {copy.navTag}
+              </div>
+              <h2 className="display-heading mt-5 text-[clamp(1.9rem,4.2vw,3rem)] font-black uppercase text-white">
+                {copy.navTitle}
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-200">{copy.navBody}</p>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {copy.securityPillars.map((pillar) => {
-              const Icon = securityPillarIcon(pillar.key);
-              return (
-                <div
-                  key={pillar.key}
-                  className="flex flex-col rounded-2xl border border-border bg-background/85 p-6 transition-colors hover:border-emerald-500/45"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="flex size-9 items-center justify-center rounded-xl bg-emerald-500/12 text-emerald-500">
-                      <Icon className="size-4" />
-                    </span>
-                    <span className="rounded-full border border-border bg-secondary/70 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                      {pillar.badge}
-                    </span>
+      {/* Privacy & Trust Showcase */}
+      <section className="bg-background pb-14 sm:pb-20">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#151A24] p-7 shadow-2xl sm:p-12">
+            <div
+              className="pointer-events-none absolute inset-0 opacity-20"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 15% 20%, rgba(16, 185, 129, 0.28) 0%, transparent 60%)",
+              }}
+              aria-hidden="true"
+            />
+            <div className="relative">
+              <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                <div className="max-w-3xl">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-300">
+                    <ShieldCheck className="size-3.5" />
+                    {copy.securityEyebrow}
                   </div>
-                  <h3 className="font-display mt-4 text-base font-extrabold text-foreground">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {pillar.body}
+                  <h2 className="display-heading mt-5 text-[clamp(1.85rem,4vw,2.85rem)] font-black text-white">
+                    {copy.securityTitle}
+                  </h2>
+                  <p className="mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">
+                    {copy.securitySubtitle}
                   </p>
                 </div>
-              );
-            })}
+                <Link to="/security" className="btn-primary w-fit shrink-0">
+                  {copy.securityCta}
+                  <ArrowRight className="size-5" />
+                </Link>
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-2.5">
+                {copy.securityBadges.map((badge) => (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white"
+                  >
+                    <CheckCircle2 className="size-3.5 text-emerald-400" />
+                    {badge}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {copy.securityPillars.map((pillar) => {
+                  const Icon = securityPillarIcon(pillar.key);
+                  return (
+                    <div
+                      key={pillar.key}
+                      className="flex flex-col rounded-2xl border border-white/10 bg-[#1B2130] p-6 transition-colors hover:border-emerald-400/45"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex size-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                          <Icon className="size-4" />
+                        </span>
+                        <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                          {pillar.badge}
+                        </span>
+                      </div>
+                      <h3 className="font-display mt-4 text-base font-extrabold text-white">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-300">{pillar.body}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </section>
