@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createFileRoute, Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { toast } from "sonner";
 import {
   AlertTriangle,
@@ -140,22 +140,13 @@ type AdminConfirmAction =
 
 const NEWS_CATEGORIES = ["EDITORIAL", "UPDATE", "SAFETY", "COMMUNITY", "TELEMETRY", "EVENT"];
 
-type AdminDomainId = "insights" | "people" | "editorial" | "governance";
-
 interface AdminNavSection {
   id: AdminSubTab;
   label: string;
   summary: string;
-  domain: AdminDomainId;
+  domain: string;
   superuserOnly?: boolean;
 }
-
-const ADMIN_DOMAINS: readonly { id: AdminDomainId; label: string }[] = [
-  { id: "insights", label: "Insights & Health" },
-  { id: "people", label: "People & Revenue" },
-  { id: "editorial", label: "Editorial & Events" },
-  { id: "governance", label: "Platform & Legal" },
-];
 
 const ADMIN_SECTIONS: readonly AdminNavSection[] = [
   {
@@ -258,7 +249,6 @@ const ADMIN_SECTIONS: readonly AdminNavSection[] = [
 function AdminPage() {
   const { user, isAuthenticated } = useAuth();
   const location = useLocation();
-  const navigate = useNavigate();
   const searchObj = (location.search ?? {}) as Record<string, string | undefined>;
   const isSuperuser = isAdminRole(user?.role);
   const isModerator = isModeratorRole(user?.role);
@@ -353,15 +343,6 @@ function AdminPage() {
       setActiveMasterSub(searchSub);
     }
   }, [searchTab, searchSub, isModerator, isSuperuser]);
-
-  const selectSubTab = (tab: AdminSubTab) => {
-    setActiveSubTab(tab);
-    void navigate({
-      to: "/admin",
-      search: (tab === "master" ? { tab, sub: activeMasterSub } : { tab }) as never,
-      replace: true,
-    });
-  };
 
   const handleConfirmAction = async () => {
     if (!pendingConfirm) return;
@@ -537,12 +518,6 @@ function AdminPage() {
   const accessibleSections = ADMIN_SECTIONS.filter((sec) => isSuperuser || !sec.superuserOnly);
   const currentSection =
     accessibleSections.find((sec) => sec.id === activeSubTab) ?? accessibleSections[0];
-  const activeDomain: AdminDomainId = currentSection?.domain ?? "insights";
-  const visibleDomains = ADMIN_DOMAINS.filter((d) =>
-    accessibleSections.some((sec) => sec.domain === d.id),
-  );
-  const domainSections = accessibleSections.filter((sec) => sec.domain === activeDomain);
-
   return (
     <div className="animate-fade-in mx-auto max-w-6xl space-y-6 pb-12">
       <PageHeader
@@ -571,62 +546,6 @@ function AdminPage() {
           </>
         }
       />
-
-      {/* Separation of Concerns: Domain Bar + Context Sub-Tabs (Miller's Law) */}
-      <div className="space-y-3">
-        <div
-          role="tablist"
-          aria-label="Admin workspace domains"
-          className="revv-no-scrollbar flex items-center gap-1.5 overflow-x-auto border-b border-border/60 pb-2"
-        >
-          {visibleDomains.map((domain) => {
-            const isActiveDomain = domain.id === activeDomain;
-            const firstSection = accessibleSections.find((s) => s.domain === domain.id);
-            return (
-              <button
-                key={domain.id}
-                type="button"
-                role="tab"
-                aria-selected={isActiveDomain}
-                onClick={() => {
-                  if (firstSection) selectSubTab(firstSection.id);
-                }}
-                className={cn(
-                  "shrink-0 rounded-xl px-4 py-2 text-sm font-semibold transition-all",
-                  isActiveDomain
-                    ? "bg-foreground text-background shadow-xs"
-                    : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground",
-                )}
-              >
-                {domain.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {domainSections.length > 1 && (
-          <div className="revv-no-scrollbar flex items-center gap-2 overflow-x-auto">
-            {domainSections.map((sec) => {
-              const isSelected = sec.id === activeSubTab;
-              return (
-                <button
-                  key={sec.id}
-                  type="button"
-                  onClick={() => selectSubTab(sec.id)}
-                  className={cn(
-                    "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all",
-                    isSelected
-                      ? "border-primary/40 bg-primary/12 text-primary"
-                      : "border-border/80 bg-card/60 text-muted-foreground hover:border-foreground/25 hover:text-foreground",
-                  )}
-                >
-                  {sec.label}
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </div>
 
       {loading ? (
         <div className="panel-card flex items-center justify-center py-24">

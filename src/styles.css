@@ -6,7 +6,7 @@
 @theme inline {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -185,9 +185,9 @@
   overscroll-behavior: contain;
 }
 
-/* Typography helpers — keep monospace authentic while giving numeric readouts clean tabular alignment */
+/* Standard sans-serif typography with crisp tabular alignment for metrics */
 .font-mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 .tabular-nums {
@@ -197,7 +197,8 @@ code,
 pre,
 kbd,
 .code-mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 :root.light .text-emerald-400 {

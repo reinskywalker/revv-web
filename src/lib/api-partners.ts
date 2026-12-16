@@ -29,6 +29,9 @@ export interface PartnerProgramItem {
   center_lat?: number | null;
   center_lng?: number | null;
   radius_km?: number | null;
+  currency_code?: string;
+  normal_price_amount?: number | null;
+  member_price_amount?: number | null;
   normal_price_label?: string | null;
   member_price_label?: string | null;
   action_url?: string | null;
@@ -68,6 +71,9 @@ export interface CreatePartnerProgramPayload {
   center_lat?: number | null;
   center_lng?: number | null;
   radius_km?: number | null;
+  currency_code?: string;
+  normal_price_amount?: number | null;
+  member_price_amount?: number | null;
   normal_price_label?: string | null;
   member_price_label?: string | null;
   action_url?: string | null;

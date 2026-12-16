@@ -1,30 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
-  MessageSquare,
   Pencil,
   Plus,
   RefreshCw,
-  Send,
   Trash2,
   Wrench,
 } from "lucide-react";
 import { ConfirmDialog } from "@/components/revv/ConfirmDialog";
 import { ModalShell } from "@/components/revv/ModalShell";
 import {
-  createGarageItemComment,
   createMaintenanceLog,
   deleteGarageComponent,
-  deleteGarageItemComment,
   deleteMaintenanceLog,
   fetchGarageComponents,
-  fetchGarageItemComments,
   fetchMaintenanceLogs,
   updateGarageComponent,
   updateMaintenanceLog,
   upsertGarageComponent,
   type GarageComponentItem,
-  type GarageItemCommentItem,
   type MaintenanceLogItem,
   type MasterComponentItemPublic,
 } from "@/lib/api-rider";
@@ -113,7 +107,6 @@ export function GarageMaintenancePanel({
   const [deleteTarget, setDeleteTarget] = useState<
     | { kind: "component"; id: string; label: string }
     | { kind: "log"; id: string; label: string }
-    | { kind: "comment"; id: string; label: string }
     | null
   >(null);
 
@@ -144,15 +137,6 @@ export function GarageMaintenancePanel({
   const [editLogCurrency, setEditLogCurrency] = useState("IDR");
   const [editLogWorkshop, setEditLogWorkshop] = useState("");
   const [editLogNotes, setEditLogNotes] = useState("");
-
-  // Per-item comments modal
-  const [commentTarget, setCommentTarget] = useState<{
-    itemType: "component" | "service_log";
-    itemId: string;
-    title: string;
-  } | null>(null);
-  const [itemComments, setItemComments] = useState<GarageItemCommentItem[]>([]);
-  const [commentInput, setCommentInput] = useState("");
 
   // Maintenance log form
   const [serviceType, setServiceType] = useState("Routine Service");
@@ -272,21 +256,6 @@ export function GarageMaintenancePanel({
     }
   }
 
-  async function openComments(
-    itemType: "component" | "service_log",
-    itemId: string,
-    title: string,
-  ) {
-    setCommentTarget({ itemType, itemId, title });
-    setCommentInput("");
-    try {
-      const list = await fetchGarageItemComments(garageId, itemType, itemId);
-      setItemComments(list);
-    } catch {
-      setItemComments([]);
-    }
-  }
-
   async function handleConfirmDelete() {
     if (!deleteTarget) return;
     setBusy(true);
@@ -295,10 +264,6 @@ export function GarageMaintenancePanel({
         await deleteGarageComponent(garageId, deleteTarget.id);
         onNotice("Record removed.");
         await loadData();
-      } else if (deleteTarget.kind === "comment") {
-        await deleteGarageItemComment(garageId, deleteTarget.id);
-        setItemComments((prev) => prev.filter((x) => x.id !== deleteTarget.id));
-        onNotice("Comment deleted.");
       } else {
         await deleteMaintenanceLog(garageId, deleteTarget.id);
         onNotice("Record removed.");
@@ -576,8 +541,7 @@ export function GarageMaintenancePanel({
               return (
                 <div
                   key={comp.id}
-                  onClick={() => void openComments("component", comp.id, comp.name)}
-                  className={`cursor-pointer rounded-xl border px-3 py-2.5 flex flex-col gap-2 transition hover:border-primary/40 ${
+                  className={`rounded-xl border px-3 py-2.5 flex flex-col gap-2 transition hover:border-primary/40 ${
                     comp.is_due
                       ? "border-red-500/40 bg-red-500/5"
                       : "border-border/70 bg-secondary/20"
@@ -618,19 +582,7 @@ export function GarageMaintenancePanel({
                         })()}
                       </p>
                     </div>
-                    <div
-                      className="flex items-center gap-1 shrink-0"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => void openComments("component", comp.id, comp.name)}
-                        aria-label={`Comments for ${comp.name}`}
-                        className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground hover:text-primary"
-                        title="Comments"
-                      >
-                        <MessageSquare className="size-3.5" />
-                      </button>
+                    <div className="flex items-center gap-1 shrink-0">
                       <button
                         type="button"
                         onClick={() => {
@@ -703,8 +655,7 @@ export function GarageMaintenancePanel({
           {logs.map((log) => (
             <div
               key={log.id}
-              onClick={() => void openComments("service_log", log.id, log.service_type)}
-              className="cursor-pointer rounded-xl border border-border/70 bg-secondary/20 px-3 py-2.5 flex items-start justify-between gap-2 transition hover:border-primary/40"
+              className="rounded-xl border border-border/70 bg-secondary/20 px-3 py-2.5 flex items-start justify-between gap-2 transition hover:border-primary/40"
             >
               <div className="min-w-0 space-y-0.5">
                 <div className="text-xs font-semibold text-foreground">
@@ -721,23 +672,12 @@ export function GarageMaintenancePanel({
                 </div>
                 {log.notes && <p className="text-[11px] text-muted-foreground">{log.notes}</p>}
               </div>
-              <div
-                className="flex items-center gap-2 shrink-0"
-                onClick={(e) => e.stopPropagation()}
-              >
+              <div className="flex items-center gap-2 shrink-0">
                 {Number.isFinite(Number(log.cost)) && Number(log.cost) > 0 && (
-                  <span className="text-xs font-bold font-mono text-emerald-400">
+                  <span className="text-xs font-bold tabular-nums text-emerald-400">
                     {formatServiceCost(Number(log.cost), log.currency)}
                   </span>
                 )}
-                <button
-                  type="button"
-                  onClick={() => void openComments("service_log", log.id, log.service_type)}
-                  className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground hover:text-primary"
-                  title="Comments"
-                >
-                  <MessageSquare className="size-3.5" />
-                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -979,89 +919,11 @@ export function GarageMaintenancePanel({
         </ModalShell>
       )}
 
-      {/* Per-Item Comments Modal */}
-      {commentTarget && (
-        <ModalShell
-          open
-          onClose={() => setCommentTarget(null)}
-          title={
-            <h4 className="font-display text-sm font-bold uppercase truncate">
-              Comments · {commentTarget.title}
-            </h4>
-          }
-          maxWidthClass="max-w-md"
-          panelClassName="p-5 space-y-3"
-        >
-          <div className="max-h-60 space-y-2 overflow-y-auto">
-            {itemComments.length === 0 ? (
-              <p className="text-xs text-muted-foreground py-4 text-center">No comments yet.</p>
-            ) : (
-              itemComments.map((c) => (
-                <div
-                  key={c.id}
-                  className="rounded-lg border border-border/60 bg-secondary/20 p-2.5 flex justify-between gap-2 text-xs"
-                >
-                  <div>
-                    <div className="font-semibold text-primary">
-                      @{c.author_username || c.author_name}
-                    </div>
-                    <div className="text-foreground mt-0.5">{c.comment}</div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setDeleteTarget({
-                        kind: "comment",
-                        id: c.id,
-                        label: `comment by @${c.author_username || c.author_name}`,
-                      })
-                    }
-                    className="text-muted-foreground hover:text-destructive shrink-0"
-                    title="Delete comment"
-                  >
-                    <Trash2 className="size-3.5" />
-                  </button>
-                </div>
-              ))
-            )}
-          </div>
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              if (!commentInput.trim()) return;
-              const created = await createGarageItemComment(
-                garageId,
-                commentTarget.itemType,
-                commentTarget.itemId,
-                commentInput.trim(),
-              );
-              setItemComments((prev) => [...prev, created]);
-              setCommentInput("");
-            }}
-            className="flex gap-2"
-          >
-            <input
-              value={commentInput}
-              onChange={(e) => setCommentInput(e.target.value)}
-              placeholder="Write a comment or mechanic note…"
-              className="flex-1 rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
-            />
-            <button type="submit" className="btn-primary px-3 py-2 text-xs">
-              <Send className="size-3.5" />
-            </button>
-          </form>
-        </ModalShell>
-      )}
-
       <ConfirmDialog
         open={Boolean(deleteTarget)}
-        title={deleteTarget?.kind === "comment" ? "Delete Comment" : "Remove Maintenance Record"}
-        message={
-          deleteTarget?.kind === "comment"
-            ? `Permanently delete ${deleteTarget.label}?`
-            : `Remove "${deleteTarget?.label ?? "this record"}" from this bike's maintenance log?`
-        }
-        confirmLabel={deleteTarget?.kind === "comment" ? "Delete" : "Remove"}
+        title="Remove Maintenance Record"
+        message={`Remove "${deleteTarget?.label ?? "this record"}" from this bike's maintenance log?`}
+        confirmLabel="Remove"
         destructive
         busy={busy}
         onCancel={() => setDeleteTarget(null)}

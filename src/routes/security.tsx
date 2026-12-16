@@ -139,7 +139,7 @@ const SECURITY_COPY: Record<WebLocale, SecurityPageCopy> = {
         title: "GDPR Data Minimization & Rider-First EULA",
         points: [
           "Privacy by default: unauthenticated web visitors can never scrape your garage details, ride logs, or bio.",
-          "Granular toggles for Account Privacy, Post Privacy, Saved Routes, Direct Messages, and Garage Comments.",
+          "Granular toggles for Account Privacy, Post Privacy, Saved Routes, and Direct Messages.",
           "Plain-language EULA & Privacy Policy with zero hidden third-party ad brokerage or shadow location selling.",
         ],
       },

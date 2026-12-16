@@ -280,6 +280,12 @@ export interface PublicProfileResponse {
   job: string | null;
   account_visibility: "PUBLIC" | "FRIENDS_ONLY" | "PRIVATE" | "CUSTOM";
   is_friend: boolean;
+  is_following?: boolean;
+  is_followed_by?: boolean;
+  is_mutual_friend?: boolean;
+  followers_count?: number;
+  following_count?: number;
+  mutual_friends_count?: number;
   has_pending_request: boolean;
   is_private: boolean;
   total_distance_km?: number | null;

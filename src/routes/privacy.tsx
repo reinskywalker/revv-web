@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Globe2, RefreshCw, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, FileText, Globe2, RefreshCw, ShieldCheck } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
-import { RichHtmlContent } from "@/components/revv/RichHtmlContent";
 import { fetchLegalDocuments, type LegalDocumentItem } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
@@ -14,7 +13,7 @@ export const Route = createFileRoute("/privacy")({
       {
         name: "description",
         content:
-          "REVV Privacy Policy, European Union GDPR compliance, US CCPA/CPRA disclosures, and rider terms of service.",
+          "REVV Privacy Policy, European Union GDPR compliance, US CCPA/CPRA disclosures, Indonesian UU PDP, and rider terms of service.",
       },
     ],
   }),
@@ -24,7 +23,6 @@ export const Route = createFileRoute("/privacy")({
 function PrivacyCompliancePage() {
   const { isAuthenticated } = useAuth();
   const [docs, setDocs] = useState<LegalDocumentItem[]>([]);
-  const [selectedSlug, setSelectedSlug] = useState<string>("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -34,9 +32,6 @@ function PrivacyCompliancePage() {
       const fetched = await fetchLegalDocuments();
       if (!cancelled) {
         setDocs(fetched);
-        if (fetched.length > 0 && fetched[0]) {
-          setSelectedSlug(fetched[0].slug);
-        }
         setLoading(false);
       }
     })();
@@ -44,8 +39,6 @@ function PrivacyCompliancePage() {
       cancelled = true;
     };
   }, []);
-
-  const activeDoc = docs.find((d) => d.slug === selectedSlug) ?? docs[0];
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -64,95 +57,90 @@ function PrivacyCompliancePage() {
             background: "radial-gradient(circle, oklch(0.645 0.205 25) 0%, transparent 70%)",
           }}
         />
-        <div className="relative mx-auto w-full max-w-6xl px-6">
+        <div className="relative mx-auto w-full max-w-5xl px-6">
           <p className="eyebrow">Governance &amp; Rider Trust</p>
-          <h1 className="display-heading mt-3 text-5xl sm:text-6xl">
+          <h1 className="display-heading mt-3 text-4xl sm:text-5xl">
             PRIVACY &amp; <span className="text-primary">COMPLIANCE</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Transparent data governance tailored for riders across the European Union (GDPR), United
-            States (CCPA/CPRA), and global jurisdictions.
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Public legal and compliance documents tailored for riders across the European Union
+            (GDPR), United States (CCPA/CPRA), Indonesia (UU PDP / Komdigi), and global
+            jurisdictions. Every document below has a direct public link accessible without signing
+            in.
           </p>
         </div>
       </section>
 
-      <main className="panel flex-1 py-14">
-        <div className="mx-auto w-full max-w-6xl px-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-panel-border pb-6">
-            <div className="flex flex-wrap items-center gap-2">
-              {docs.map((doc) => {
-                const active = doc.slug === activeDoc?.slug;
-                return (
-                  <button
-                    key={doc.slug}
-                    type="button"
-                    onClick={() => setSelectedSlug(doc.slug)}
-                    className={[
-                      "rounded-lg px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-colors",
-                      active
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-panel-card border border-panel-border text-panel-fg hover:border-primary",
-                    ].join(" ")}
-                  >
-                    {doc.title}
-                  </button>
-                );
-              })}
-            </div>
-
+      <main className="panel flex-1 py-12">
+        <div className="mx-auto w-full max-w-5xl px-6">
+          <div className="flex items-center justify-between gap-4 pb-6">
+            <h2 className="display-heading-panel text-xl">Published Legal Documents</h2>
             {loading && (
-              <span className="inline-flex items-center gap-2 font-mono text-xs text-panel-muted">
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-panel-muted">
                 <RefreshCw className="size-3.5 animate-spin text-primary" />
-                Syncing latest policy…
+                Syncing latest policies…
               </span>
             )}
           </div>
 
           {!loading && docs.length === 0 && (
-            <div className="panel-card mt-8 p-10 text-center text-sm text-panel-muted">
+            <div className="panel-card p-10 text-center text-sm text-panel-muted">
               No legal &amp; compliance documents are published yet.
             </div>
           )}
 
-          {activeDoc && (
-            <article className="panel-card mt-8 p-6 md:p-10">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-panel-border pb-5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-primary">
-                    <ShieldCheck className="size-3.5" />v{activeDoc.version}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-panel-border bg-panel px-3 py-1 font-mono text-xs text-panel-muted">
-                    <Globe2 className="size-3.5 text-primary" />
-                    {activeDoc.jurisdictions}
-                  </span>
-                </div>
-                <span className="font-mono text-xs text-panel-muted">
-                  Updated{" "}
-                  {new Date(activeDoc.updated_at).toLocaleDateString("en-US", {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
-                </span>
-              </div>
-
-              <h2 className="display-heading-panel mt-6 text-3xl">{activeDoc.title}</h2>
-
-              <div className="mt-6">
-                <RichHtmlContent html={activeDoc.content_html} variant="light" />
-              </div>
-
-              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-panel-border pt-6 text-sm text-panel-muted">
-                <span>Questions or GDPR/CCPA data requests? Use the in-app Support portal.</span>
+          {docs.length > 0 && (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {docs.map((doc) => (
                 <Link
-                  to="/news"
-                  className="font-display text-sm font-bold uppercase tracking-wide text-primary hover:underline"
+                  key={doc.slug}
+                  to="/legal/$slug"
+                  params={{ slug: doc.slug }}
+                  className="panel-card group flex flex-col justify-between gap-4 p-6 transition hover:border-primary/60 hover:shadow-md"
                 >
-                  Back to Newsroom
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <FileText className="size-5" />
+                      </div>
+                      <ArrowUpRight className="size-4 shrink-0 text-panel-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
+                    </div>
+                    <h3 className="text-lg font-bold tracking-tight text-panel-fg group-hover:text-primary">
+                      {doc.title}
+                    </h3>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
+                        <ShieldCheck className="size-3.5" />v{doc.version}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-full border border-panel-border bg-panel px-2.5 py-0.5 text-xs text-panel-muted">
+                        <Globe2 className="size-3.5 text-primary" />
+                        {doc.jurisdictions}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-panel-border/70 pt-3 text-xs text-panel-muted">
+                    <span>
+                      Updated{" "}
+                      {new Date(doc.updated_at).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
+                    </span>
+                    <span className="font-semibold text-primary">Read document</span>
+                  </div>
                 </Link>
-              </div>
-            </article>
+              ))}
+            </div>
           )}
+
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-panel-border pt-6 text-sm text-panel-muted">
+            <span>Questions or GDPR/CCPA data requests? Use the in-app Support portal.</span>
+            <Link to="/security" className="text-sm font-semibold text-primary hover:underline">
+              View Security Architecture
+            </Link>
+          </div>
         </div>
       </main>
 

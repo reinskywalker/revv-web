@@ -96,19 +96,6 @@ export interface MaintenanceLogItem {
   notes?: string | null;
 }
 
-export interface GarageItemCommentItem {
-  id: string;
-  garage_id: string;
-  user_id: string;
-  item_type: "component" | "service_log";
-  item_id: string;
-  comment: string;
-  author_name: string;
-  author_username?: string | null;
-  author_avatar_url?: string | null;
-  created_at: string;
-}
-
 export interface CommunitySummary {
   id: string;
   owner_id: string;
@@ -385,38 +372,6 @@ export async function updateMaintenanceLog(
 export async function deleteMaintenanceLog(garageId: string, logId: string): Promise<void> {
   await authRequest(
     `/me/garage/${encodeURIComponent(garageId)}/maintenance/${encodeURIComponent(logId)}`,
-    { method: "DELETE" },
-  );
-}
-
-export async function fetchGarageItemComments(
-  garageId: string,
-  itemType: "component" | "service_log",
-  itemId: string,
-): Promise<GarageItemCommentItem[]> {
-  return authRequest<GarageItemCommentItem[]>(
-    `/me/garage/${encodeURIComponent(garageId)}/items/${itemType}/${encodeURIComponent(itemId)}/comments`,
-  );
-}
-
-export async function createGarageItemComment(
-  garageId: string,
-  itemType: "component" | "service_log",
-  itemId: string,
-  comment: string,
-): Promise<GarageItemCommentItem> {
-  return authRequest<GarageItemCommentItem>(
-    `/me/garage/${encodeURIComponent(garageId)}/items/${itemType}/${encodeURIComponent(itemId)}/comments`,
-    {
-      method: "POST",
-      body: JSON.stringify({ comment }),
-    },
-  );
-}
-
-export async function deleteGarageItemComment(garageId: string, commentId: string): Promise<void> {
-  await authRequest(
-    `/me/garage/${encodeURIComponent(garageId)}/items/comments/${encodeURIComponent(commentId)}`,
     { method: "DELETE" },
   );
 }

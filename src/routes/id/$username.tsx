@@ -8,7 +8,6 @@ import {
   Gauge,
   Globe,
   Heart,
-  Hourglass,
   ImagePlus,
   Loader2,
   Lock,
@@ -36,16 +35,16 @@ import { ProfileSavedRoutesTab } from "@/components/profile/ProfileSavedRoutesTa
 import { ProfileTripsTab } from "@/components/profile/ProfileTripsTab";
 import { RiderOverviewPanel } from "@/components/profile/RiderOverviewPanel";
 import {
-  cancelFriendRequest,
   checkUsernameAvailability,
   deleteProfileAvatar,
   deleteProfileBanner,
   fetchMyProfile,
   fetchPublicProfile,
   fetchPublicUserAchievements,
+  followRider,
   mapRiderProfileToPublicProfile,
   resolveMediaUrl,
-  sendFriendRequest,
+  unfollowRider,
   unfriendRider,
   updateMyProfile,
   uploadProfileAvatar,
@@ -357,25 +356,29 @@ function ProfilePage() {
     }
   };
 
-  const handleAddFriend = async () => {
+  const handleFollowRider = async () => {
     if (!profile) return;
     try {
-      await sendFriendRequest(profile.id);
-      setActionNotice("Friend request sent!");
+      const res = await followRider(profile.id);
+      setActionNotice(
+        res.is_mutual_friend
+          ? "You are now mutual friends!"
+          : "You are following this rider",
+      );
       await loadData();
     } catch (err: unknown) {
-      setActionNotice(err instanceof Error ? err.message : "Could not send friend request");
+      setActionNotice(err instanceof Error ? err.message : "Could not follow rider");
     }
   };
 
-  const handleCancelRequest = async () => {
+  const handleUnfollowRider = async () => {
     if (!profile) return;
     try {
-      await cancelFriendRequest(profile.id);
-      setActionNotice("Friend request cancelled");
+      await unfollowRider(profile.id);
+      setActionNotice("Unfollowed rider");
       await loadData();
     } catch (err: unknown) {
-      setActionNotice(err instanceof Error ? err.message : "Could not cancel request");
+      setActionNotice(err instanceof Error ? err.message : "Could not unfollow rider");
     }
   };
 
@@ -755,21 +758,22 @@ function ProfilePage() {
                     <UserX className="size-4" />
                   </button>
                 </div>
-              ) : profile.has_pending_request ? (
+              ) : profile.is_following ? (
                 <button
                   type="button"
-                  onClick={handleCancelRequest}
-                  className="inline-flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300 transition hover:bg-amber-500/20"
+                  onClick={handleUnfollowRider}
+                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary/50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-foreground transition hover:bg-secondary"
                 >
-                  <Hourglass className="size-3.5" /> Cancel Request
+                  <Check className="size-3.5" /> Following
                 </button>
               ) : (
                 <button
                   type="button"
-                  onClick={handleAddFriend}
+                  onClick={handleFollowRider}
                   className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-sm transition hover:bg-primary/90"
                 >
-                  <UserPlus className="size-4" /> Add Friend
+                  <UserPlus className="size-4" />{" "}
+                  {profile.is_followed_by ? "Follow Back" : "Follow"}
                 </button>
               )}
             </div>

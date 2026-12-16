@@ -70,14 +70,13 @@ export function SiteHeader() {
           >
             {t("nav.security")}
           </Link>
-          <a
-            href="https://shop.revv.one"
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            to="/privacy"
             className={navLinkClass}
+            activeProps={{ className: "text-foreground" }}
           >
-            Shop
-          </a>
+            {t("nav.privacy")}
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -133,6 +132,7 @@ export function SiteHeader() {
               { to: "/clubs", label: t("nav.clubs") },
               { to: "/news", label: t("nav.news") },
               { to: "/security", label: t("nav.security") },
+              { to: "/privacy", label: t("nav.privacy") },
             ].map((item) => (
               <Link
                 key={item.to}
@@ -194,7 +194,7 @@ export function SiteFooter() {
               {t("nav.signIn")}
             </Link>
           </div>
-          <p className="font-mono text-xs text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             © 2026 REVV · revv.one
           </p>
         </div>

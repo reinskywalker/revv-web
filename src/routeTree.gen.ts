@@ -29,6 +29,7 @@ import { Route as ClubsIdRouteImport } from './routes/clubs/$id'
 import { Route as CommunityIdRouteImport } from './routes/community/$id'
 import { Route as ETokenRouteImport } from './routes/e/$token'
 import { Route as IdUsernameRouteImport } from './routes/id/$username'
+import { Route as LegalSlugRouteImport } from './routes/legal.$slug'
 import { Route as NewsIndexRouteImport } from './routes/news/index'
 import { Route as NewsSlugRouteImport } from './routes/news/$slug'
 import { Route as PartnerDashboardRouteImport } from './routes/partner.dashboard'
@@ -135,6 +136,11 @@ const IdUsernameRoute = IdUsernameRouteImport.update({
   path: '/id/$username',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LegalSlugRoute = LegalSlugRouteImport.update({
+  id: '/legal/$slug',
+  path: '/legal/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NewsIndexRoute = NewsIndexRouteImport.update({
   id: '/news/',
   path: '/news/',
@@ -181,6 +187,7 @@ export interface FileRoutesByFullPath {
   '/community/$id': typeof CommunityIdRoute
   '/e/$token': typeof ETokenRoute
   '/id/$username': typeof IdUsernameRoute
+  '/legal/$slug': typeof LegalSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/partner/dashboard': typeof PartnerDashboardRoute
   '/clubs/': typeof ClubsIndexRoute
@@ -208,6 +215,7 @@ export interface FileRoutesByTo {
   '/community/$id': typeof CommunityIdRoute
   '/e/$token': typeof ETokenRoute
   '/id/$username': typeof IdUsernameRoute
+  '/legal/$slug': typeof LegalSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/partner/dashboard': typeof PartnerDashboardRoute
   '/clubs': typeof ClubsIndexRoute
@@ -236,6 +244,7 @@ export interface FileRoutesById {
   '/community/$id': typeof CommunityIdRoute
   '/e/$token': typeof ETokenRoute
   '/id/$username': typeof IdUsernameRoute
+  '/legal/$slug': typeof LegalSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/partner/dashboard': typeof PartnerDashboardRoute
   '/clubs/': typeof ClubsIndexRoute
@@ -265,6 +274,7 @@ export interface FileRouteTypes {
     | '/community/$id'
     | '/e/$token'
     | '/id/$username'
+    | '/legal/$slug'
     | '/news/$slug'
     | '/partner/dashboard'
     | '/clubs/'
@@ -292,6 +302,7 @@ export interface FileRouteTypes {
     | '/community/$id'
     | '/e/$token'
     | '/id/$username'
+    | '/legal/$slug'
     | '/news/$slug'
     | '/partner/dashboard'
     | '/clubs'
@@ -319,6 +330,7 @@ export interface FileRouteTypes {
     | '/community/$id'
     | '/e/$token'
     | '/id/$username'
+    | '/legal/$slug'
     | '/news/$slug'
     | '/partner/dashboard'
     | '/clubs/'
@@ -347,6 +359,7 @@ export interface RootRouteChildren {
   CommunityIdRoute: typeof CommunityIdRoute
   ETokenRoute: typeof ETokenRoute
   IdUsernameRoute: typeof IdUsernameRoute
+  LegalSlugRoute: typeof LegalSlugRoute
   NewsSlugRoute: typeof NewsSlugRoute
   PartnerDashboardRoute: typeof PartnerDashboardRoute
   ClubsIndexRoute: typeof ClubsIndexRoute
@@ -497,6 +510,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IdUsernameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/legal/$slug': {
+      id: '/legal/$slug'
+      path: '/legal/$slug'
+      fullPath: '/legal/$slug'
+      preLoaderRoute: typeof LegalSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/news/': {
       id: '/news/'
       path: '/news'
@@ -555,6 +575,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityIdRoute: CommunityIdRoute,
   ETokenRoute: ETokenRoute,
   IdUsernameRoute: IdUsernameRoute,
+  LegalSlugRoute: LegalSlugRoute,
   NewsSlugRoute: NewsSlugRoute,
   PartnerDashboardRoute: PartnerDashboardRoute,
   ClubsIndexRoute: ClubsIndexRoute,

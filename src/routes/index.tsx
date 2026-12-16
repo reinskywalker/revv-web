@@ -57,7 +57,7 @@ import {
   rejectFriendRequest,
   resolveMediaUrl,
   searchRiders,
-  sendFriendRequest,
+  followRider,
   unlikeFeedPost,
   type FeedPostItem,
   type FriendRequestItem,
@@ -391,18 +391,29 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
     }
   };
 
-  const handleSendFriendRequest = async (targetId: string) => {
+  const handleFollowRider = async (targetId: string) => {
     try {
-      await sendFriendRequest(targetId);
-      setActionNotice("Friend request sent!");
+      const res = await followRider(targetId);
+      setActionNotice(
+        res.is_mutual_friend
+          ? "You are now mutual friends!"
+          : "You are following this rider",
+      );
       setTimeout(() => setActionNotice(null), 3000);
       setSearchResults((prev) =>
         prev.map((item) =>
-          item.id === targetId ? { ...item, friendship_status: "outgoing_request" } : item,
+          item.id === targetId
+            ? {
+                ...item,
+                friendship_status: res.is_mutual_friend
+                  ? "friends"
+                  : "outgoing_request",
+              }
+            : item,
         ),
       );
     } catch (e: unknown) {
-      setActionNotice(e instanceof Error ? e.message : "Failed to send friend request");
+      setActionNotice(e instanceof Error ? e.message : "Failed to follow rider");
       setTimeout(() => setActionNotice(null), 3500);
     }
   };
@@ -854,10 +865,10 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
                           ) : (
                             <button
                               type="button"
-                              onClick={() => handleSendFriendRequest(r.id)}
+                              onClick={() => handleFollowRider(r.id)}
                               className="inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-primary-foreground hover:bg-primary/90 transition"
                             >
-                              <UserPlus className="size-3" /> Add
+                              <UserPlus className="size-3" /> Follow
                             </button>
                           )}
                         </div>

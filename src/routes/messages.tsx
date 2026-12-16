@@ -18,7 +18,7 @@ import {
   rejectFriendRequest,
   resolveMediaUrl,
   searchRiders,
-  sendFriendRequest,
+  followRider,
   type FriendRequestItem,
   type FriendUserItem,
   type SocialRiderSearchResult,
@@ -349,14 +349,21 @@ function MessagesPage() {
                         onClick={async () => {
                           setBusyActionId(r.id);
                           try {
-                            await sendFriendRequest(r.id);
+                            const res = await followRider(r.id);
                             setSearchResults((prev) =>
                               prev.map((x) =>
-                                x.id === r.id ? { ...x, friendship_status: "outgoing_request" } : x,
+                                x.id === r.id
+                                  ? {
+                                      ...x,
+                                      friendship_status: res.is_mutual_friend
+                                        ? "friends"
+                                        : "outgoing_request",
+                                    }
+                                  : x,
                               ),
                             );
                           } catch (err) {
-                            setSidebarError(getErrorMessage(err, "Could not send friend request."));
+                            setSidebarError(getErrorMessage(err, "Could not follow rider."));
                           } finally {
                             setBusyActionId(null);
                           }

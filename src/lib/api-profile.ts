@@ -260,26 +260,21 @@ export async function fetchPublicProfile(identifier: string): Promise<PublicProf
   return data;
 }
 
-export async function sendFriendRequest(friendId: string): Promise<{ status: string }> {
-  return authRequest<{ status: string }>("/friends/request", {
+export async function followRider(userId: string): Promise<{ is_following: boolean; is_mutual_friend: boolean }> {
+  return authRequest<{ is_following: boolean; is_mutual_friend: boolean }>("/social/follow", {
     method: "POST",
-    body: JSON.stringify({ friend_id: friendId }),
+    body: JSON.stringify({ user_id: userId }),
   });
 }
 
-export async function cancelFriendRequest(friendIdOrRequestId: string): Promise<void> {
-  await authRequest<unknown>(
-    `/friends/requests/${encodeURIComponent(friendIdOrRequestId)}/cancel`,
-    {
-      method: "POST",
-    },
-  );
+export async function unfollowRider(userId: string): Promise<void> {
+  await authRequest<unknown>(`/social/follow/${encodeURIComponent(userId)}`, {
+    method: "DELETE",
+  });
 }
 
 export async function unfriendRider(friendId: string): Promise<void> {
-  await authRequest<unknown>(`/friends/${encodeURIComponent(friendId)}`, {
-    method: "DELETE",
-  });
+  await unfollowRider(friendId);
 }
 
 export async function updateMyProfile(payload: {

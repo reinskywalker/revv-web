@@ -103,6 +103,13 @@ function CreatePartnerProgramPage() {
         center_lat: geoScope === "local_radius" && centerLat ? Number(centerLat) : null,
         center_lng: geoScope === "local_radius" && centerLng ? Number(centerLng) : null,
         radius_km: geoScope === "local_radius" && radiusKm ? Number(radiusKm) : null,
+        currency_code: currency.trim().toUpperCase() || "IDR",
+        normal_price_amount: normalPriceLabel.replace(/[^0-9]/g, "")
+          ? Number.parseInt(normalPriceLabel.replace(/[^0-9]/g, ""), 10)
+          : null,
+        member_price_amount: memberPriceLabel.replace(/[^0-9]/g, "")
+          ? Number.parseInt(memberPriceLabel.replace(/[^0-9]/g, ""), 10)
+          : null,
         normal_price_label: toSubmittedPriceLabel(normalPriceLabel, currency),
         member_price_label: toSubmittedPriceLabel(memberPriceLabel, currency),
         action_url: actionUrl.trim() || null,
