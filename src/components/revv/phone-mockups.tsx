@@ -44,7 +44,7 @@ const TAB_SCREENSHOTS: Record<
   ],
   profile: [
     {
-      src: "/showcase/fd2b0d01-2b89-42f0-be5f-05251c5fa62.jpg",
+      src: "/showcase/fd2b0d01-2b89-42f0-be5f-f05251c5fa62.jpg",
       alt: "REVV Rider Profile with custom animated frame and overview stats",
     },
   ],
