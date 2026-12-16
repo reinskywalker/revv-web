@@ -145,7 +145,7 @@ export function NewsArticleDetailView({ article }: { article: NewsArticle | null
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               to="/news"
-              className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-panel-muted transition-colors hover:text-primary"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-panel-muted transition-colors hover:text-primary"
             >
               <ArrowLeft className="size-4" />
               Back to Motorcycle News
@@ -155,7 +155,7 @@ export function NewsArticleDetailView({ article }: { article: NewsArticle | null
               <button
                 type="button"
                 onClick={() => void handleCopyUrl()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-panel-border bg-panel-card px-3 py-1.5 font-mono text-xs font-semibold text-panel-muted transition-colors hover:text-panel-fg"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-panel-border bg-panel-card px-3 py-1.5 text-xs font-semibold text-panel-muted transition-colors hover:text-panel-fg"
               >
                 <Copy className="size-3.5" />
                 Copy Link
@@ -163,7 +163,7 @@ export function NewsArticleDetailView({ article }: { article: NewsArticle | null
               <button
                 type="button"
                 onClick={() => void handleShare()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 font-mono text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 <Share2 className="size-3.5" />
                 Share
@@ -172,10 +172,10 @@ export function NewsArticleDetailView({ article }: { article: NewsArticle | null
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-2.5">
-            <span className="rounded bg-primary px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-primary-foreground">
+            <span className="rounded bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground">
               {article.category}
             </span>
-            <span className="flex items-center gap-1 font-mono text-xs text-panel-muted">
+            <span className="flex items-center gap-1 text-xs text-panel-muted">
               <Clock className="size-3.5" />
               {article.reading_time_minutes} min read
             </span>
@@ -186,7 +186,7 @@ export function NewsArticleDetailView({ article }: { article: NewsArticle | null
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-panel-muted">{article.summary}</p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3 border-y border-panel-border/70 py-3.5 font-mono text-xs text-panel-muted">
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-y border-panel-border/70 py-3.5 text-xs text-panel-muted">
             <span className="inline-flex items-center gap-1.5">
               <User className="size-3.5 text-primary" />
               <strong className="text-panel-fg">{article.author_name}</strong>
@@ -217,14 +217,14 @@ export function NewsArticleDetailView({ article }: { article: NewsArticle | null
           </div>
 
           <div className="mt-10 border-t border-panel-border/70 pt-6">
-            <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-widest text-panel-muted">
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-panel-muted">
               Topics & Tags
             </p>
             <div className="flex flex-wrap gap-2">
               {seoTags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1 rounded-full border border-panel-border bg-panel-card px-3 py-1 font-mono text-xs text-panel-muted"
+                  className="inline-flex items-center gap-1 rounded-full border border-panel-border bg-panel-card px-3 py-1 text-xs text-panel-muted"
                 >
                   <Hash className="size-3 text-primary" />
                   {tag}

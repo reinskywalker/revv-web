@@ -106,7 +106,7 @@ function PartnerDashboardPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-primary">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
             <Handshake className="size-3" />
             REVV Partner Portal
           </div>
@@ -139,7 +139,7 @@ function PartnerDashboardPage() {
       </div>
 
       {error && (
-        <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 font-mono text-xs text-destructive">
+        <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
           {error}
         </div>
       )}
@@ -198,7 +198,7 @@ function PartnerDashboardPage() {
             </h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
               Enter the rider&apos;s Booking Pass code (e.g.{" "}
-              <code className="rounded bg-secondary px-1 py-0.5 font-mono text-[11px]">
+              <code className="rounded bg-secondary px-1 py-0.5 text-[11px]">
                 REVV-8A2F4C
               </code>
               ) to validate eligibility and mark it as redeemed.
@@ -212,7 +212,7 @@ function PartnerDashboardPage() {
             onChange={(e) => setPassCodeInput(e.target.value.toUpperCase())}
             placeholder="REVV-XXXXXX"
             maxLength={16}
-            className="flex-1 rounded-xl border border-border bg-secondary/40 px-4 py-2.5 font-mono text-sm font-bold tracking-wider text-foreground uppercase focus:border-primary focus:outline-none"
+            className="flex-1 rounded-xl border border-border bg-secondary/40 px-4 py-2.5 text-sm font-bold tracking-wider text-foreground uppercase focus:border-primary focus:outline-none"
           />
           <button
             type="submit"
@@ -306,20 +306,20 @@ function PartnerDashboardPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="px-3 py-3 font-mono text-[11px]">
+                    <td className="px-3 py-3 text-[11px]">
                       <div>{p.geo_scope}</div>
                       <div className="text-[10px] text-muted-foreground">
                         {p.city || p.country_code || "Worldwide"}
                         {p.radius_km ? ` (${p.radius_km}km)` : ""}
                       </div>
                     </td>
-                    <td className="px-3 py-3 font-mono text-[11px] text-muted-foreground">
+                    <td className="px-3 py-3 text-[11px] text-muted-foreground">
                       {new Date(p.expires_at).toLocaleDateString()}
                     </td>
-                    <td className="px-3 py-3 font-mono font-bold">
+                    <td className="px-3 py-3 font-bold">
                       {p.claimed_count} / {p.max_quota ?? "∞"}
                     </td>
-                    <td className="px-3 py-3 font-mono text-muted-foreground">
+                    <td className="px-3 py-3 text-muted-foreground">
                       {p.impressions_count}
                     </td>
                     <td className="pl-3 py-3">

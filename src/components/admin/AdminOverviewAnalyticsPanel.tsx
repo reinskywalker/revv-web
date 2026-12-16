@@ -236,7 +236,7 @@ export function AdminOverviewAnalyticsPanel({
                   const pct = Math.round((b.count / totalBucketTrips) * 100);
                   return (
                     <div key={b.label} className="space-y-1">
-                      <div className="flex items-center justify-between font-mono text-xs">
+                      <div className="flex items-center justify-between text-xs">
                         <span>{b.label}</span>
                         <span className="text-muted-foreground">
                           {b.count} trips ({pct}%)
@@ -316,7 +316,7 @@ export function AdminOverviewAnalyticsPanel({
                   const maxBrand = Math.max(1, analytics.top_brands[0]?.count ?? 1);
                   const pct = Math.round((item.count / maxBrand) * 100);
                   return (
-                    <div key={item.brand} className="flex items-center gap-3 font-mono text-xs">
+                    <div key={item.brand} className="flex items-center gap-3 text-xs">
                       <span className="w-28 truncate font-semibold">{item.brand}</span>
                       <div className="flex-1 h-2.5 rounded-full bg-secondary/50 overflow-hidden">
                         <div
@@ -423,10 +423,10 @@ export function AdminOverviewAnalyticsPanel({
                           <td className="py-2.5 px-3 text-sm text-muted-foreground">
                             {formatShortDate(u.last_login_at)}
                           </td>
-                          <td className="py-2.5 px-3 font-mono text-right font-semibold">
+                          <td className="py-2.5 px-3 text-right font-semibold">
                             {u.login_count}
                           </td>
-                          <td className="py-2.5 px-3 font-mono text-right text-muted-foreground">
+                          <td className="py-2.5 px-3 text-right text-muted-foreground">
                             {u.session_count}
                           </td>
                           <td className="py-2.5 px-3 text-sm">
@@ -434,7 +434,7 @@ export function AdminOverviewAnalyticsPanel({
                             {u.last_app_version ? ` v${u.last_app_version}` : ""}
                             {u.last_device_model ? ` · ${u.last_device_model}` : ""}
                           </td>
-                          <td className="py-2.5 pl-3 font-mono text-right">
+                          <td className="py-2.5 pl-3 text-right">
                             {u.total_trips} · {u.total_distance_km.toFixed(1)} km
                           </td>
                         </tr>

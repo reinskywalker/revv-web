@@ -656,6 +656,29 @@ export async function updateAdminGeneralSetting(
   });
 }
 
+export interface PublicStoreLinks {
+  googlePlayUrl: string;
+  appStoreUrl: string;
+}
+
+export async function fetchPublicStoreLinks(): Promise<PublicStoreLinks> {
+  try {
+    const items = await optionalAuthRequest<MasterGeneralSettingItem[]>("/master/general-settings");
+    let googlePlayUrl = "";
+    let appStoreUrl = "";
+    for (const item of items) {
+      if (item.setting_key === "google_play_url") {
+        googlePlayUrl = (item.setting_value || "").trim();
+      } else if (item.setting_key === "app_store_url") {
+        appStoreUrl = (item.setting_value || "").trim();
+      }
+    }
+    return { googlePlayUrl, appStoreUrl };
+  } catch {
+    return { googlePlayUrl: "", appStoreUrl: "" };
+  }
+}
+
 export interface BroadcastNotificationItem {
   id: string;
   sender_id: string | null;

@@ -201,7 +201,7 @@ function AdminTripRecordsPage() {
             type="button"
             onClick={() => setActiveTab("recent")}
             className={cn(
-              "inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition",
+              "inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold uppercase tracking-wider transition",
               activeTab === "recent"
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-secondary/40 text-muted-foreground hover:text-foreground",
@@ -214,7 +214,7 @@ function AdminTripRecordsPage() {
             type="button"
             onClick={() => setActiveTab("riders")}
             className={cn(
-              "inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition",
+              "inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold uppercase tracking-wider transition",
               activeTab === "riders"
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-secondary/40 text-muted-foreground hover:text-foreground",
@@ -290,13 +290,13 @@ function AdminTripRecordsPage() {
                                   className="size-8 rounded-full object-cover border border-border"
                                 />
                               ) : (
-                                <div className="flex size-8 items-center justify-center rounded-full bg-primary/15 text-primary font-mono text-xs font-bold">
+                                <div className="flex size-8 items-center justify-center rounded-full bg-primary/15 text-primary text-xs font-bold">
                                   {trip.display_name.charAt(0).toUpperCase()}
                                 </div>
                               )}
                               <div>
                                 <div className="font-bold text-foreground">{trip.display_name}</div>
-                                <div className="font-mono text-[10px] text-muted-foreground">
+                                <div className="text-[10px] text-muted-foreground">
                                   @{trip.username}
                                 </div>
                               </div>
@@ -306,28 +306,28 @@ function AdminTripRecordsPage() {
                             <div className="font-display font-bold text-foreground truncate">
                               {trip.title}
                             </div>
-                            <div className="font-mono text-[11px] text-muted-foreground truncate">
+                            <div className="text-[11px] text-muted-foreground truncate">
                               {trip.origin_name || "Start"} &rarr;{" "}
                               {trip.destination_name || "Finish"}
                             </div>
                           </td>
-                          <td className="py-3.5 px-4 text-right font-mono font-bold text-primary">
+                          <td className="py-3.5 px-4 text-right font-bold text-primary">
                             {trip.total_distance_km.toFixed(2)} km
                           </td>
-                          <td className="py-3.5 px-4 text-right font-mono">
+                          <td className="py-3.5 px-4 text-right">
                             {formatDuration(trip.total_duration_seconds)}
                           </td>
-                          <td className="py-3.5 px-4 text-right font-mono">
+                          <td className="py-3.5 px-4 text-right">
                             <span>{trip.avg_speed_kmh.toFixed(1)}</span>
                             <span className="text-muted-foreground"> / </span>
                             <span className="font-bold text-emerald-400">
                               {trip.max_speed_kmh.toFixed(0)} km/h
                             </span>
                           </td>
-                          <td className="py-3.5 px-4 text-right font-mono">
+                          <td className="py-3.5 px-4 text-right">
                             {trip.max_lean_deg > 0 ? `${trip.max_lean_deg.toFixed(0)}°` : "—"}
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-[11px] text-muted-foreground">
+                          <td className="py-3.5 px-4 text-[11px] text-muted-foreground">
                             {formatDateTime(trip.start_time)}
                           </td>
                           <td className="py-3.5 px-4 text-right">
@@ -337,7 +337,7 @@ function AdminTripRecordsPage() {
                                 e.stopPropagation();
                                 void handleOpenTripDetail(trip.id);
                               }}
-                              className="inline-flex items-center gap-1 rounded-lg border border-primary/40 bg-primary/10 px-2.5 py-1.5 font-mono text-[11px] font-bold text-primary hover:bg-primary/20"
+                              className="inline-flex items-center gap-1 rounded-lg border border-primary/40 bg-primary/10 px-2.5 py-1.5 text-[11px] font-bold text-primary hover:bg-primary/20"
                             >
                               <Eye className="size-3.5" />
                               <span>Map &amp; Detail</span>
@@ -356,7 +356,7 @@ function AdminTripRecordsPage() {
                     type="button"
                     disabled={loadingMoreRecent}
                     onClick={() => void loadRecent(recentPage + 1, true, debouncedSearch)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-primary/50 bg-primary/15 px-6 py-2.5 font-mono text-xs font-bold uppercase text-primary hover:bg-primary/25 disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-xl border border-primary/50 bg-primary/15 px-6 py-2.5 text-xs font-bold uppercase text-primary hover:bg-primary/25 disabled:opacity-50"
                   >
                     {loadingMoreRecent ? (
                       <>
@@ -420,7 +420,7 @@ function AdminTripRecordsPage() {
                             className="size-11 rounded-full object-cover border border-border"
                           />
                         ) : (
-                          <div className="flex size-11 items-center justify-center rounded-full bg-primary/15 text-primary font-mono text-sm font-black">
+                          <div className="flex size-11 items-center justify-center rounded-full bg-primary/15 text-primary text-sm font-black">
                             {group.display_name.charAt(0).toUpperCase()}
                           </div>
                         )}
@@ -428,13 +428,13 @@ function AdminTripRecordsPage() {
                           <div className="font-display text-base font-black text-foreground">
                             {group.display_name}
                           </div>
-                          <div className="font-mono text-xs text-muted-foreground">
+                          <div className="text-xs text-muted-foreground">
                             @{group.username} • Last ride: {formatDateTime(group.last_trip_at)}
                           </div>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-4 gap-3 sm:gap-6 font-mono text-xs bg-secondary/40 rounded-xl px-4 py-2.5">
+                      <div className="grid grid-cols-4 gap-3 sm:gap-6 text-xs bg-secondary/40 rounded-xl px-4 py-2.5">
                         <div>
                           <span className="text-[10px] text-muted-foreground block">TRIPS</span>
                           <span className="font-black text-foreground">{group.total_trips}</span>
@@ -462,7 +462,7 @@ function AdminTripRecordsPage() {
 
                     {expanded && (
                       <div className="border-t border-border bg-secondary/15 p-4 sm:p-5">
-                        <div className="mb-3 flex items-center justify-between font-mono text-xs text-muted-foreground">
+                        <div className="mb-3 flex items-center justify-between text-xs text-muted-foreground">
                           <span>
                             SHOWING {group.trips.length} RECORDED TRIPS — CLICK A CARD TO INSPECT
                             MAP &amp; TELEMETRY
@@ -480,23 +480,23 @@ function AdminTripRecordsPage() {
                                   <h4 className="font-display text-sm font-black text-foreground line-clamp-1">
                                     {trip.title}
                                   </h4>
-                                  <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-bold text-primary shrink-0">
+                                  <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary shrink-0">
                                     {trip.total_distance_km.toFixed(2)} km
                                   </span>
                                 </div>
-                                <div className="flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+                                <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                                   <MapPin className="size-3.5 text-primary shrink-0" />
                                   <span className="truncate">
                                     {trip.origin_name || "Start Point"} &rarr;{" "}
                                     {trip.destination_name || "Finish Point"}
                                   </span>
                                 </div>
-                                <div className="font-mono text-[10px] text-muted-foreground">
+                                <div className="text-[10px] text-muted-foreground">
                                   {formatDateTime(trip.start_time)}
                                 </div>
                               </div>
 
-                              <div className="flex items-center justify-between border-t border-border/60 pt-2.5 font-mono text-[11px]">
+                              <div className="flex items-center justify-between border-t border-border/60 pt-2.5 text-[11px]">
                                 <span>
                                   {formatDuration(trip.total_duration_seconds)} • Avg{" "}
                                   {trip.avg_speed_kmh.toFixed(0)} km/h
@@ -521,7 +521,7 @@ function AdminTripRecordsPage() {
                     type="button"
                     disabled={loadingMoreRiders}
                     onClick={() => void loadRiders(riderPage + 1, true, debouncedSearch)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-primary/50 bg-primary/15 px-6 py-2.5 font-mono text-xs font-bold uppercase text-primary hover:bg-primary/25 disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-xl border border-primary/50 bg-primary/15 px-6 py-2.5 text-xs font-bold uppercase text-primary hover:bg-primary/25 disabled:opacity-50"
                   >
                     {loadingMoreRiders ? (
                       <>
@@ -700,7 +700,7 @@ function TripDetailModal({
       {/* Modal Header */}
       <div className="sticky top-0 z-20 flex items-center justify-between border-b border-border bg-card/95 px-6 py-4 backdrop-blur-md">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-primary">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
             TRIP TELEMETRY &amp; GPS ROUTE INSPECTOR
           </span>
           <h3 className="font-display text-lg font-black text-foreground">
@@ -799,7 +799,7 @@ function TripDetailModal({
                 </svg>
 
                 {/* Route Scrubber Bar */}
-                <div className="relative z-20 flex items-center gap-3 border-t border-border/60 bg-background/90 px-4 py-2.5 font-mono text-xs">
+                <div className="relative z-20 flex items-center gap-3 border-t border-border/60 bg-background/90 px-4 py-2.5 text-xs">
                   <span className="text-emerald-400 font-bold">START</span>
                   <input
                     type="range"
@@ -816,13 +816,13 @@ function TripDetailModal({
             ) : (
               <div className="flex h-56 flex-col items-center justify-center gap-2 text-muted-foreground">
                 <Navigation className="size-8 opacity-40" />
-                <p className="font-mono text-xs">No polyline coordinates stored for this trip.</p>
+                <p className="text-xs">No polyline coordinates stored for this trip.</p>
               </div>
             )}
           </div>
 
           {/* Rider & Route Banner */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-xl border border-border bg-secondary/30 p-4 font-mono text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-xl border border-border bg-secondary/30 p-4 text-xs">
             <div className="space-y-1">
               <span className="text-[10px] text-muted-foreground block">RIDER</span>
               <div className="font-display text-sm font-black text-foreground">
@@ -842,7 +842,7 @@ function TripDetailModal({
           </div>
 
           {/* Telemetry Metrics Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 font-mono">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
             <MetricBox
               icon={Compass}
               label="DISTANCE"

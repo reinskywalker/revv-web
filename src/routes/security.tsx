@@ -721,7 +721,7 @@ function SecurityPage() {
             isAuthenticated ? "pt-8" : "pt-28 sm:pt-32",
           )}
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-400">
             <ShieldCheck className="size-3.5" />
             {c.eyebrow}
           </div>
@@ -735,7 +735,7 @@ function SecurityPage() {
             {c.pillBadges.map((badge) => (
               <span
                 key={badge}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3.5 py-1.5 text-xs font-semibold text-foreground shadow-xs"
               >
                 <CheckCircle2 className="size-3.5 text-emerald-500" />
                 {badge}
@@ -768,7 +768,7 @@ function SecurityPage() {
                     <span className="flex size-10 items-center justify-center rounded-xl bg-emerald-500/12 text-emerald-500">
                       <Icon className="size-5" />
                     </span>
-                    <span className="rounded-full border border-border bg-secondary/70 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    <span className="rounded-full border border-border bg-secondary/70 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                       {card.tag}
                     </span>
                   </div>
@@ -789,7 +789,7 @@ function SecurityPage() {
       <section className="border-b border-border bg-card/40">
         <div className="mx-auto w-full max-w-6xl px-6 py-20">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primary">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
               <Scale className="size-4" />
               UU PDP (Komdigi) · EU GDPR · EULA
             </div>
@@ -806,7 +806,7 @@ function SecurityPage() {
                 key={card.badge}
                 className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-xs"
               >
-                <span className="w-fit rounded-full border border-primary/35 bg-primary/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-primary">
+                <span className="w-fit rounded-full border border-primary/35 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
                   {card.badge}
                 </span>
                 <h3 className="font-display mt-4 text-xl font-extrabold text-foreground">
@@ -833,7 +833,7 @@ function SecurityPage() {
       <section className="border-b border-border bg-background">
         <div className="mx-auto w-full max-w-6xl px-6 py-20">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-emerald-500">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-500">
               <FileCheck2 className="size-4" />
               ISO/IEC 27001 Annex A Control Alignment
             </div>
@@ -850,10 +850,10 @@ function SecurityPage() {
                 className="flex flex-col rounded-2xl border border-border bg-card p-6"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-md bg-emerald-500/12 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-500">
+                  <span className="rounded-md bg-emerald-500/12 px-2.5 py-1 text-[11px] font-bold text-emerald-500">
                     {ctrl.code}
                   </span>
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                     {ctrl.domain}
                   </span>
                 </div>
@@ -890,13 +890,13 @@ function SecurityPage() {
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-border bg-secondary/40">
-                  <th className="px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     {c.compareColFeature}
                   </th>
-                  <th className="px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider text-emerald-500">
+                  <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-emerald-500">
                     {c.compareColRevv}
                   </th>
-                  <th className="px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     {c.compareColOthers}
                   </th>
                 </tr>

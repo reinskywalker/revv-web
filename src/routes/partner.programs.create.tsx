@@ -138,7 +138,7 @@ function CreatePartnerProgramPage() {
       />
 
       {error && (
-        <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 font-mono text-xs text-destructive">
+        <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
           {error}
         </div>
       )}
@@ -174,7 +174,7 @@ function CreatePartnerProgramPage() {
 
           <div className="grid gap-3.5 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Partner / Brand Name
               </label>
               <input
@@ -186,7 +186,7 @@ function CreatePartnerProgramPage() {
             </div>
 
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Program Category
               </label>
               <select
@@ -204,7 +204,7 @@ function CreatePartnerProgramPage() {
           </div>
 
           <div>
-            <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+            <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
               Program Description &amp; Redemption Instructions
             </label>
             <textarea
@@ -219,7 +219,7 @@ function CreatePartnerProgramPage() {
 
           <div className="grid gap-3.5 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Pass Expiration Date &amp; Time *
               </label>
               <input
@@ -227,11 +227,11 @@ function CreatePartnerProgramPage() {
                 type="datetime-local"
                 value={expiresAt}
                 onChange={(e) => setExpiresAt(e.target.value)}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
             </div>
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Max Pass Quota (Leave empty for unlimited)
               </label>
               <input
@@ -240,14 +240,14 @@ function CreatePartnerProgramPage() {
                 value={maxQuota}
                 onChange={(e) => setMaxQuota(e.target.value)}
                 placeholder="100"
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
             </div>
           </div>
 
           <div className="grid gap-3.5 sm:grid-cols-4">
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Price Currency
               </label>
               <select
@@ -258,7 +258,7 @@ function CreatePartnerProgramPage() {
                   if (normalPriceLabel) setNormalPriceLabel(formatNumericPrice(normalPriceLabel, next));
                   if (memberPriceLabel) setMemberPriceLabel(formatNumericPrice(memberPriceLabel, next));
                 }}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               >
                 <option value="IDR">IDR (Rp)</option>
                 <option value="USD">USD ($)</option>
@@ -272,46 +272,46 @@ function CreatePartnerProgramPage() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Normal Price (Optional)
               </label>
               <input
                 value={normalPriceLabel}
                 onChange={(e) => setNormalPriceLabel(formatNumericPrice(e.target.value, currency))}
                 placeholder={currency === "IDR" ? "5.800.000" : "350.00"}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
               {toSubmittedPriceLabel(normalPriceLabel, currency) && (
-                <p className="mt-1 font-mono text-[10px] text-muted-foreground">
+                <p className="mt-1 text-[10px] text-muted-foreground">
                   Preview: {toSubmittedPriceLabel(normalPriceLabel, currency)}
                 </p>
               )}
             </div>
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 REVV Member Perk
               </label>
               <input
                 value={memberPriceLabel}
                 onChange={(e) => setMemberPriceLabel(formatNumericPrice(e.target.value, currency))}
                 placeholder={currency === "IDR" ? "4.500.000 / 20% OFF" : "299.00 / 20% OFF"}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
               {toSubmittedPriceLabel(memberPriceLabel, currency) && (
-                <p className="mt-1 font-mono text-[10px] text-emerald-400">
+                <p className="mt-1 text-[10px] text-emerald-400">
                   Preview: {toSubmittedPriceLabel(memberPriceLabel, currency)}
                 </p>
               )}
             </div>
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 External Info URL (Optional)
               </label>
               <input
                 value={actionUrl}
                 onChange={(e) => setActionUrl(e.target.value)}
                 placeholder="https://..."
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
             </div>
           </div>
@@ -326,7 +326,7 @@ function CreatePartnerProgramPage() {
 
           <div className="grid gap-3.5 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Geo-Scope Tier
               </label>
               <select
@@ -343,7 +343,7 @@ function CreatePartnerProgramPage() {
 
             {geoScope !== "global" && (
               <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                   Country Code (ISO-2)
                 </label>
                 <input
@@ -351,14 +351,14 @@ function CreatePartnerProgramPage() {
                   value={countryCode}
                   onChange={(e) => setCountryCode(e.target.value.toUpperCase())}
                   placeholder="ID"
-                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs uppercase text-foreground"
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs uppercase text-foreground"
                 />
               </div>
             )}
 
             {(geoScope === "city" || geoScope === "local_radius") && (
               <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                   City Name
                 </label>
                 <input
@@ -374,7 +374,7 @@ function CreatePartnerProgramPage() {
           {geoScope === "local_radius" && (
             <div className="grid gap-3.5 sm:grid-cols-3">
               <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                   Center Latitude
                 </label>
                 <input
@@ -384,11 +384,11 @@ function CreatePartnerProgramPage() {
                   value={centerLat}
                   onChange={(e) => setCenterLat(e.target.value)}
                   placeholder="-6.2088"
-                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                   Center Longitude
                 </label>
                 <input
@@ -398,11 +398,11 @@ function CreatePartnerProgramPage() {
                   value={centerLng}
                   onChange={(e) => setCenterLng(e.target.value)}
                   placeholder="106.8456"
-                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                   Radius (km)
                 </label>
                 <input
@@ -412,7 +412,7 @@ function CreatePartnerProgramPage() {
                   required
                   value={radiusKm}
                   onChange={(e) => setRadiusKm(e.target.value)}
-                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
                 />
               </div>
             </div>

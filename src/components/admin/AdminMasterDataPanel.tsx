@@ -251,7 +251,7 @@ export function AdminMasterDataPanel({
                 type="button"
                 onClick={() => setSelectedBrandFilter("all")}
                 className={cn(
-                  "w-full text-left rounded-lg border px-3 py-2 font-mono text-xs flex justify-between",
+                  "w-full text-left rounded-lg border px-3 py-2 text-xs flex justify-between",
                   selectedBrandFilter === "all"
                     ? "border-primary bg-primary/15 text-primary font-bold"
                     : "border-border/50 bg-secondary/20 text-muted-foreground",
@@ -403,11 +403,11 @@ export function AdminMasterDataPanel({
                 <tbody className="divide-y divide-border/40">
                   {filteredMotorcycles.map((m) => (
                     <tr key={m.id} className="hover:bg-secondary/20">
-                      <td className="py-2 pr-3 font-mono text-primary">{m.brand_name}</td>
+                      <td className="py-2 pr-3 text-primary">{m.brand_name}</td>
                       <td className="py-2 px-3 font-semibold">{m.series_name}</td>
-                      <td className="py-2 px-3 font-mono uppercase">{m.transmission}</td>
-                      <td className="py-2 px-3 font-mono uppercase">{m.category}</td>
-                      <td className="py-2 px-3 font-mono text-right">{m.engine_cc ?? "—"}</td>
+                      <td className="py-2 px-3 uppercase">{m.transmission}</td>
+                      <td className="py-2 px-3 uppercase">{m.category}</td>
+                      <td className="py-2 px-3 text-right">{m.engine_cc ?? "—"}</td>
                       <td className="py-2 pl-3 text-right">
                         <div className="inline-flex gap-1.5">
                           <button
@@ -456,7 +456,7 @@ export function AdminMasterDataPanel({
             <h4 className="font-display text-lg font-black uppercase">
               Master Components Catalog (Bilingual EN / ID)
             </h4>
-            <p className="font-mono text-xs text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Define English and Indonesian labels plus default km/month maintenance intervals.
             </p>
           </div>
@@ -492,7 +492,7 @@ export function AdminMasterDataPanel({
               value={newCompCode}
               onChange={(e) => setNewCompCode(e.target.value)}
               placeholder="Code (e.g. ENGINE_OIL)"
-              className="rounded-lg border border-input bg-card px-3 py-2 font-mono text-xs"
+              className="rounded-lg border border-input bg-card px-3 py-2 text-xs"
             />
             <input
               type="text"
@@ -513,14 +513,14 @@ export function AdminMasterDataPanel({
               value={newCompKm}
               onChange={(e) => setNewCompKm(e.target.value)}
               placeholder="Interval KM"
-              className="rounded-lg border border-input bg-card px-3 py-2 font-mono text-xs"
+              className="rounded-lg border border-input bg-card px-3 py-2 text-xs"
             />
             <input
               type="number"
               value={newCompMonths}
               onChange={(e) => setNewCompMonths(e.target.value)}
               placeholder="Interval Months"
-              className="rounded-lg border border-input bg-card px-3 py-2 font-mono text-xs"
+              className="rounded-lg border border-input bg-card px-3 py-2 text-xs"
             />
             <button type="submit" className="btn-primary text-xs">
               + Add Component
@@ -560,15 +560,15 @@ export function AdminMasterDataPanel({
               <tbody className="divide-y divide-border/40">
                 {components.map((c) => (
                   <tr key={c.id} className="hover:bg-secondary/20">
-                    <td className="py-2.5 pr-3 font-mono text-primary font-semibold">{c.code}</td>
+                    <td className="py-2.5 pr-3 text-primary font-semibold">{c.code}</td>
                     <td className="py-2.5 px-3 font-semibold">{c.name_en || c.name}</td>
                     <td className="py-2.5 px-3 text-muted-foreground">{c.name_id || c.name}</td>
-                    <td className="py-2.5 px-3 font-mono text-right">
+                    <td className="py-2.5 px-3 text-right">
                       {c.default_interval_km
                         ? `${c.default_interval_km.toLocaleString("id-ID")} km`
                         : "—"}
                     </td>
-                    <td className="py-2.5 px-3 font-mono text-right">
+                    <td className="py-2.5 px-3 text-right">
                       {c.default_interval_months ? `${c.default_interval_months} mo` : "—"}
                     </td>
                     <td className="py-2.5 px-3 text-xs uppercase">
@@ -627,7 +627,7 @@ export function AdminMasterDataPanel({
               <h4 className="font-display text-lg font-black uppercase">
                 Master Notification Templates
               </h4>
-              <p className="font-mono text-xs text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Edit push notification &amp; in-app wording across service reminders, squad alerts,
                 and social events.
               </p>
@@ -677,8 +677,8 @@ export function AdminMasterDataPanel({
               <tbody className="divide-y divide-border/40">
                 {notifTemplates.map((t) => (
                   <tr key={t.id} className="hover:bg-secondary/20">
-                    <td className="py-3 pr-3 font-mono text-primary font-bold">{t.code}</td>
-                    <td className="py-3 px-3 font-mono uppercase">{t.category}</td>
+                    <td className="py-3 pr-3 text-primary font-bold">{t.code}</td>
+                    <td className="py-3 px-3 uppercase">{t.category}</td>
                     <td className="py-3 px-3 font-semibold">{t.title_template}</td>
                     <td className="py-3 px-3 text-muted-foreground max-w-md">{t.body_template}</td>
                     <td className="py-3 px-3 text-xs text-foreground/75">
@@ -736,7 +736,7 @@ export function AdminMasterDataPanel({
               <h4 className="font-display text-lg font-black uppercase">
                 Master Email Templates (HTML Editor)
               </h4>
-              <p className="font-mono text-xs text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Edit transactional email HTML such as verification OTP delivery. Available tags:{" "}
                 <code>{activeEmailTemplate?.variables_hint || "{{otp}}, {{display_name}}"}</code>
               </p>
@@ -749,7 +749,7 @@ export function AdminMasterDataPanel({
                   setEmailSubjectDraft(null);
                   setEmailHtmlDraft(null);
                 }}
-                className="rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+                className="rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
               >
                 {emailTemplates.map((et) => (
                   <option key={et.id} value={et.id}>
@@ -760,7 +760,7 @@ export function AdminMasterDataPanel({
               <button
                 type="button"
                 onClick={() => setShowEmailPreviewModal(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-primary/50 bg-primary/15 px-3.5 py-2 font-mono text-xs font-bold uppercase text-primary hover:bg-primary/25"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-primary/50 bg-primary/15 px-3.5 py-2 text-xs font-bold uppercase text-primary hover:bg-primary/25"
               >
                 <Eye className="size-3.5" />
                 See Preview
@@ -771,32 +771,32 @@ export function AdminMasterDataPanel({
           {activeEmailTemplate && (
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-muted-foreground">
+                <label className="text-xs uppercase text-muted-foreground">
                   Email Subject Template
                 </label>
                 <input
                   type="text"
                   value={currentSubject}
                   onChange={(e) => setEmailSubjectDraft(e.target.value)}
-                  className="w-full rounded-lg border border-input bg-secondary/40 px-3.5 py-2 font-mono text-xs"
+                  className="w-full rounded-lg border border-input bg-secondary/40 px-3.5 py-2 text-xs"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-muted-foreground">
+                <label className="text-xs uppercase text-muted-foreground">
                   HTML Source Editor
                 </label>
                 <textarea
                   rows={16}
                   value={currentHtml}
                   onChange={(e) => setEmailHtmlDraft(e.target.value)}
-                  className="w-full rounded-lg border border-input bg-secondary/60 p-3.5 font-mono text-xs text-emerald-700 dark:text-emerald-300 focus:border-primary focus:outline-none"
+                  className="w-full rounded-lg border border-input bg-secondary/60 p-3.5 text-xs text-emerald-700 dark:text-emerald-300 focus:border-primary focus:outline-none"
                 />
               </div>
               <div className="flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setShowEmailPreviewModal(true)}
-                  className="rounded-lg border border-border px-4 py-2 font-mono text-xs uppercase hover:bg-secondary/40"
+                  className="rounded-lg border border-border px-4 py-2 text-xs uppercase hover:bg-secondary/40"
                 >
                   See Preview Popup
                 </button>
@@ -831,7 +831,7 @@ export function AdminMasterDataPanel({
             <h4 className="font-display text-lg font-black uppercase">
               Master General Settings &amp; Session Quotas
             </h4>
-            <p className="font-mono text-xs text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Backend-enforced limits for Ride Sessions, Left-Behind alerts, and Service Reminder
               cooldowns.
             </p>
@@ -849,7 +849,7 @@ export function AdminMasterDataPanel({
                       <span className="text-xs uppercase rounded bg-primary/15 px-2 py-0.5 text-primary font-bold">
                         {gs.category}
                       </span>
-                      <span className="font-mono text-xs font-bold text-foreground">
+                      <span className="text-xs font-bold text-foreground">
                         {gs.setting_key}
                       </span>
                     </div>
@@ -865,7 +865,7 @@ export function AdminMasterDataPanel({
                       onChange={(e) =>
                         setSettingDrafts((prev) => ({ ...prev, [gs.id]: e.target.value }))
                       }
-                      className="w-28 rounded-lg border border-input bg-card px-3 py-2 font-mono text-sm font-bold text-center"
+                      className="w-28 rounded-lg border border-input bg-card px-3 py-2 text-sm font-bold text-center"
                     />
                     <button
                       type="button"
@@ -905,7 +905,7 @@ export function AdminMasterDataPanel({
             <button
               type="button"
               onClick={() => setEditingBrand(null)}
-              className="rounded-lg border border-border px-3 py-1.5 font-mono text-xs"
+              className="rounded-lg border border-border px-3 py-1.5 text-xs"
             >
               Cancel
             </button>
@@ -987,7 +987,7 @@ export function AdminMasterDataPanel({
             <button
               type="button"
               onClick={() => setEditingMoto(null)}
-              className="rounded-lg border border-border px-3 py-1.5 font-mono text-xs"
+              className="rounded-lg border border-border px-3 py-1.5 text-xs"
             >
               Cancel
             </button>
@@ -1028,7 +1028,7 @@ export function AdminMasterDataPanel({
               value={editCompCode}
               onChange={(e) => setEditCompCode(e.target.value)}
               placeholder="Code"
-              className="rounded-lg border border-input bg-secondary/40 px-3 py-2 font-mono text-xs"
+              className="rounded-lg border border-input bg-secondary/40 px-3 py-2 text-xs"
             />
             <input
               type="text"
@@ -1050,18 +1050,18 @@ export function AdminMasterDataPanel({
                 value={editCompKm}
                 onChange={(e) => setEditCompKm(e.target.value)}
                 placeholder="Every KM"
-                className="w-1/2 rounded-lg border border-input bg-secondary/40 px-3 py-2 font-mono text-xs"
+                className="w-1/2 rounded-lg border border-input bg-secondary/40 px-3 py-2 text-xs"
               />
               <input
                 type="number"
                 value={editCompMonths}
                 onChange={(e) => setEditCompMonths(e.target.value)}
                 placeholder="Months"
-                className="w-1/2 rounded-lg border border-input bg-secondary/40 px-3 py-2 font-mono text-xs"
+                className="w-1/2 rounded-lg border border-input bg-secondary/40 px-3 py-2 text-xs"
               />
             </div>
           </div>
-          <div className="flex flex-wrap gap-3 font-mono text-xs">
+          <div className="flex flex-wrap gap-3 text-xs">
             {TRANSMISSIONS.map((tr) => (
               <label key={tr} className="inline-flex items-center gap-1.5">
                 <input
@@ -1081,7 +1081,7 @@ export function AdminMasterDataPanel({
             <button
               type="button"
               onClick={() => setEditingComp(null)}
-              className="rounded-lg border border-border px-3 py-1.5 font-mono text-xs"
+              className="rounded-lg border border-border px-3 py-1.5 text-xs"
             >
               Cancel
             </button>
@@ -1132,14 +1132,14 @@ export function AdminMasterDataPanel({
               value={notifForm.code}
               onChange={(e) => setNotifForm({ ...notifForm, code: e.target.value })}
               placeholder="Code"
-              className="rounded-lg border border-input bg-secondary/40 px-3 py-2 font-mono text-xs"
+              className="rounded-lg border border-input bg-secondary/40 px-3 py-2 text-xs"
             />
             <input
               type="text"
               value={notifForm.category}
               onChange={(e) => setNotifForm({ ...notifForm, category: e.target.value })}
               placeholder="Category"
-              className="rounded-lg border border-input bg-secondary/40 px-3 py-2 font-mono text-xs"
+              className="rounded-lg border border-input bg-secondary/40 px-3 py-2 text-xs"
             />
             <input
               type="text"
@@ -1167,14 +1167,14 @@ export function AdminMasterDataPanel({
               value={notifForm.variables_hint}
               onChange={(e) => setNotifForm({ ...notifForm, variables_hint: e.target.value })}
               placeholder="Variables hint (e.g. {{actor_name}})"
-              className="rounded-lg border border-input bg-secondary/40 px-3 py-2 font-mono text-xs sm:col-span-2"
+              className="rounded-lg border border-input bg-secondary/40 px-3 py-2 text-xs sm:col-span-2"
             />
           </div>
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setEditingNotif(null)}
-              className="rounded-lg border border-border px-3 py-1.5 font-mono text-xs"
+              className="rounded-lg border border-border px-3 py-1.5 text-xs"
             >
               Cancel
             </button>

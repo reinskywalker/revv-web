@@ -2,15 +2,13 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Award,
-  Clock,
   Compass,
+  Crown,
   Flame,
-  Gauge,
   MapPin,
   RefreshCw,
   Search,
   Trophy,
-  Zap,
 } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { RevvAvatar, VerifiedCheckBadge } from "@/components/revv/RevvAvatar";
@@ -34,14 +32,14 @@ export const Route = createFileRoute("/leaderboard")({
       {
         name: "description",
         content:
-          "Top REVV riders ranked by verified GPS distance, ride frequency, and peak telemetry.",
+          "Top REVV riders ranked by verified GPS distance and total rides.",
       },
     ],
   }),
   component: LeaderboardPage,
 });
 
-type SortMetric = "distance" | "trips" | "max_speed" | "avg_speed";
+type SortMetric = "distance" | "trips";
 
 function LeaderboardPage() {
   const { user, isAuthenticated } = useAuth();
@@ -166,10 +164,6 @@ function LeaderboardPage() {
     list.sort((a, b) => {
       if (metric === "trips")
         return b.total_trips - a.total_trips || b.total_distance_km - a.total_distance_km;
-      if (metric === "max_speed")
-        return b.max_speed_kmh - a.max_speed_kmh || b.total_distance_km - a.total_distance_km;
-      if (metric === "avg_speed")
-        return b.avg_speed_kmh - a.avg_speed_kmh || b.total_distance_km - a.total_distance_km;
       return b.total_distance_km - a.total_distance_km || b.total_trips - a.total_trips;
     });
     const q = search.trim().toLowerCase();
@@ -200,7 +194,7 @@ function LeaderboardPage() {
         <div className="rounded-2xl border border-border bg-card/80 p-6 sm:p-8 shadow-xl">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-primary">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
                 <Trophy className="size-3.5" />
                 <span>Updated Daily at 00:00 UTC</span>
               </div>
@@ -213,7 +207,7 @@ function LeaderboardPage() {
               </p>
             </div>
 
-            <div className="flex flex-col items-start md:items-end gap-2 font-mono text-xs text-muted-foreground">
+            <div className="flex flex-col items-start md:items-end gap-2 text-xs text-muted-foreground">
               {data && (
                 <>
                   <span>
@@ -235,7 +229,7 @@ function LeaderboardPage() {
                       : undefined
                   }
                   className={cn(
-                    "mt-1 inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-xs font-bold transition disabled:opacity-50",
+                    "mt-1 inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-bold transition disabled:opacity-50",
                     optIn
                       ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25"
                       : "border-amber-500/40 bg-amber-500/15 text-amber-700 dark:text-amber-300 hover:bg-amber-500/25",
@@ -260,7 +254,7 @@ function LeaderboardPage() {
                   type="button"
                   disabled={refreshing}
                   onClick={() => void handleAdminForceRefresh()}
-                  className="mt-1 inline-flex items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/15 px-3 py-1.5 font-mono text-xs font-bold text-primary hover:bg-primary/25 disabled:opacity-50"
+                  className="mt-1 inline-flex items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/15 px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary/25 disabled:opacity-50"
                 >
                   <RefreshCw className={cn("size-3.5", refreshing && "animate-spin")} />
                   <span>{refreshing ? "Updating Rankings…" : "Refresh Rankings"}</span>
@@ -286,7 +280,7 @@ function LeaderboardPage() {
                   type="button"
                   onClick={() => setPeriod(key)}
                   className={cn(
-                    "rounded-full border px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition",
+                    "rounded-full border px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition",
                     active
                       ? "border-primary bg-primary text-primary-foreground shadow-sm"
                       : "border-border bg-secondary/40 text-muted-foreground hover:text-foreground",
@@ -305,8 +299,6 @@ function LeaderboardPage() {
                 [
                   ["distance", "Total Distance", Compass],
                   ["trips", "Total Trips", Flame],
-                  ["max_speed", "Peak Speed", Zap],
-                  ["avg_speed", "Avg Speed", Gauge],
                 ] as const
               ).map(([key, label, Icon]) => {
                 const active = metric === key;
@@ -316,7 +308,7 @@ function LeaderboardPage() {
                     type="button"
                     onClick={() => setMetric(key)}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider transition",
+                      "inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold uppercase tracking-wider transition",
                       active
                         ? "border-primary bg-primary text-primary-foreground shadow-sm"
                         : "border-border bg-secondary/40 text-muted-foreground hover:text-foreground",
@@ -370,24 +362,21 @@ function LeaderboardPage() {
           </div>
         ) : (
           <>
-            {/* Top 3 Podium */}
+            {/* Top 3 Podium (Mobile-style: #2 left, #1 elevated center, #3 right on desktop) */}
             {topThree.length > 0 && (
-              <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="mt-8 grid grid-cols-1 md:grid-cols-3 md:items-end gap-4">
                 {topThree.map((rider, idx) => {
                   const rankNum = idx + 1;
-                  const badgeColors =
+                  const orderClass =
                     rankNum === 1
-                      ? "border-amber-500/60 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                      ? "md:order-2"
                       : rankNum === 2
-                        ? "border-slate-400/50 bg-slate-500/10 text-slate-700 dark:text-slate-200"
-                        : "border-orange-500/50 bg-orange-500/10 text-orange-700 dark:text-orange-300";
+                        ? "md:order-1"
+                        : "md:order-3";
                   return (
-                    <PodiumCard
-                      key={rider.user_id}
-                      rider={rider}
-                      rankNum={rankNum}
-                      badgeColors={badgeColors}
-                    />
+                    <div key={rider.user_id} className={orderClass}>
+                      <PodiumCard rider={rider} rankNum={rankNum} />
+                    </div>
                   );
                 })}
               </div>
@@ -405,15 +394,13 @@ function LeaderboardPage() {
                       <th className="py-3.5 px-4 text-right">Distance</th>
                       <th className="py-3.5 px-4 text-right">Trips</th>
                       <th className="py-3.5 px-4 text-right">Ride Time</th>
-                      <th className="py-3.5 px-4 text-right">Avg Speed</th>
-                      <th className="py-3.5 px-4 text-right">Peak Speed</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/60 text-sm">
                     {visibleEntries.map((item, idx) => {
                       return (
                         <tr key={item.user_id} className="transition-colors hover:bg-secondary/30">
-                          <td className="py-3.5 px-4 font-mono font-black text-xs">
+                          <td className="py-3.5 px-4 font-black text-xs">
                             <span
                               className={cn(
                                 "inline-flex size-7 items-center justify-center rounded-lg border",
@@ -447,7 +434,7 @@ function LeaderboardPage() {
                                   <span className="truncate">{item.display_name}</span>
                                   {item.is_verified_profile && <VerifiedCheckBadge size={15} />}
                                 </div>
-                                <div className="font-mono text-[11px] text-muted-foreground flex items-center gap-2">
+                                <div className="text-[11px] text-muted-foreground flex items-center gap-2">
                                   <span>@{item.username}</span>
                                   {item.city && (
                                     <span className="inline-flex items-center gap-0.5">
@@ -459,23 +446,17 @@ function LeaderboardPage() {
                               </div>
                             </Link>
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-xs text-muted-foreground">
+                          <td className="py-3.5 px-4 text-xs text-muted-foreground">
                             {item.primary_bike || "Unlisted Garage"}
                           </td>
-                          <td className="py-3.5 px-4 text-right font-mono font-bold text-primary">
+                          <td className="py-3.5 px-4 text-right font-bold tabular-nums text-primary">
                             {item.total_distance_km.toFixed(1)} km
                           </td>
-                          <td className="py-3.5 px-4 text-right font-mono text-xs">
+                          <td className="py-3.5 px-4 text-right text-xs tabular-nums">
                             {item.total_trips}
                           </td>
-                          <td className="py-3.5 px-4 text-right font-mono text-xs text-muted-foreground">
+                          <td className="py-3.5 px-4 text-right text-xs tabular-nums text-muted-foreground">
                             {formatDurationHours(item.total_duration_seconds)}
-                          </td>
-                          <td className="py-3.5 px-4 text-right font-mono text-xs">
-                            {item.avg_speed_kmh.toFixed(1)} km/h
-                          </td>
-                          <td className="py-3.5 px-4 text-right font-mono font-bold text-xs text-emerald-400">
-                            {item.max_speed_kmh.toFixed(0)} km/h
                           </td>
                         </tr>
                       );
@@ -539,67 +520,102 @@ function LeaderboardPage() {
 function PodiumCard({
   rider,
   rankNum,
-  badgeColors,
 }: {
   rider: LeaderboardEntry;
   rankNum: number;
-  badgeColors: string;
 }) {
+  const isFirst = rankNum === 1;
+  const isSecond = rankNum === 2;
+  const badgeColors = isFirst
+    ? "border-amber-500/60 bg-amber-500/15 text-amber-700 dark:text-amber-300"
+    : isSecond
+      ? "border-slate-400/50 bg-slate-500/15 text-slate-700 dark:text-slate-200"
+      : "border-orange-500/50 bg-orange-500/15 text-orange-700 dark:text-orange-300";
+  const cardBorder = isFirst
+    ? "border-amber-500/55 shadow-[0_18px_45px_-20px_rgba(245,158,11,0.45)] md:pb-7"
+    : isSecond
+      ? "border-slate-400/40"
+      : "border-orange-500/40";
+  const stepBg = isFirst
+    ? "bg-amber-500/20 text-amber-600 dark:text-amber-300 border-amber-500/40"
+    : isSecond
+      ? "bg-slate-500/15 text-slate-600 dark:text-slate-300 border-slate-400/35"
+      : "bg-orange-500/15 text-orange-600 dark:text-orange-300 border-orange-500/35";
+
   return (
     <Link
       to="/id/$username"
       params={{ username: rider.username }}
-      className="rounded-2xl border border-border bg-card p-5 transition hover:border-primary/50 flex flex-col justify-between gap-4"
+      className={cn(
+        "rounded-2xl border bg-card p-5 transition hover:border-primary/60 flex flex-col justify-between gap-4",
+        cardBorder,
+      )}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
+      <div className="flex flex-col items-center text-center gap-2.5 pt-1">
+        <div className="relative">
+          {isFirst && (
+            <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 flex size-6 items-center justify-center rounded-full bg-amber-500 text-slate-950 shadow-md">
+              <Crown className="size-3.5" />
+            </span>
+          )}
           <RevvAvatar
             src={rider.avatar_url}
             name={rider.display_name}
             frameCode={rider.equipped_frame_code}
             showVerifiedBadge={rider.is_verified_profile}
-            size={48}
+            size={isFirst ? 64 : 52}
           />
-          <div className="min-w-0">
-            <h3 className="flex items-center gap-1.5 font-display text-base font-black text-foreground truncate">
-              <span className="truncate">{rider.display_name}</span>
-              {rider.is_verified_profile && <VerifiedCheckBadge size={16} />}
-            </h3>
-            <p className="font-mono text-xs text-muted-foreground truncate">@{rider.username}</p>
-            {rider.primary_bike && (
-              <p className="font-mono text-[11px] text-primary truncate mt-0.5">
-                {rider.primary_bike}
-              </p>
-            )}
-          </div>
         </div>
-        <span
-          className={cn(
-            "inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 font-mono text-xs font-black",
-            badgeColors,
+        <div className="min-w-0 w-full">
+          <span
+            className={cn(
+              "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-black mb-1.5",
+              badgeColors,
+            )}
+          >
+            <Award className="size-3" />#{rankNum}
+          </span>
+          <h3 className="flex items-center justify-center gap-1.5 font-display text-base font-black text-foreground truncate">
+            <span className="truncate">{rider.display_name}</span>
+            {rider.is_verified_profile && <VerifiedCheckBadge size={16} />}
+          </h3>
+          <p className="text-xs text-muted-foreground truncate">@{rider.username}</p>
+          {rider.primary_bike && (
+            <p className="text-[11px] font-semibold text-primary truncate mt-0.5">
+              {rider.primary_bike}
+            </p>
           )}
-        >
-          <Award className="size-3.5" />#{rankNum}
-        </span>
+        </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 rounded-xl bg-secondary/40 p-3 font-mono">
+      <div className="grid grid-cols-3 gap-2 rounded-xl bg-secondary/40 p-3 text-center">
         <div>
-          <span className="text-[10px] text-muted-foreground block">DISTANCE</span>
-          <span className="text-sm font-black text-primary">
+          <span className="text-[10px] font-semibold text-muted-foreground block">DISTANCE</span>
+          <span className="text-sm font-black tabular-nums text-primary">
             {rider.total_distance_km.toFixed(1)} km
           </span>
         </div>
         <div>
-          <span className="text-[10px] text-muted-foreground block">TRIPS</span>
-          <span className="text-sm font-bold text-foreground">{rider.total_trips}</span>
-        </div>
-        <div>
-          <span className="text-[10px] text-muted-foreground block">PEAK SPD</span>
-          <span className="text-sm font-bold text-emerald-400">
-            {rider.max_speed_kmh.toFixed(0)} km/h
+          <span className="text-[10px] font-semibold text-muted-foreground block">TRIPS</span>
+          <span className="text-sm font-bold tabular-nums text-foreground">
+            {rider.total_trips}
           </span>
         </div>
+        <div>
+          <span className="text-[10px] font-semibold text-muted-foreground block">TIME</span>
+          <span className="text-sm font-bold tabular-nums text-foreground">
+            {formatDurationHours(rider.total_duration_seconds)}
+          </span>
+        </div>
+      </div>
+
+      <div
+        className={cn(
+          "rounded-xl border py-1.5 text-center text-xs font-black tracking-widest uppercase",
+          stepBg,
+        )}
+      >
+        Podium #{rankNum}
       </div>
     </Link>
   );

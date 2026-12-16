@@ -189,7 +189,7 @@ export function AdminRevvEventsPanel({ onNotice }: { onNotice?: (msg: string) =>
       </div>
 
       {error && (
-        <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 font-mono text-xs text-destructive">
+        <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
           {error}
         </div>
       )}
@@ -226,11 +226,11 @@ export function AdminRevvEventsPanel({ onNotice }: { onNotice?: (msg: string) =>
                         </span>
                       </div>
                     </td>
-                    <td className="px-4 py-3 font-mono text-[11px] text-muted-foreground">
+                    <td className="px-4 py-3 text-[11px] text-muted-foreground">
                       <div>Start: {new Date(ev.start_date).toLocaleString()}</div>
                       <div>End: {new Date(ev.end_date).toLocaleString()}</div>
                     </td>
-                    <td className="px-4 py-3 font-mono text-[11px]">
+                    <td className="px-4 py-3 text-[11px]">
                       {ev.grant_frame_code && <div>Frame: {ev.grant_frame_code}</div>}
                       {ev.grant_badge_code && <div>Badge: {ev.grant_badge_code}</div>}
                     </td>
@@ -276,13 +276,13 @@ export function AdminRevvEventsPanel({ onNotice }: { onNotice?: (msg: string) =>
           </div>
 
           <div>
-            <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+            <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
               Event Type (Enum)
             </label>
             <select
               value={eventType}
               onChange={(e) => setEventType(e.target.value as RevvEventTypeEnum)}
-              className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+              className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
             >
               {EVENT_TYPE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -293,7 +293,7 @@ export function AdminRevvEventsPanel({ onNotice }: { onNotice?: (msg: string) =>
           </div>
 
           <div>
-            <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+            <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
               Event Title
             </label>
             <input
@@ -306,7 +306,7 @@ export function AdminRevvEventsPanel({ onNotice }: { onNotice?: (msg: string) =>
           </div>
 
           <div>
-            <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+            <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
               Description
             </label>
             <textarea
@@ -319,7 +319,7 @@ export function AdminRevvEventsPanel({ onNotice }: { onNotice?: (msg: string) =>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Start Date
               </label>
               <input
@@ -327,11 +327,11 @@ export function AdminRevvEventsPanel({ onNotice }: { onNotice?: (msg: string) =>
                 required
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
             </div>
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 End Date
               </label>
               <input
@@ -339,32 +339,32 @@ export function AdminRevvEventsPanel({ onNotice }: { onNotice?: (msg: string) =>
                 required
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
             </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Auto-Grant Frame Code
               </label>
               <input
                 value={grantFrameCode}
                 onChange={(e) => setGrantFrameCode(e.target.value)}
                 placeholder="open_beta_pioneer"
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
             </div>
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Auto-Grant Badge Code
               </label>
               <input
                 value={grantBadgeCode}
                 onChange={(e) => setGrantBadgeCode(e.target.value)}
                 placeholder="open_beta_pioneer_badge"
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
             </div>
           </div>
@@ -578,7 +578,7 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
       </div>
 
       {error && (
-        <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 font-mono text-xs text-destructive">
+        <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
           {error}
         </div>
       )}
@@ -621,13 +621,13 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
           />
 
           <div>
-            <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+            <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
               Display Frequency
             </label>
             <select
               value={displayMode}
               onChange={(e) => setDisplayMode(e.target.value as BannerDisplayModeEnum)}
-              className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+              className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
             >
               {BANNER_MODE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -645,7 +645,7 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
           {displayMode === "PERIODIC" && (
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                   Min Opens
                 </label>
                 <input
@@ -654,11 +654,11 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
                   max={30}
                   value={minOpens}
                   onChange={(e) => setMinOpens(e.target.value)}
-                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                   Max Opens
                 </label>
                 <input
@@ -667,7 +667,7 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
                   max={50}
                   value={maxOpens}
                   onChange={(e) => setMaxOpens(e.target.value)}
-                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
                 />
               </div>
             </div>
@@ -676,25 +676,25 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
           {displayMode !== "ONCE" && (
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                   Starts At (Optional)
                 </label>
                 <input
                   type="datetime-local"
                   value={startsAt}
                   onChange={(e) => setStartsAt(e.target.value)}
-                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                   Ends At (Optional)
                 </label>
                 <input
                   type="datetime-local"
                   value={endsAt}
                   onChange={(e) => setEndsAt(e.target.value)}
-                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
                 />
               </div>
             </div>
@@ -702,25 +702,25 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Priority
               </label>
               <input
                 type="number"
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
             </div>
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Action URL (Optional)
               </label>
               <input
                 value={actionUrl}
                 onChange={(e) => setActionUrl(e.target.value)}
                 placeholder="https://revv.one/..."
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
             </div>
           </div>
@@ -768,10 +768,10 @@ export function AdminTopBannersPanel({ onNotice }: { onNotice?: (msg: string) =>
                       ? ` (${b.periodic_min_opens}–${b.periodic_max_opens} opens)`
                       : ""}
                   </code>
-                  <span className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[10px]">
+                  <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px]">
                     Font: {b.font_family ?? "inter"}
                   </span>
-                  <span className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[10px]">
+                  <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px]">
                     Priority {b.priority}
                   </span>
                   <span

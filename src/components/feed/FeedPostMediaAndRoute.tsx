@@ -202,7 +202,7 @@ export function FeedPostMediaAndRoute({ post }: { post: FeedPostItem }) {
                 <p className="truncate text-xs font-bold text-foreground">
                   {routeTitle || "Shared Ride Route"}
                 </p>
-                <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-muted-foreground">
                   {distanceKm > 0 && <span>{distanceKm.toFixed(1)} km</span>}
                   {durationMin > 0 && (
                     <span className="inline-flex items-center gap-1">
@@ -274,7 +274,7 @@ export function FeedPostMediaAndRoute({ post }: { post: FeedPostItem }) {
           />
 
           {urls.length > 1 && (
-            <span className="absolute bottom-6 rounded-full bg-black/70 px-3 py-1 font-mono text-xs font-bold text-white">
+            <span className="absolute bottom-6 rounded-full bg-black/70 px-3 py-1 text-xs font-bold text-white">
               {lightboxIdx + 1} / {urls.length}
             </span>
           )}

@@ -221,7 +221,7 @@ function MessagesPage() {
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-mono uppercase tracking-widest text-primary">
+          <p className="text-[11px] uppercase tracking-widest text-primary">
             Rider Comms
           </p>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground">
@@ -322,7 +322,7 @@ function MessagesPage() {
                           <span className="truncate">{r.display_name || r.username}</span>
                           {r.is_verified_profile && <VerifiedCheckBadge size={12} />}
                         </div>
-                        <div className="text-[11px] font-mono text-muted-foreground truncate">
+                        <div className="text-[11px] text-muted-foreground truncate">
                           @{r.username}
                         </div>
                       </div>
@@ -373,7 +373,7 @@ function MessagesPage() {
                         <UserPlus className="size-3.5" /> Add
                       </button>
                     ) : (
-                      <span className="text-[11px] font-mono text-muted-foreground">Pending</span>
+                      <span className="text-[11px] text-muted-foreground">Pending</span>
                     )}
                   </div>
                 ))}
@@ -460,7 +460,7 @@ function MessagesPage() {
                           <span className="truncate">{f.display_name || f.username}</span>
                           {f.is_verified_profile && <VerifiedCheckBadge size={12} />}
                         </div>
-                        <div className="text-[11px] font-mono text-muted-foreground truncate">
+                        <div className="text-[11px] text-muted-foreground truncate">
                           @{f.username}
                         </div>
                       </div>
@@ -512,7 +512,7 @@ function MessagesPage() {
                           <span className="truncate">{req.display_name || req.username}</span>
                           {req.is_verified_profile && <VerifiedCheckBadge size={12} />}
                         </div>
-                        <div className="text-[11px] font-mono text-muted-foreground">
+                        <div className="text-[11px] text-muted-foreground">
                           @{req.username}
                         </div>
                       </div>
@@ -584,7 +584,7 @@ function MessagesPage() {
                   <div className="font-display text-sm font-bold text-foreground">
                     {activePeer.displayName}
                   </div>
-                  <div className="text-[11px] font-mono text-muted-foreground">
+                  <div className="text-[11px] text-muted-foreground">
                     @{activePeer.username}
                   </div>
                 </Link>
@@ -619,7 +619,7 @@ function MessagesPage() {
                         >
                           <p className="whitespace-pre-wrap break-words">{m.message}</p>
                           <div
-                            className={`text-[10px] font-mono ${
+                            className={`text-[10px] ${
                               isMine ? "text-primary-foreground/75" : "text-muted-foreground"
                             }`}
                           >

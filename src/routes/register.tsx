@@ -22,7 +22,7 @@ function RegisterPage() {
       <SiteHeader />
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-6 pb-20 pt-28">
         <div className="rounded-3xl border border-border bg-card p-8 sm:p-12 shadow-xl space-y-6">
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
             REVV Rider Portal
           </p>
           <h1 className="display-heading text-3xl sm:text-5xl font-black uppercase text-foreground">

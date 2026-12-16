@@ -317,7 +317,7 @@ function RidesHubPage() {
                             club.is_official ||
                             (club.boost_count ?? 0) >= 1) && <VerifiedCheckBadge size={14} />}
                           {club.custom_tag && (
-                            <span className="shrink-0 rounded border border-primary/40 bg-primary/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-primary">
+                            <span className="shrink-0 rounded border border-primary/40 bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary">
                               [{club.custom_tag}]
                             </span>
                           )}
@@ -403,7 +403,7 @@ function RidesHubPage() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-[11px] font-mono uppercase text-primary">
+                      <span className="text-[11px] uppercase text-primary">
                         {ev.community_name}
                       </span>
                       <h3 className="font-display text-base font-bold text-foreground">
@@ -411,7 +411,7 @@ function RidesHubPage() {
                       </h3>
                     </div>
                     {ev.is_riding_event && (
-                      <span className="rounded-full bg-primary/15 border border-primary/40 px-2.5 py-0.5 text-[10px] font-mono text-primary">
+                      <span className="rounded-full bg-primary/15 border border-primary/40 px-2.5 py-0.5 text-[10px] text-primary">
                         Group Ride
                       </span>
                     )}
@@ -419,7 +419,7 @@ function RidesHubPage() {
                   {ev.description && (
                     <p className="text-xs text-muted-foreground line-clamp-2">{ev.description}</p>
                   )}
-                  <div className="flex flex-wrap gap-3 text-[11px] font-mono text-muted-foreground">
+                  <div className="flex flex-wrap gap-3 text-[11px] text-muted-foreground">
                     <span>{new Date(ev.start_time).toLocaleString()}</span>
                     {ev.location_name && <span>· {ev.location_name}</span>}
                     <span>· {ev.going_count} going</span>
@@ -510,7 +510,7 @@ function RidesHubPage() {
                           <h3 className="font-display text-sm font-bold text-foreground truncate">
                             {trip.title}
                           </h3>
-                          <p className="text-[11px] font-mono text-muted-foreground">
+                          <p className="text-[11px] text-muted-foreground">
                             {formatRelativeTime(trip.start_time)} · {trip.status}
                           </p>
                         </div>
@@ -523,7 +523,7 @@ function RidesHubPage() {
                           <Trash2 className="size-3.5" />
                         </button>
                       </div>
-                      <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono text-muted-foreground">
+                      <div className="flex flex-wrap items-center gap-4 text-[11px] text-muted-foreground">
                         <span className="inline-flex items-center gap-1 text-foreground">
                           <Navigation className="size-3 text-primary" />
                           {trip.total_distance_km.toFixed(1)} km
@@ -552,7 +552,7 @@ function RidesHubPage() {
                   >
                     <ChevronLeft className="size-4" /> Prev
                   </button>
-                  <span className="text-xs font-mono text-muted-foreground">
+                  <span className="text-xs text-muted-foreground">
                     Page {tripsPage} of {tripsTotalPages}
                   </span>
                   <button

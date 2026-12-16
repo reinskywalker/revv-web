@@ -885,7 +885,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="font-semibold text-foreground">{activeNavLabel}</span>
             <span className="text-border">·</span>
-            <span className="font-mono text-[11px]">{currentPath}</span>
+            <span className="text-[11px]">{currentPath}</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -896,7 +896,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
             >
               <Search className="size-3.5" />
               <span>Quick jump...</span>
-              <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">
+              <kbd className="rounded border border-border bg-background px-1.5 py-0.5 text-[10px]">
                 ⌘K
               </kbd>
             </button>

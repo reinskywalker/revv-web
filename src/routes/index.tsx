@@ -53,7 +53,9 @@ import {
   fetchFeedPosts,
   fetchFriendRequests,
   fetchFriends,
+  fetchPublicStoreLinks,
   likeFeedPost,
+  type PublicStoreLinks,
   rejectFriendRequest,
   resolveMediaUrl,
   searchRiders,
@@ -463,7 +465,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
         >
           <span>Friends & Crew</span>
           {requests.length > 0 && (
-            <span className="size-4 rounded-full bg-rose-500 text-[10px] font-mono font-bold text-white flex items-center justify-center">
+            <span className="size-4 rounded-full bg-rose-500 text-[10px] font-bold text-white flex items-center justify-center">
               {requests.length}
             </span>
           )}
@@ -489,7 +491,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
                 <h3 className="font-display text-sm font-bold text-foreground">
                   Post a Status Update
                 </h3>
-                <p className="font-mono text-[11px] text-muted-foreground">
+                <p className="text-[11px] text-muted-foreground">
                   Broadcast hazards, road conditions, or garage milestones.
                 </p>
               </div>
@@ -503,7 +505,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
               className="w-full rounded-xl border border-border bg-secondary/30 p-3.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:outline-none transition-colors"
             />
 
-            {composerError && <p className="font-mono text-xs text-destructive">{composerError}</p>}
+            {composerError && <p className="text-xs text-destructive">{composerError}</p>}
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -512,12 +514,12 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
                   placeholder="Tag Bike (e.g. ZX-25R, XSR155)"
                   value={statusBikeLabel}
                   onChange={(e) => setStatusBikeLabel(e.target.value)}
-                  className="rounded-lg border border-border bg-secondary/30 px-3 py-1.5 font-mono text-xs focus:border-primary focus:outline-none"
+                  className="rounded-lg border border-border bg-secondary/30 px-3 py-1.5 text-xs focus:border-primary focus:outline-none"
                 />
                 <select
                   value={statusVisibility}
                   onChange={(e) => setStatusVisibility(e.target.value)}
-                  className="rounded-lg border border-border bg-secondary/30 px-3 py-1.5 font-mono text-xs text-foreground focus:border-primary focus:outline-none"
+                  className="rounded-lg border border-border bg-secondary/30 px-3 py-1.5 text-xs text-foreground focus:border-primary focus:outline-none"
                 >
                   <option value="PUBLIC">Public</option>
                   <option value="FRIENDS_ONLY">Friends Only</option>
@@ -539,7 +541,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
           {loadingFeed ? (
             <div className="rounded-2xl border border-border bg-card/50 p-12 text-center">
               <div className="mx-auto size-7 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-              <p className="font-mono text-xs text-muted-foreground mt-3">
+              <p className="text-xs text-muted-foreground mt-3">
                 Loading crew updates...
               </p>
             </div>
@@ -548,7 +550,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
               <p className="font-display text-sm font-bold uppercase text-destructive">
                 Feed Temporarily Unavailable
               </p>
-              <p className="font-mono text-xs text-muted-foreground">{feedError}</p>
+              <p className="text-xs text-muted-foreground">{feedError}</p>
               <button
                 type="button"
                 onClick={() => void loadFeed()}
@@ -565,7 +567,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
               <p className="font-display text-base font-bold uppercase text-foreground">
                 No Feed Posts Yet
               </p>
-              <p className="font-mono text-xs text-muted-foreground max-w-sm mx-auto">
+              <p className="text-xs text-muted-foreground max-w-sm mx-auto">
                 Be the first rider in the crew to share an update from your machine or weekend ride!
               </p>
             </div>
@@ -604,7 +606,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
                             </span>
                             {post.author_is_verified && <VerifiedCheckBadge size={14} />}
                           </h4>
-                          <span className="font-mono text-xs text-muted-foreground">
+                          <span className="text-xs text-muted-foreground">
                             @{post.author_username} · {formatRelativeTime(post.created_at)}
                           </span>
                         </div>
@@ -612,7 +614,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
 
                       <div className="flex items-center gap-2 shrink-0">
                         {bikeBadge && (
-                          <span className="rounded-md border border-border bg-secondary/50 px-2 py-0.5 font-mono text-[10px] font-bold text-primary uppercase">
+                          <span className="rounded-md border border-border bg-secondary/50 px-2 py-0.5 text-[10px] font-bold text-primary uppercase">
                             {bikeBadge}
                           </span>
                         )}
@@ -641,7 +643,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
                     )}
 
                     {/* Actions Footer */}
-                    <div className="flex items-center gap-6 border-t border-border/60 pt-3 text-xs font-mono text-muted-foreground">
+                    <div className="flex items-center gap-6 border-t border-border/60 pt-3 text-xs text-muted-foreground">
                       <button
                         type="button"
                         onClick={() => handleToggleLike(post)}
@@ -687,12 +689,12 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
                                   <Link
                                     to="/id/$username"
                                     params={{ username: c.author_username }}
-                                    className="font-mono font-bold text-foreground hover:text-primary transition-colors"
+                                    className="font-bold text-foreground hover:text-primary transition-colors"
                                   >
                                     @{c.author_username}
                                   </Link>
                                   <div className="flex items-center gap-2">
-                                    <span className="font-mono text-[10px] text-muted-foreground">
+                                    <span className="text-[10px] text-muted-foreground">
                                       {formatRelativeTime(c.created_at)}
                                     </span>
                                     {canDeleteComment && (
@@ -799,12 +801,12 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
             {/* Search Results */}
             {debouncedQuery && (
               <div className="space-y-2 pt-1 border-t border-border/50">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
                   Search Results ({searchResults.length})
                 </p>
 
                 {searchResults.length === 0 && !isSearching ? (
-                  <p className="font-mono text-xs text-muted-foreground py-2 text-center">
+                  <p className="text-xs text-muted-foreground py-2 text-center">
                     No riders found matching "{debouncedQuery}"
                   </p>
                 ) : (
@@ -843,7 +845,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
                             <h5 className="font-display font-bold text-foreground group-hover:text-primary truncate">
                               {r.display_name}
                             </h5>
-                            <span className="font-mono text-[11px] text-muted-foreground truncate block">
+                            <span className="text-[11px] text-muted-foreground truncate block">
                               @{r.username} {r.city ? `· ${r.city}` : ""}
                             </span>
                           </div>
@@ -851,15 +853,15 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
 
                         <div className="shrink-0 pl-2">
                           {r.friendship_status === "friends" ? (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-500 border border-emerald-500/30">
+                            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-500 border border-emerald-500/30">
                               <Check className="size-3" /> Friends
                             </span>
                           ) : r.friendship_status === "outgoing_request" ? (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-500 border border-amber-500/30">
+                            <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-500 border border-amber-500/30">
                               <Clock className="size-3" /> Pending
                             </span>
                           ) : r.friendship_status === "incoming_request" ? (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-bold text-primary border border-primary/30">
+                            <span className="inline-flex items-center gap-1 rounded-md bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary border border-primary/30">
                               Incoming
                             </span>
                           ) : (
@@ -885,7 +887,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
             <div className="rounded-2xl border border-primary/30 bg-primary/5 p-5 space-y-3 shadow-sm">
               <h3 className="font-display text-sm font-bold uppercase tracking-wider text-primary flex items-center justify-between">
                 <span>Friend Requests</span>
-                <span className="size-5 rounded-full bg-primary text-[10px] font-mono font-bold text-primary-foreground flex items-center justify-center">
+                <span className="size-5 rounded-full bg-primary text-[10px] font-bold text-primary-foreground flex items-center justify-center">
                   {requests.length}
                 </span>
               </h3>
@@ -925,7 +927,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
                         <h5 className="font-display font-bold text-foreground group-hover:text-primary truncate">
                           {req.display_name}
                         </h5>
-                        <span className="font-mono text-[11px] text-muted-foreground truncate block">
+                        <span className="text-[11px] text-muted-foreground truncate block">
                           @{req.username}
                         </span>
                       </div>
@@ -963,18 +965,18 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
               <div className="flex items-center gap-2">
                 <Link
                   to="/messages"
-                  className="font-mono text-[11px] font-semibold uppercase text-primary hover:underline"
+                  className="text-[11px] font-semibold uppercase text-primary hover:underline"
                 >
                   Messages →
                 </Link>
-                <span className="rounded-md border border-border bg-secondary/50 px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+                <span className="rounded-md border border-border bg-secondary/50 px-2 py-0.5 text-[11px] text-muted-foreground">
                   {friends.length} Friends
                 </span>
               </div>
             </div>
 
             {socialError && (
-              <div className="flex items-center justify-between rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 font-mono text-[11px] text-destructive">
+              <div className="flex items-center justify-between rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-[11px] text-destructive">
                 <span>{socialError}</span>
                 <button
                   type="button"
@@ -995,7 +997,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
                 <p className="font-display text-xs font-bold uppercase text-foreground">
                   No Friends Connected
                 </p>
-                <p className="font-mono text-[11px] text-muted-foreground">
+                <p className="text-[11px] text-muted-foreground">
                   Search riders above to add companions to your crew!
                 </p>
               </div>
@@ -1033,13 +1035,13 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
                         <h4 className="font-display text-xs font-bold text-foreground group-hover:text-primary transition-colors truncate">
                           {friend.display_name}
                         </h4>
-                        <span className="font-mono text-[11px] text-muted-foreground truncate block">
+                        <span className="text-[11px] text-muted-foreground truncate block">
                           @{friend.username} {friend.city ? `· ${friend.city}` : ""}
                         </span>
                       </div>
                     </div>
 
-                    <span className="font-mono text-[10px] text-muted-foreground shrink-0 pl-2">
+                    <span className="text-[10px] text-muted-foreground shrink-0 pl-2">
                       Connected
                     </span>
                   </Link>
@@ -1104,19 +1106,61 @@ function securityPillarIcon(key: SecurityPillarCopy["key"]) {
 function MarketingLandingPage() {
   const { locale } = useI18n();
   const copy = LANDING_COPY[locale] ?? LANDING_COPY.en;
+  const [storeLinks, setStoreLinks] = useState<PublicStoreLinks>({
+    googlePlayUrl: "",
+    appStoreUrl: "",
+  });
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [slideVisible, setSlideVisible] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    void fetchPublicStoreLinks().then((links) => {
+      if (active) setStoreLinks(links);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let fadeTimer: ReturnType<typeof setTimeout> | undefined;
+    const interval = setInterval(() => {
+      setSlideVisible(false);
+      fadeTimer = setTimeout(() => {
+        setSlideIdx((prev) => (prev + 1) % copy.heroSlides.length);
+        setSlideVisible(true);
+      }, 220);
+    }, 4000);
+    return () => {
+      clearInterval(interval);
+      if (fadeTimer) clearTimeout(fadeTimer);
+    };
+  }, [copy.heroSlides.length]);
+
+  const handleSelectSlide = (nextIdx: number) => {
+    if (nextIdx === slideIdx) return;
+    setSlideVisible(false);
+    setTimeout(() => {
+      setSlideIdx(nextIdx);
+      setSlideVisible(true);
+    }, 180);
+  };
+
+  const activeSlide = copy.heroSlides[slideIdx] ?? copy.heroSlides[0];
 
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
 
-      {/* Hero — full-bleed responsive identity with subtle vignette */}
-      <section className="relative flex min-h-screen flex-col overflow-hidden bg-background">
+      {/* Hero — full-bleed responsive identity with REVV wordmark, friendly tagline & store buttons */}
+      <section className="relative flex min-h-[82vh] flex-col items-center justify-center overflow-hidden bg-background">
         <img
           src={heroRiders}
           alt="A crew of sport motorcycle riders on the road"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        {/* Balanced theme-aware vignette & gradient overlay: bg-background/15 in light mode, bg-background/30 in dark mode */}
+        {/* Balanced theme-aware vignette & gradient overlay */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-background/15 dark:bg-background/30"
@@ -1127,47 +1171,141 @@ function MarketingLandingPage() {
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/95 via-background/50 to-background/25"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/35 to-background/20"
         />
 
-        <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-4 pb-14 pt-24 sm:px-6 sm:pb-16 sm:pt-28">
-          {/* Top-right compact pulsing Open Beta chip */}
-          <div className="flex w-full justify-end">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/45 bg-background/85 px-3 py-1 backdrop-blur-md shadow-[0_0_18px_rgba(239,68,68,0.22)] animate-pulse">
-              <span className="relative flex size-2 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-primary" />
-              </span>
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
-                {copy.heroBadgeLabel}
-              </span>
-              <span className="text-[10px] text-border">|</span>
-              <span className="font-mono text-[10px] tracking-wide text-muted-foreground">
-                {copy.heroBadgeSub}
-              </span>
-            </div>
-          </div>
+        <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center px-4 pb-16 pt-28 text-center sm:px-6 sm:pt-32">
+          <Wordmark className="text-[clamp(3.75rem,15vw,10.5rem)] leading-none" />
+          <p className="eyebrow mt-3 text-[11px] tracking-[0.22em] text-foreground/90 sm:text-xs">
+            {copy.heroEyebrow}
+          </p>
 
-          <div className="flex flex-col items-center pt-[8vh] text-center sm:pt-[10vh]">
-            <Wordmark className="text-[clamp(3.75rem,15vw,10.5rem)] leading-none" />
-            <p className="eyebrow mt-3 text-[11px] tracking-[0.22em] text-foreground/85 sm:text-xs">
-              {copy.heroEyebrow}
-            </p>
-          </div>
+          {/* Store Buttons (configured via Admin Console -> General Settings; shows Coming soon when empty) */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            {storeLinks.googlePlayUrl ? (
+              <a
+                href={storeLinks.googlePlayUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-xl border border-border/80 bg-card/90 px-5 py-3 text-left text-foreground shadow-lg backdrop-blur-md transition hover:border-primary/60 hover:bg-card"
+              >
+                <Play className="size-5 fill-primary text-primary shrink-0" />
+                <div className="leading-tight">
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    {copy.storeButtons.googlePlaySub}
+                  </span>
+                  <span className="block font-display text-sm font-extrabold">
+                    {copy.storeButtons.googlePlayTitle}
+                  </span>
+                </div>
+              </a>
+            ) : (
+              <div
+                aria-disabled="true"
+                className="inline-flex items-center gap-3 rounded-xl border border-border/70 bg-card/80 px-5 py-3 text-left text-foreground/85 shadow-md backdrop-blur-md"
+              >
+                <Play className="size-5 text-muted-foreground shrink-0" />
+                <div className="leading-tight">
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    {copy.storeButtons.googlePlaySub} {copy.storeButtons.googlePlayTitle}
+                  </span>
+                  <span className="block font-display text-xs font-bold uppercase tracking-wider text-primary">
+                    {copy.storeButtons.comingSoon}
+                  </span>
+                </div>
+              </div>
+            )}
 
-          <div className="mt-12 max-w-2xl sm:mt-16">
-            <div className="flex gap-2" aria-hidden>
-              <span className="h-1 flex-1 rounded-full bg-primary" />
-              <span className="h-1 flex-1 rounded-full bg-border" />
-              <span className="h-1 flex-1 rounded-full bg-border" />
+            {storeLinks.appStoreUrl ? (
+              <a
+                href={storeLinks.appStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-xl border border-border/80 bg-card/90 px-5 py-3 text-left text-foreground shadow-lg backdrop-blur-md transition hover:border-primary/60 hover:bg-card"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-5 fill-current text-foreground shrink-0"
+                  aria-hidden="true"
+                >
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.82 1.14-1.97 1.01-3.11-.98.04-2.17.65-2.87 1.47-.62.72-1.17 1.89-1.02 3.01 1.1.08 2.2-.55 2.88-1.37z" />
+                </svg>
+                <div className="leading-tight">
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    {copy.storeButtons.appStoreSub}
+                  </span>
+                  <span className="block font-display text-sm font-extrabold">
+                    {copy.storeButtons.appStoreTitle}
+                  </span>
+                </div>
+              </a>
+            ) : (
+              <div
+                aria-disabled="true"
+                className="inline-flex items-center gap-3 rounded-xl border border-border/70 bg-card/80 px-5 py-3 text-left text-foreground/85 shadow-md backdrop-blur-md"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-5 fill-current text-muted-foreground shrink-0"
+                  aria-hidden="true"
+                >
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.82 1.14-1.97 1.01-3.11-.98.04-2.17.65-2.87 1.47-.62.72-1.17 1.89-1.02 3.01 1.1.08 2.2-.55 2.88-1.37z" />
+                </svg>
+                <div className="leading-tight">
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    {copy.storeButtons.appStoreSub} {copy.storeButtons.appStoreTitle}
+                  </span>
+                  <span className="block font-display text-xs font-bold uppercase tracking-wider text-primary">
+                    {copy.storeButtons.comingSoon}
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Story Progress Bar (01/03 -> 02/03 -> 03/03 auto-advancing every 4s with fade) */}
+      <section className="border-t border-border bg-background py-14 sm:py-20">
+        <div className="mx-auto w-full max-w-6xl px-6">
+          <div className="max-w-2xl">
+            <div className="flex gap-2" role="tablist" aria-label="Story highlights">
+              {copy.heroSlides.map((slide, idx) => {
+                const active = idx === slideIdx;
+                return (
+                  <button
+                    key={slide.step}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={slide.step}
+                    onClick={() => handleSelectSlide(idx)}
+                    className="group flex-1 py-2 text-left focus:outline-none"
+                  >
+                    <span
+                      className={`block h-1.5 w-full rounded-full transition-colors duration-300 ${
+                        active ? "bg-primary" : "bg-border group-hover:bg-primary/40"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
-            <p className="eyebrow mt-5 text-primary">{copy.heroStep}</p>
-            <h1 className="display-heading mt-3 text-[clamp(2.1rem,6vw,4.5rem)] sm:mt-4">
-              {copy.heroTitle}
-            </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-foreground/85 sm:mt-5 sm:text-lg">
-              {copy.heroSubtitle}
-            </p>
+
+            <div
+              className={`transition-opacity duration-300 ${
+                slideVisible ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <p className="eyebrow mt-4 text-primary">{activeSlide.step}</p>
+              <h1 className="display-heading mt-3 text-[clamp(2.1rem,5.5vw,4.2rem)] sm:mt-4">
+                {activeSlide.title}
+              </h1>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg">
+                {activeSlide.subtitle}
+              </p>
+            </div>
+
             <div className="mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-4">
               <Link to="/login" className="btn-primary">
                 {copy.heroCtaPrimary}
@@ -1187,7 +1325,7 @@ function MarketingLandingPage() {
           {copy.pillars.map((pillar) => (
             <div key={pillar.number} className="flex flex-col justify-between p-9 md:p-12">
               <div>
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary">
+                <span className="text-xs font-bold uppercase tracking-widest text-primary">
                   {pillar.number}
                 </span>
                 <h3 className="display-heading mt-6 text-2xl font-bold uppercase text-foreground">
@@ -1229,7 +1367,7 @@ function MarketingLandingPage() {
                     <span className="flex size-10 items-center justify-center rounded-xl bg-primary/12 text-primary">
                       <Icon className="size-5" />
                     </span>
-                    <span className="rounded-full border border-border bg-secondary/70 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    <span className="rounded-full border border-border bg-secondary/70 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                       {cap.badge}
                     </span>
                   </div>
@@ -1250,7 +1388,7 @@ function MarketingLandingPage() {
       <section className="relative overflow-hidden border-t border-border bg-card">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-2">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-mono font-bold uppercase tracking-wider text-primary">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
               <Wrench className="size-3.5" />
               {copy.garageTag}
             </div>
@@ -1293,7 +1431,7 @@ function MarketingLandingPage() {
             <JakartaRouteLiveMap />
           </div>
           <div className="order-1 lg:order-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-mono font-bold uppercase tracking-wider text-primary">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
               <Navigation className="size-3.5" />
               {copy.navTag}
             </div>
@@ -1320,7 +1458,7 @@ function MarketingLandingPage() {
         <div className="relative mx-auto w-full max-w-6xl px-6 py-24">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-emerald-500">
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-500">
                 <ShieldCheck className="size-3.5" />
                 {copy.securityEyebrow}
               </div>
@@ -1341,7 +1479,7 @@ function MarketingLandingPage() {
             {copy.securityBadges.map((badge) => (
               <span
                 key={badge}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3.5 py-1.5 text-xs font-semibold text-foreground"
               >
                 <CheckCircle2 className="size-3.5 text-emerald-500" />
                 {badge}
@@ -1361,7 +1499,7 @@ function MarketingLandingPage() {
                     <span className="flex size-9 items-center justify-center rounded-xl bg-emerald-500/12 text-emerald-500">
                       <Icon className="size-4" />
                     </span>
-                    <span className="rounded-full border border-border bg-secondary/70 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    <span className="rounded-full border border-border bg-secondary/70 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                       {pillar.badge}
                     </span>
                   </div>

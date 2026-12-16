@@ -137,7 +137,7 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
       </div>
 
       {error && (
-        <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 font-mono text-xs text-destructive">
+        <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
           {error}
         </div>
       )}
@@ -157,7 +157,7 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-bold text-foreground">{p.title}</span>
-                <span className="rounded-full bg-secondary px-2 py-0.5 font-mono text-[10px] font-bold">
+                <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold">
                   {p.status}
                 </span>
                 {p.is_boosted && (
@@ -171,7 +171,7 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
                 <p className="text-xs text-foreground/85">{p.subtitle}</p>
               )}
               <p className="line-clamp-2 text-xs text-muted-foreground">{p.description}</p>
-              <div className="flex flex-wrap gap-2 pt-1 font-mono text-[10px] text-muted-foreground">
+              <div className="flex flex-wrap gap-2 pt-1 text-[10px] text-muted-foreground">
                 <span>Partner: {p.partner_name}</span>
                 <span>• Scope: {p.geo_scope} ({p.city || p.country_code || "Global"})</span>
                 <span>• Expires: {new Date(p.expires_at).toLocaleDateString()}</span>
@@ -273,7 +273,7 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
                       if (editNormalPrice) setEditNormalPrice(formatNumericPrice(editNormalPrice, next));
                       if (editMemberPrice) setEditMemberPrice(formatNumericPrice(editMemberPrice, next));
                     }}
-                    className="rounded-lg border border-border bg-secondary/40 px-2.5 py-1.5 font-mono text-xs text-foreground"
+                    className="rounded-lg border border-border bg-secondary/40 px-2.5 py-1.5 text-xs text-foreground"
                   >
                     {CURRENCY_OPTIONS.map((o) => (
                       <option key={o.value} value={o.value}>
@@ -285,13 +285,13 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
                     value={editNormalPrice}
                     onChange={(e) => setEditNormalPrice(formatNumericPrice(e.target.value, editCurrency))}
                     placeholder="Normal price"
-                    className="rounded-lg border border-border bg-secondary/40 px-3 py-1.5 font-mono text-xs text-foreground"
+                    className="rounded-lg border border-border bg-secondary/40 px-3 py-1.5 text-xs text-foreground"
                   />
                   <input
                     value={editMemberPrice}
                     onChange={(e) => setEditMemberPrice(formatNumericPrice(e.target.value, editCurrency))}
                     placeholder="Member perk price"
-                    className="rounded-lg border border-border bg-secondary/40 px-3 py-1.5 font-mono text-xs text-foreground"
+                    className="rounded-lg border border-border bg-secondary/40 px-3 py-1.5 text-xs text-foreground"
                   />
                   <input
                     type="number"
@@ -299,11 +299,11 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
                     value={editQuota}
                     onChange={(e) => setEditQuota(e.target.value)}
                     placeholder="Max quota"
-                    className="rounded-lg border border-border bg-secondary/40 px-3 py-1.5 font-mono text-xs text-foreground"
+                    className="rounded-lg border border-border bg-secondary/40 px-3 py-1.5 text-xs text-foreground"
                   />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] text-muted-foreground">
+                  <span className="text-[10px] text-muted-foreground">
                     Preview: {toSubmittedPriceLabel(editNormalPrice, editCurrency) ?? "-"} →{" "}
                     <b className="text-emerald-400">
                       {toSubmittedPriceLabel(editMemberPrice, editCurrency) ?? "-"}

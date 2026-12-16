@@ -305,7 +305,7 @@ export function RichTextEditor({
           type="button"
           onClick={toggleSourceMode}
           className={[
-            "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors",
+            "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors",
             sourceMode
               ? "border-primary bg-primary text-primary-foreground"
               : "border-border bg-card text-muted-foreground hover:text-foreground",
@@ -385,7 +385,7 @@ export function RichTextEditor({
           onChange={(e) => onChange(e.target.value)}
           onBlur={() => onChange(sanitizeRichHtml(value || ""))}
           placeholder={placeholder}
-          className={`w-full resize-y bg-card p-5 font-mono text-xs leading-relaxed text-foreground outline-none ${minHeightClass}`}
+          className={`w-full resize-y bg-card p-5 text-xs leading-relaxed text-foreground outline-none ${minHeightClass}`}
         />
       ) : (
         <div

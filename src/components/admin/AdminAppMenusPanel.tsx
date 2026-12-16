@@ -295,7 +295,7 @@ export function AdminAppMenusPanel({ onNotice }: { onNotice?: (msg: string) => v
               <div className="min-w-0 flex-1 space-y-0.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-sm font-bold text-foreground">{m.name}</span>
-                  <span className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                  <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px] text-muted-foreground">
                     {m.code}
                   </span>
                   {m.default_pinned && (
@@ -317,7 +317,7 @@ export function AdminAppMenusPanel({ onNotice }: { onNotice?: (msg: string) => v
                 {m.description && (
                   <p className="truncate text-xs text-muted-foreground">{m.description}</p>
                 )}
-                <p className="font-mono text-[10px] text-muted-foreground">
+                <p className="text-[10px] text-muted-foreground">
                   route: {m.route_key} • icon: {m.icon_key} • order: {m.default_sort_order}
                 </p>
               </div>

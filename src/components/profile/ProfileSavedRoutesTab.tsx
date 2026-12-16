@@ -135,7 +135,7 @@ export function ProfileSavedRoutesTab({
                 <h3 className="font-display text-sm font-bold text-foreground truncate">
                   {route.name}
                 </h3>
-                <p className="text-[11px] font-mono text-muted-foreground">
+                <p className="text-[11px] text-muted-foreground">
                   {formatRelativeTime(route.created_at)}
                 </p>
               </div>
@@ -151,7 +151,7 @@ export function ProfileSavedRoutesTab({
                         e.target.value as "public" | "friends" | "private",
                       )
                     }
-                    className="min-h-[36px] rounded-full border border-border bg-secondary/40 px-2.5 py-1 text-[11px] font-mono text-foreground"
+                    className="min-h-[36px] rounded-full border border-border bg-secondary/40 px-2.5 py-1 text-[11px] text-foreground"
                   >
                     <option value="public">Public</option>
                     <option value="friends">Friends</option>
@@ -168,7 +168,7 @@ export function ProfileSavedRoutesTab({
                   </button>
                 </div>
               ) : (
-                <span className="rounded-full border border-border px-2.5 py-0.5 text-[10px] font-mono uppercase text-muted-foreground">
+                <span className="rounded-full border border-border px-2.5 py-0.5 text-[10px] uppercase text-muted-foreground">
                   {route.visibility ?? "public"}
                 </span>
               )}
@@ -178,7 +178,7 @@ export function ProfileSavedRoutesTab({
               <p className="text-xs text-muted-foreground line-clamp-2">{route.description}</p>
             )}
 
-            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
               {(route.origin_name || route.destination_name) && (
                 <span className="inline-flex items-center gap-1 truncate max-w-full">
                   <MapPin className="size-3 text-primary shrink-0" />

@@ -41,7 +41,7 @@ export function ClubMembersPopupModal({
             <Users className="size-5 text-primary" />
             <div>
               <h3 className="font-display text-lg font-black">{t("clubCap.rosterTitle")}</h3>
-              <p className="font-mono text-xs text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {t("clubCap.membersCount", { count, limit: memberLimit.toLocaleString() })}
                 {community.boost_count
                   ? ` · ${t("clubCap.boostsSuffix", { count: community.boost_count })}`
@@ -61,7 +61,7 @@ export function ClubMembersPopupModal({
 
         {!community.is_official && (
           <div className="space-y-2.5 border-b border-border/70 bg-secondary/30 px-5 py-3.5">
-            <div className="flex items-center justify-between font-mono text-xs">
+            <div className="flex items-center justify-between text-xs">
               <span className={nearCapacity ? "font-bold text-warning" : "text-muted-foreground"}>
                 {count >= memberLimit
                   ? t("clubCap.fullSoftFreeze")
@@ -120,7 +120,7 @@ export function ClubMembersPopupModal({
                       <span className="truncate">{m.display_name}</span>
                       {m.is_verified_profile && <VerifiedCheckBadge size={14} />}
                     </div>
-                    <div className="truncate font-mono text-xs text-muted-foreground">
+                    <div className="truncate text-xs text-muted-foreground">
                       @{m.username}
                     </div>
                   </div>

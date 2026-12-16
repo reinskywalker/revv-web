@@ -660,7 +660,7 @@ function AdminPage() {
                   onClick={async () => {
                     setAdminBroadcasts(await fetchAdminBroadcasts().catch(() => []));
                   }}
-                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-secondary/50 px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground transition hover:text-foreground"
+                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-secondary/50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground transition hover:text-foreground"
                 >
                   <RefreshCw className="size-3.5" />
                   Refresh Logs
@@ -676,7 +676,7 @@ function AdminPage() {
                   </h4>
 
                   <div className="space-y-2">
-                    <label className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Target Audience
                     </label>
                     <div className="grid grid-cols-2 gap-2">
@@ -687,7 +687,7 @@ function AdminPage() {
                           setBroadcastTargetUserId("");
                         }}
                         className={cn(
-                          "flex items-center justify-center gap-2 rounded-lg border p-2.5 font-mono text-xs font-semibold uppercase tracking-wider transition-colors",
+                          "flex items-center justify-center gap-2 rounded-lg border p-2.5 text-xs font-semibold uppercase tracking-wider transition-colors",
                           broadcastTargetType === "all"
                             ? "border-primary bg-primary/20 text-primary"
                             : "border-border bg-secondary/30 text-muted-foreground hover:text-foreground",
@@ -705,7 +705,7 @@ function AdminPage() {
                           }
                         }}
                         className={cn(
-                          "flex items-center justify-center gap-2 rounded-lg border p-2.5 font-mono text-xs font-semibold uppercase tracking-wider transition-colors",
+                          "flex items-center justify-center gap-2 rounded-lg border p-2.5 text-xs font-semibold uppercase tracking-wider transition-colors",
                           broadcastTargetType === "user"
                             ? "border-primary bg-primary/20 text-primary"
                             : "border-border bg-secondary/30 text-muted-foreground hover:text-foreground",
@@ -719,7 +719,7 @@ function AdminPage() {
 
                   {broadcastTargetType === "user" && (
                     <div className="space-y-2">
-                      <label className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                         Select Target Rider
                       </label>
                       <select
@@ -738,7 +738,7 @@ function AdminPage() {
                   )}
 
                   <div className="space-y-2">
-                    <label className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Notification Title
                     </label>
                     <input
@@ -752,7 +752,7 @@ function AdminPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Message Body
                     </label>
                     <textarea
@@ -769,7 +769,7 @@ function AdminPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
                       <span>In-App Deep Link / Target Route</span>
                       <span className="text-xs text-primary font-bold uppercase tracking-wider">
                         Predefined Only
@@ -778,7 +778,7 @@ function AdminPage() {
                     <select
                       value={broadcastDeepLink}
                       onChange={(e) => setBroadcastDeepLink(e.target.value)}
-                      className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2.5 font-mono text-xs text-foreground focus:border-primary focus:outline-none"
+                      className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2.5 text-xs text-foreground focus:border-primary focus:outline-none"
                     >
                       <optgroup label="Core Navigation Screens">
                         <option value="notifications">
@@ -867,7 +867,7 @@ function AdminPage() {
                         setBroadcastIsSending(false);
                       }
                     }}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-primary bg-primary px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-primary-foreground shadow transition hover:bg-primary/90 disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-primary bg-primary px-4 py-3 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow transition hover:bg-primary/90 disabled:opacity-50"
                   >
                     {broadcastIsSending ? (
                       <>
@@ -997,7 +997,7 @@ function AdminPage() {
                   {/* Mode Toggle Checkbox */}
                   <div className="flex items-center justify-between rounded-xl border border-border/80 bg-secondary/30 p-4">
                     <div>
-                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-foreground block">
+                      <span className="text-xs font-bold uppercase tracking-wider text-foreground block">
                         Enable Maintenance Mode
                       </span>
                       <span className="text-sm text-foreground/75">
@@ -1017,7 +1017,7 @@ function AdminPage() {
 
                   {/* Title Field */}
                   <div className="space-y-1.5">
-                    <label className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
                       Screen Title
                     </label>
                     <input
@@ -1031,7 +1031,7 @@ function AdminPage() {
 
                   {/* Message Field */}
                   <div className="space-y-1.5">
-                    <label className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
                       Announcement / User Message
                     </label>
                     <textarea
@@ -1045,7 +1045,7 @@ function AdminPage() {
 
                   {/* Icon Selector */}
                   <div className="space-y-2">
-                    <label className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
                       Visual Icon Theme
                     </label>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -1063,7 +1063,7 @@ function AdminPage() {
                           type="button"
                           onClick={() => setStatusIcon(val)}
                           className={cn(
-                            "flex items-center gap-2 rounded-lg border p-2.5 text-xs font-mono transition-all",
+                            "flex items-center gap-2 rounded-lg border p-2.5 text-xs transition-all",
                             statusIcon === val
                               ? "border-primary bg-primary/20 text-primary font-bold shadow-sm"
                               : "border-border/60 bg-secondary/20 text-muted-foreground hover:bg-secondary/40 hover:text-foreground",
@@ -1083,7 +1083,7 @@ function AdminPage() {
                         type="button"
                         disabled={isSavingStatus}
                         onClick={() => void handleSaveSystemStatus(false)}
-                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-black shadow-lg shadow-amber-500/20 transition-all hover:bg-amber-400 active:scale-[0.99] disabled:opacity-60"
+                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-3 text-xs font-bold uppercase tracking-wider text-black shadow-lg shadow-amber-500/20 transition-all hover:bg-amber-400 active:scale-[0.99] disabled:opacity-60"
                       >
                         {isSavingStatus ? (
                           <Loader2 className="size-4 animate-spin" />
@@ -1564,11 +1564,11 @@ function NewsCmsTab({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label
                 htmlFor="news-custom-slug"
-                className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
+                className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
               >
                 URL Slug (optional — auto-trimmed at 72 chars)
               </label>
-              <span className="truncate font-mono text-[11px] text-primary/90">
+              <span className="truncate text-[11px] text-primary/90">
                 {(() => {
                   const now = new Date().toISOString().slice(0, 10).split("-");
                   const previewSlug =
@@ -1587,7 +1587,7 @@ function NewsCmsTab({
               value={customSlug}
               onChange={(e) => setCustomSlug(e.target.value)}
               placeholder="e.g. riders-can-test-drive-the-latest-motorcycles-at-imos-2026"
-              className="mt-1.5 w-full rounded-lg border border-border/60 bg-background/60 px-3 py-1.5 font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground/50 focus:border-primary"
+              className="mt-1.5 w-full rounded-lg border border-border/60 bg-background/60 px-3 py-1.5 text-xs text-foreground outline-none placeholder:text-muted-foreground/50 focus:border-primary"
             />
           </div>
 
@@ -1735,7 +1735,7 @@ function SupportInboxTab({ onNotice }: { onNotice: (msg: string | null) => void 
                 setPage(1);
               }}
               className={cn(
-                "rounded-lg px-3.5 py-1.5 font-mono text-xs font-bold uppercase transition-colors",
+                "rounded-lg px-3.5 py-1.5 text-xs font-bold uppercase transition-colors",
                 statusFilter === st
                   ? "bg-primary text-primary-foreground"
                   : "border border-border bg-secondary/40 text-muted-foreground hover:border-primary hover:text-foreground",
@@ -1771,14 +1771,14 @@ function SupportInboxTab({ onNotice }: { onNotice: (msg: string | null) => void 
             <div key={t.id} className="hud-card space-y-4 p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded bg-primary/15 px-2.5 py-1 font-mono text-xs font-bold text-primary">
+                  <span className="rounded bg-primary/15 px-2.5 py-1 text-xs font-bold text-primary">
                     {t.reference_code}
                   </span>
-                  <span className="rounded bg-secondary px-2.5 py-1 font-mono text-xs font-semibold uppercase text-foreground">
+                  <span className="rounded bg-secondary px-2.5 py-1 text-xs font-semibold uppercase text-foreground">
                     {t.status}
                   </span>
                 </div>
-                <span className="font-mono text-xs text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   {new Date(t.created_at).toLocaleString()}
                 </span>
               </div>
@@ -1916,7 +1916,7 @@ function SupportInboxTab({ onNotice }: { onNotice: (msg: string | null) => void 
               >
                 Previous
               </button>
-              <span className="font-mono text-xs text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 Page {page} / {totalPages}
               </span>
               <button
@@ -2056,7 +2056,7 @@ function LegalCmsTab({ onNotice }: { onNotice: (msg: string | null) => void }) {
                 onNotice(null);
               }}
               className={cn(
-                "rounded-lg px-3.5 py-2 font-mono text-xs font-bold uppercase transition-colors",
+                "rounded-lg px-3.5 py-2 text-xs font-bold uppercase transition-colors",
                 slug === doc.slug
                   ? "bg-primary text-primary-foreground"
                   : "border border-border bg-secondary/40 text-muted-foreground hover:border-primary hover:text-foreground",
@@ -2068,7 +2068,7 @@ function LegalCmsTab({ onNotice }: { onNotice: (msg: string | null) => void }) {
           <button
             type="button"
             onClick={() => setAddingSlug((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-lg border border-dashed border-border px-3 py-2 font-mono text-xs font-semibold text-foreground hover:border-primary"
+            className="inline-flex items-center gap-1 rounded-lg border border-dashed border-border px-3 py-2 text-xs font-semibold text-foreground hover:border-primary"
           >
             <FilePlus2 className="size-3.5 text-primary" />
             Add Document
@@ -2105,7 +2105,7 @@ function LegalCmsTab({ onNotice }: { onNotice: (msg: string | null) => void }) {
 
         <Link
           to="/privacy"
-          className="font-mono text-xs font-semibold text-primary hover:underline"
+          className="text-xs font-semibold text-primary hover:underline"
         >
           View Public /privacy →
         </Link>
@@ -2113,7 +2113,7 @@ function LegalCmsTab({ onNotice }: { onNotice: (msg: string | null) => void }) {
 
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="sm:col-span-2">
-          <label className="mb-1 block font-mono text-xs font-semibold uppercase text-muted-foreground">
+          <label className="mb-1 block text-xs font-semibold uppercase text-muted-foreground">
             Document Title *
           </label>
           <input
@@ -2125,7 +2125,7 @@ function LegalCmsTab({ onNotice }: { onNotice: (msg: string | null) => void }) {
           />
         </div>
         <div>
-          <label className="mb-1 block font-mono text-xs font-semibold uppercase text-muted-foreground">
+          <label className="mb-1 block text-xs font-semibold uppercase text-muted-foreground">
             Version
           </label>
           <input
@@ -2136,7 +2136,7 @@ function LegalCmsTab({ onNotice }: { onNotice: (msg: string | null) => void }) {
           />
         </div>
         <div className="sm:col-span-2">
-          <label className="mb-1 block font-mono text-xs font-semibold uppercase text-muted-foreground">
+          <label className="mb-1 block text-xs font-semibold uppercase text-muted-foreground">
             Jurisdictions (GDPR / CCPA / Global)
           </label>
           <input
@@ -2147,7 +2147,7 @@ function LegalCmsTab({ onNotice }: { onNotice: (msg: string | null) => void }) {
           />
         </div>
         <label className="flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-border bg-secondary/30 px-3 py-2">
-          <span className="font-mono text-xs font-semibold uppercase text-foreground">
+          <span className="text-xs font-semibold uppercase text-foreground">
             Published
           </span>
           <input
@@ -2160,7 +2160,7 @@ function LegalCmsTab({ onNotice }: { onNotice: (msg: string | null) => void }) {
       </div>
 
       <div>
-        <label className="mb-1 block font-mono text-xs font-semibold uppercase text-muted-foreground">
+        <label className="mb-1 block text-xs font-semibold uppercase text-muted-foreground">
           Policy HTML Content (WYSIWYG) *
         </label>
         <RichTextEditor value={contentHtml} onChange={setContentHtml} />

@@ -348,14 +348,14 @@ function GaragePage() {
                 <Plus className="size-4 text-primary" />
                 Add Machine
               </h2>
-              <span className="font-mono text-[10px] uppercase text-muted-foreground">
+              <span className="text-[10px] uppercase text-muted-foreground">
                 Fleet Intake
               </span>
             </div>
 
             <div className="space-y-3">
               <div>
-                <label className="font-mono text-xs uppercase text-muted-foreground block mb-1">
+                <label className="text-xs uppercase text-muted-foreground block mb-1">
                   1. Select Brand (Catalog or Custom)
                 </label>
                 <select
@@ -376,7 +376,7 @@ function GaragePage() {
 
               {selectedBrandId && selectedBrandId !== "manual" && (
                 <div>
-                  <label className="font-mono text-xs uppercase text-muted-foreground block mb-1">
+                  <label className="text-xs uppercase text-muted-foreground block mb-1">
                     2. Select Model {loadingModels ? "(Loading…)" : ""}
                   </label>
                   <select
@@ -408,7 +408,7 @@ function GaragePage() {
             {(!selectedMasterBikeId || selectedBrandId === "manual") && (
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="font-mono text-xs uppercase text-muted-foreground block mb-1">
+                  <label className="text-xs uppercase text-muted-foreground block mb-1">
                     Brand *
                   </label>
                   <input
@@ -421,7 +421,7 @@ function GaragePage() {
                   />
                 </div>
                 <div>
-                  <label className="font-mono text-xs uppercase text-muted-foreground block mb-1">
+                  <label className="text-xs uppercase text-muted-foreground block mb-1">
                     Series / Model *
                   </label>
                   <input
@@ -438,7 +438,7 @@ function GaragePage() {
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="font-mono text-xs uppercase text-muted-foreground block mb-1">
+                <label className="text-xs uppercase text-muted-foreground block mb-1">
                   Machine Nickname
                 </label>
                 <input
@@ -450,7 +450,7 @@ function GaragePage() {
                 />
               </div>
               <div>
-                <label className="font-mono text-xs uppercase text-muted-foreground block mb-1">
+                <label className="text-xs uppercase text-muted-foreground block mb-1">
                   Model Year
                 </label>
                 <select
@@ -469,7 +469,7 @@ function GaragePage() {
                 </select>
               </div>
               <div>
-                <label className="font-mono text-xs uppercase text-muted-foreground block mb-1">
+                <label className="text-xs uppercase text-muted-foreground block mb-1">
                   Odometer (km)
                 </label>
                 <input
@@ -478,11 +478,11 @@ function GaragePage() {
                   value={bikeMileage}
                   onChange={(e) => setBikeMileage(formatThousandsDot(e.target.value))}
                   placeholder="3.000"
-                  className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm font-mono text-foreground focus:border-primary focus:outline-none"
+                  className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
                 />
               </div>
               <div>
-                <label className="font-mono text-xs uppercase text-muted-foreground block mb-1">
+                <label className="text-xs uppercase text-muted-foreground block mb-1">
                   Transmission
                 </label>
                 <select
@@ -505,7 +505,7 @@ function GaragePage() {
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label className="font-mono text-xs uppercase text-muted-foreground block mb-1">
+                <label className="text-xs uppercase text-muted-foreground block mb-1">
                   Category
                 </label>
                 <select
@@ -536,7 +536,7 @@ function GaragePage() {
             </div>
 
             <div>
-              <label className="font-mono text-xs uppercase text-muted-foreground block mb-1">
+              <label className="text-xs uppercase text-muted-foreground block mb-1">
                 Plate Number (Optional)
               </label>
               <input
@@ -637,17 +637,17 @@ function GaragePage() {
                       )}
                       <div className="space-y-2">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
                             {bike.brand_name || "Motorcycle"} · {bike.category}
                           </span>
                           {isPrimary && (
-                            <span className="inline-flex items-center gap-1 rounded bg-primary/20 px-2 py-0.5 font-mono text-[10px] font-black uppercase text-primary">
+                            <span className="inline-flex items-center gap-1 rounded bg-primary/20 px-2 py-0.5 text-[10px] font-black uppercase text-primary">
                               <Sparkles className="size-2.5" />
                               Primary Machine
                             </span>
                           )}
                           {bike.plate_number && (
-                            <span className="rounded border border-border/80 bg-secondary/50 px-2 py-0.5 font-mono text-[10px] uppercase text-muted-foreground">
+                            <span className="rounded border border-border/80 bg-secondary/50 px-2 py-0.5 text-[10px] uppercase text-muted-foreground">
                               {bike.plate_number}
                             </span>
                           )}
@@ -657,7 +657,7 @@ function GaragePage() {
                           {displayName}
                         </h3>
 
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                           <span>
                             Model:{" "}
                             <strong className="text-foreground">
@@ -688,7 +688,7 @@ function GaragePage() {
                         <button
                           type="button"
                           onClick={() => handleSetPrimary(bike)}
-                          className="min-h-[40px] rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs uppercase text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                          className="min-h-[40px] rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs uppercase text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
                         >
                           Set Primary
                         </button>
@@ -696,7 +696,7 @@ function GaragePage() {
                       <button
                         type="button"
                         onClick={() => setEditingBike(bike)}
-                        className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-border bg-secondary/50 px-3 py-2 font-mono text-xs font-semibold uppercase text-foreground transition-colors hover:bg-secondary"
+                        className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-border bg-secondary/50 px-3 py-2 text-xs font-semibold uppercase text-foreground transition-colors hover:bg-secondary"
                       >
                         <Pencil className="size-3.5" /> Edit
                       </button>
@@ -707,7 +707,7 @@ function GaragePage() {
                           setPhotoTargetId(bike.id);
                           photoInputRef.current?.click();
                         }}
-                        className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-border bg-secondary/50 px-3 py-2 font-mono text-xs font-semibold uppercase text-foreground transition-colors hover:bg-secondary disabled:opacity-50"
+                        className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-border bg-secondary/50 px-3 py-2 text-xs font-semibold uppercase text-foreground transition-colors hover:bg-secondary disabled:opacity-50"
                       >
                         <Camera className="size-3.5" />
                         {uploadingPhotoId === bike.id ? "Uploading…" : "Photo"}
@@ -715,7 +715,7 @@ function GaragePage() {
                       <button
                         type="button"
                         onClick={() => setOdometerBike(bike)}
-                        className="min-h-[40px] rounded-lg border border-border bg-secondary/50 px-3 py-2 font-mono text-xs font-semibold uppercase text-foreground transition-colors hover:bg-secondary"
+                        className="min-h-[40px] rounded-lg border border-border bg-secondary/50 px-3 py-2 text-xs font-semibold uppercase text-foreground transition-colors hover:bg-secondary"
                       >
                         Update KM
                       </button>
@@ -724,7 +724,7 @@ function GaragePage() {
                         onClick={() =>
                           setExpandedMaintId((prev) => (prev === bike.id ? null : bike.id))
                         }
-                        className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg border px-3 py-2 font-mono text-xs font-semibold uppercase transition-colors ${
+                        className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg border px-3 py-2 text-xs font-semibold uppercase transition-colors ${
                           expandedMaintId === bike.id
                             ? "border-primary bg-primary/15 text-primary"
                             : "border-border bg-secondary/50 text-foreground hover:bg-secondary"
@@ -756,7 +756,7 @@ function GaragePage() {
                   )}
 
                   {/* Telemetry Footer Info */}
-                  <div className="mt-4 border-t border-border/40 pt-3 flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+                  <div className="mt-4 border-t border-border/40 pt-3 flex items-center justify-between text-[11px] text-muted-foreground">
                     <span className="flex items-center gap-1.5">
                       <Wrench className="size-3 text-primary/70" />
                       Status: Active Telemetry Synced

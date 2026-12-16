@@ -783,7 +783,7 @@ export function AdminUsersTablePanel({
                 <div className="rounded-2xl border border-border bg-secondary/30 p-4 space-y-2">
                   <div className="text-xs font-semibold text-muted-foreground">Rider UUID</div>
                   <div className="flex items-center justify-between gap-2">
-                    <code className="truncate font-mono text-xs text-foreground">
+                    <code className="truncate text-xs text-foreground">
                       {editingUser.id}
                     </code>
                     <button
@@ -813,7 +813,7 @@ export function AdminUsersTablePanel({
                   <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-3">
                     <div className="rounded-xl border border-border bg-card p-3">
                       <div className="text-muted-foreground">NoReg</div>
-                      <div className="mt-1 font-mono font-bold text-foreground">
+                      <div className="mt-1 font-bold text-foreground">
                         {userCosmetics?.activity.noreg || editingUser.noreg || "—"}
                       </div>
                     </div>
@@ -835,7 +835,7 @@ export function AdminUsersTablePanel({
                     </div>
                     <div className="rounded-xl border border-border bg-card p-3">
                       <div className="text-muted-foreground">Logins / Sessions</div>
-                      <div className="mt-1 font-mono font-bold text-foreground">
+                      <div className="mt-1 font-bold text-foreground">
                         {userCosmetics?.activity.login_count ?? 0} /{" "}
                         {userCosmetics?.activity.session_count ?? 0}
                       </div>
@@ -853,7 +853,7 @@ export function AdminUsersTablePanel({
                     </div>
                     <div className="rounded-xl border border-border bg-card p-3">
                       <div className="text-muted-foreground">App Build</div>
-                      <div className="mt-1 font-mono font-semibold text-foreground">
+                      <div className="mt-1 font-semibold text-foreground">
                         {userCosmetics?.activity.last_app_version
                           ? `v${userCosmetics.activity.last_app_version}`
                           : "—"}

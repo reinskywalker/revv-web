@@ -286,7 +286,7 @@ export function WysiwygBannerEditor({
       {/* Title & Subtitle Inputs */}
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+          <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
             Banner Title
           </label>
           <input
@@ -299,7 +299,7 @@ export function WysiwygBannerEditor({
           />
         </div>
         <div>
-          <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+          <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
             Subtitle (Optional)
           </label>
           <input
@@ -314,7 +314,7 @@ export function WysiwygBannerEditor({
 
       {/* Font Family Selector */}
       <div>
-        <label className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+        <label className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase text-muted-foreground">
           <Type className="size-3.5 text-primary" />
           Overlay Typography (Synced to Mobile 1:1)
         </label>
@@ -350,7 +350,7 @@ export function WysiwygBannerEditor({
         <div className="grid gap-3 rounded-xl border border-border/80 bg-secondary/20 p-3 sm:grid-cols-2 lg:grid-cols-4">
           {onTextAlignChange && (
             <div>
-              <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[10px] font-semibold uppercase text-muted-foreground">
                 Text Alignment
               </label>
               <div className="grid grid-cols-3 gap-1">
@@ -374,7 +374,7 @@ export function WysiwygBannerEditor({
 
           {onTitleSubtitleGapChange && (
             <div>
-              <div className="mb-1 flex items-center justify-between font-mono text-[10px] font-semibold uppercase text-muted-foreground">
+              <div className="mb-1 flex items-center justify-between text-[10px] font-semibold uppercase text-muted-foreground">
                 <span>Title–Subtitle Gap</span>
                 <span>{titleSubtitleGap}px</span>
               </div>
@@ -392,7 +392,7 @@ export function WysiwygBannerEditor({
 
           {onVignetteModeChange && (
             <div>
-              <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[10px] font-semibold uppercase text-muted-foreground">
                 Vignette Scrim
               </label>
               <div className="grid grid-cols-3 gap-1">
@@ -417,7 +417,7 @@ export function WysiwygBannerEditor({
           <div className="flex flex-col justify-between gap-2">
             {onVignetteIntensityChange && vignetteMode !== "none" && (
               <div>
-                <div className="mb-1 flex items-center justify-between font-mono text-[10px] font-semibold uppercase text-muted-foreground">
+                <div className="mb-1 flex items-center justify-between text-[10px] font-semibold uppercase text-muted-foreground">
                   <span>Intensity</span>
                   <span>{Math.round(clampedIntensity * 100)}%</span>
                 </div>
@@ -450,7 +450,7 @@ export function WysiwygBannerEditor({
       {/* Upload & Interactive Cropper */}
       <div className="rounded-xl border border-border/80 bg-secondary/20 p-3.5">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase text-muted-foreground">
             <Crop className="size-3.5 text-primary" />
             Banner Artwork Upload &amp; Cropper
           </div>
@@ -566,7 +566,7 @@ export function WysiwygBannerEditor({
                   onChange={(e) => setZoom(Number(e.target.value))}
                   className="w-full accent-primary"
                 />
-                <span className="w-10 text-right font-mono text-[10px] text-muted-foreground">
+                <span className="w-10 text-right text-[10px] text-muted-foreground">
                   {zoom.toFixed(1)}x
                 </span>
               </div>
@@ -628,7 +628,7 @@ export function WysiwygBannerEditor({
           <div className="mt-2">
             <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-muted-foreground">
               <span>Live Mobile Preview (WYSIWYG 1:1)</span>
-              <span className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[10px]">
+              <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px]">
                 {modeBadge ?? fontFamily}
               </span>
             </div>

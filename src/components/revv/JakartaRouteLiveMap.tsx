@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Crosshair, Flag, MapPin, Minus, Navigation, Plus } from "lucide-react";
+import { Flag, MapPin, Navigation } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
 interface LatLng {
@@ -8,6 +8,9 @@ interface LatLng {
 }
 
 const TILE_SIZE = 256;
+const MAP_CACHE_NAME = "revv-static-route-map-v1";
+const MAP_CACHE_TS_KEY = "revv_static_route_map_cached_at";
+const ONE_MONTH_MS = 30 * 24 * 60 * 60 * 1000;
 
 const START_POINT = {
   name: "KFC Kemayoran",
@@ -21,34 +24,28 @@ const END_POINT = {
   lng: 106.7975,
 };
 
-/**
- * Accurate Central-to-South Jakarta road corridor:
- * KFC Kemayoran -> Jl. Benyamin Sueb -> Jl. Angkasa -> Jl. Gunung Sahari ->
- * Jl. Medan Merdeka Timur -> Jl. M.H. Thamrin -> Bundaran HI ->
- * Jl. Jend. Sudirman -> Semanggi -> Jl. Asia Afrika -> Senayan City
- */
 const JAKARTA_ROUTE_COORDS: LatLng[] = [
-  { lat: -6.1618, lng: 106.8548 }, // KFC Kemayoran
+  { lat: -6.1618, lng: 106.8548 },
   { lat: -6.1636, lng: 106.8529 },
-  { lat: -6.1665, lng: 106.8505 }, // Jl. Benyamin Sueb
-  { lat: -6.1695, lng: 106.8452 }, // Jl. Angkasa
-  { lat: -6.1704, lng: 106.8396 }, // Jl. Gunung Sahari
-  { lat: -6.1738, lng: 106.8364 }, // Lapangan Banteng
-  { lat: -6.1765, lng: 106.8312 }, // Medan Merdeka Timur / Gambir
-  { lat: -6.1818, lng: 106.8276 }, // Monas South
-  { lat: -6.1869, lng: 106.8235 }, // Jl. M.H. Thamrin
-  { lat: -6.1948, lng: 106.8230 }, // Bundaran HI
-  { lat: -6.2025, lng: 106.8226 }, // Dukuh Atas / Sudirman
-  { lat: -6.2096, lng: 106.8211 }, // Setiabudi
-  { lat: -6.2162, lng: 106.8174 }, // Karet / Bendungan Hilir
-  { lat: -6.2207, lng: 106.8131 }, // Semanggi
-  { lat: -6.2248, lng: 106.8056 }, // Sudirman / FX
-  { lat: -6.2266, lng: 106.8005 }, // Jl. Asia Afrika
-  { lat: -6.2273, lng: 106.7975 }, // Senayan City
+  { lat: -6.1665, lng: 106.8505 },
+  { lat: -6.1695, lng: 106.8452 },
+  { lat: -6.1704, lng: 106.8396 },
+  { lat: -6.1738, lng: 106.8364 },
+  { lat: -6.1765, lng: 106.8312 },
+  { lat: -6.1818, lng: 106.8276 },
+  { lat: -6.1869, lng: 106.8235 },
+  { lat: -6.1948, lng: 106.8230 },
+  { lat: -6.2025, lng: 106.8226 },
+  { lat: -6.2096, lng: 106.8211 },
+  { lat: -6.2162, lng: 106.8174 },
+  { lat: -6.2207, lng: 106.8131 },
+  { lat: -6.2248, lng: 106.8056 },
+  { lat: -6.2266, lng: 106.8005 },
+  { lat: -6.2273, lng: 106.7975 },
 ];
 
-const INITIAL_CENTER: LatLng = { lat: -6.1948, lng: 106.8245 };
-const INITIAL_ZOOM = 12;
+const STATIC_CENTER: LatLng = { lat: -6.1948, lng: 106.8245 };
+const STATIC_ZOOM = 12;
 
 function latLngToWorldPx(lat: number, lng: number, zoom: number): { x: number; y: number } {
   const scale = TILE_SIZE * 2 ** zoom;
@@ -59,45 +56,36 @@ function latLngToWorldPx(lat: number, lng: number, zoom: number): { x: number; y
   return { x, y };
 }
 
-function worldPxToLatLng(x: number, y: number, zoom: number): LatLng {
-  const scale = TILE_SIZE * 2 ** zoom;
-  const lng = (x / scale) * 360 - 180;
-  const n = Math.PI - (2 * Math.PI * y) / scale;
-  const lat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
-  return { lat, lng };
-}
-
 const LABELS = {
   en: {
     start: "Start",
     destination: "Destination",
     eta: "11.4 km · ~24 min",
-    dragHint: "Drag map or zoom · Lightweight dark tiles",
+    subtitle: "Sample city route preview",
   },
   id: {
     start: "Mulai",
     destination: "Tujuan",
     eta: "11,4 km · ~24 mnt",
-    dragHint: "Geser peta atau zoom · Peta gelap hemat daya",
+    subtitle: "Contoh pratinjau rute kota",
   },
   ja: {
     start: "出発",
     destination: "目的地",
     eta: "11.4 km · 約24分",
-    dragHint: "ドラッグ・ズーム可能 · 軽量ダークマップ",
+    subtitle: "ルートプレビュー例",
   },
   de: {
     start: "Start",
     destination: "Ziel",
     eta: "11,4 km · ~24 Min.",
-    dragHint: "Karte ziehen oder zoomen · Energiesparende Dark-Tiles",
+    subtitle: "Beispiel-Routenvorschau",
   },
 } as const;
 
 /**
- * Battery-friendly, zero-WebGL interactive Mercator map showcasing a real
- * Jakarta motorcycle corridor from KFC Kemayoran to Senayan City.
- * Tiles are lazy-loaded only once visible in the viewport.
+ * Static, battery-friendly Mercator route preview (KFC Kemayoran -> Senayan City)
+ * with 30-day browser Cache API persistence so tiles aren't re-fetched on repeat visits.
  */
 export function JakartaRouteLiveMap() {
   const { locale } = useI18n();
@@ -106,14 +94,7 @@ export function JakartaRouteLiveMap() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [size, setSize] = useState<{ w: number; h: number }>({ w: 560, h: 420 });
-  const [center, setCenter] = useState<LatLng>(INITIAL_CENTER);
-  const [zoom, setZoom] = useState<number>(INITIAL_ZOOM);
-  const dragRef = useRef<{
-    startX: number;
-    startY: number;
-    startWorldX: number;
-    startWorldY: number;
-  } | null>(null);
+  const [cachedTileUrls, setCachedTileUrls] = useState<Record<string, string>>({});
 
   useEffect(() => {
     const el = containerRef.current;
@@ -149,13 +130,13 @@ export function JakartaRouteLiveMap() {
   }, []);
 
   const centerWorld = useMemo(
-    () => latLngToWorldPx(center.lat, center.lng, zoom),
-    [center.lat, center.lng, zoom],
+    () => latLngToWorldPx(STATIC_CENTER.lat, STATIC_CENTER.lng, STATIC_ZOOM),
+    [],
   );
 
   const tiles = useMemo(() => {
     if (!isVisible) return [];
-    const maxTile = 2 ** zoom;
+    const maxTile = 2 ** STATIC_ZOOM;
     const halfW = size.w / 2;
     const halfH = size.h / 2;
     const minTileX = Math.floor((centerWorld.x - halfW) / TILE_SIZE);
@@ -168,18 +149,81 @@ export function JakartaRouteLiveMap() {
       const wrappedX = ((tx % maxTile) + maxTile) % maxTile;
       for (let ty = minTileY; ty <= maxTileY; ty++) {
         result.push({
-          key: `${zoom}-${tx}-${ty}`,
-          url: `https://tile.openstreetmap.org/${zoom}/${wrappedX}/${ty}.png`,
+          key: `${STATIC_ZOOM}-${tx}-${ty}`,
+          url: `https://tile.openstreetmap.org/${STATIC_ZOOM}/${wrappedX}/${ty}.png`,
           left: tx * TILE_SIZE - centerWorld.x + halfW,
           top: ty * TILE_SIZE - centerWorld.y + halfH,
         });
       }
     }
     return result;
-  }, [centerWorld.x, centerWorld.y, isVisible, size.h, size.w, zoom]);
+  }, [centerWorld.x, centerWorld.y, isVisible, size.h, size.w]);
+
+  // Cache static tiles in browser Cache API for 30 days (1 month)
+  useEffect(() => {
+    if (!isVisible || tiles.length === 0 || typeof window === "undefined" || !("caches" in window)) {
+      return;
+    }
+    let cancelled = false;
+    const createdBlobUrls: string[] = [];
+
+    (async () => {
+      try {
+        const now = Date.now();
+        const cachedAtRaw = window.localStorage.getItem(MAP_CACHE_TS_KEY);
+        const cachedAt = cachedAtRaw ? Number(cachedAtRaw) : 0;
+        if (cachedAt > 0 && now - cachedAt > ONE_MONTH_MS) {
+          await window.caches.delete(MAP_CACHE_NAME);
+          window.localStorage.removeItem(MAP_CACHE_TS_KEY);
+        }
+
+        const cache = await window.caches.open(MAP_CACHE_NAME);
+        if (!window.localStorage.getItem(MAP_CACHE_TS_KEY)) {
+          window.localStorage.setItem(MAP_CACHE_TS_KEY, String(now));
+        }
+
+        const nextMap: Record<string, string> = {};
+        await Promise.all(
+          tiles.map(async (tile) => {
+            try {
+              let res = await cache.match(tile.url);
+              if (!res) {
+                const fetched = await fetch(tile.url, { mode: "cors" });
+                if (fetched.ok) {
+                  await cache.put(tile.url, fetched.clone());
+                  res = fetched;
+                }
+              }
+              if (res) {
+                const blob = await res.blob();
+                const objUrl = URL.createObjectURL(blob);
+                createdBlobUrls.push(objUrl);
+                nextMap[tile.key] = objUrl;
+              }
+            } catch {
+              // Fallback to direct tile URL if CORS/Cache fails
+            }
+          }),
+        );
+
+        if (!cancelled && Object.keys(nextMap).length > 0) {
+          setCachedTileUrls(nextMap);
+        }
+      } catch {
+        // Ignore Cache API errors in restricted environments
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      for (const u of createdBlobUrls) {
+        URL.revokeObjectURL(u);
+      }
+    };
+  }, [isVisible, tiles]);
 
   const toScreen = (pt: LatLng) => {
-    const world = latLngToWorldPx(pt.lat, pt.lng, zoom);
+    const world = latLngToWorldPx(pt.lat, pt.lng, STATIC_ZOOM);
     return {
       x: world.x - centerWorld.x + size.w / 2,
       y: world.y - centerWorld.y + size.h / 2,
@@ -193,51 +237,18 @@ export function JakartaRouteLiveMap() {
         return `${s.x.toFixed(1)},${s.y.toFixed(1)}`;
       }).join(" "),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [centerWorld.x, centerWorld.y, size.w, size.h, zoom],
+    [centerWorld.x, centerWorld.y, size.w, size.h],
   );
 
   const startPos = toScreen(START_POINT);
   const endPos = toScreen(END_POINT);
 
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest("button")) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    dragRef.current = {
-      startX: e.clientX,
-      startY: e.clientY,
-      startWorldX: centerWorld.x,
-      startWorldY: centerWorld.y,
-    };
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const drag = dragRef.current;
-    if (!drag) return;
-    const dx = e.clientX - drag.startX;
-    const dy = e.clientY - drag.startY;
-    setCenter(worldPxToLatLng(drag.startWorldX - dx, drag.startWorldY - dy, zoom));
-  };
-
-  const handlePointerUp = () => {
-    dragRef.current = null;
-  };
-
-  const resetView = () => {
-    setCenter(INITIAL_CENTER);
-    setZoom(INITIAL_ZOOM);
-  };
-
   return (
     <div
       ref={containerRef}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
-      className="relative aspect-4/3 w-full cursor-grab select-none overflow-hidden rounded-2xl border border-border bg-[#0F131B] shadow-2xl active:cursor-grabbing touch-none"
-      aria-label="Live motorcycle route map from KFC Kemayoran to Senayan City"
+      className="relative aspect-4/3 w-full select-none overflow-hidden rounded-2xl border border-border bg-[#0F131B] shadow-2xl"
+      aria-label="Static motorcycle route preview from KFC Kemayoran to Senayan City"
     >
-      {/* Real Dark Map Tiles via OpenStreetMap + CSS night filter (no API key, zero WebGL overhead) */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -247,7 +258,7 @@ export function JakartaRouteLiveMap() {
         {tiles.map((tile) => (
           <img
             key={tile.key}
-            src={tile.url}
+            src={cachedTileUrls[tile.key] ?? tile.url}
             alt=""
             draggable={false}
             loading="lazy"
@@ -265,10 +276,8 @@ export function JakartaRouteLiveMap() {
         ))}
       </div>
 
-      {/* Subtle vignette for cockpit contrast */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0E14]/80 via-transparent to-[#0B0E14]/35" />
 
-      {/* Crimson Route Polyline (KFC Kemayoran -> Senayan City) */}
       <svg
         width={size.w}
         height={size.h}
@@ -294,13 +303,13 @@ export function JakartaRouteLiveMap() {
         />
       </svg>
 
-      {/* Start Pin: KFC Kemayoran */}
+      {/* Start Pin */}
       <div
         style={{ left: `${startPos.x}px`, top: `${startPos.y}px` }}
         className="pointer-events-none absolute -translate-x-1/2 -translate-y-full pb-1.5"
       >
         <div className="flex flex-col items-center">
-          <span className="whitespace-nowrap rounded-full border border-emerald-400/50 bg-[#0D1E17]/95 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300 shadow-lg">
+          <span className="whitespace-nowrap rounded-full border border-emerald-400/50 bg-[#0D1E17]/95 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300 shadow-lg">
             {labels.start} · {START_POINT.name}
           </span>
           <span className="mt-1 flex size-6 items-center justify-center rounded-full border-2 border-white bg-emerald-500 text-white shadow-md">
@@ -309,47 +318,19 @@ export function JakartaRouteLiveMap() {
         </div>
       </div>
 
-      {/* Destination Pin: Senayan City */}
+      {/* Destination Pin */}
       <div
         style={{ left: `${endPos.x}px`, top: `${endPos.y}px` }}
         className="pointer-events-none absolute -translate-x-1/2 -translate-y-full pb-1.5"
       >
         <div className="flex flex-col items-center">
-          <span className="whitespace-nowrap rounded-full border border-[#FF3344]/60 bg-[#1B1016]/95 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#FF8A94] shadow-lg">
+          <span className="whitespace-nowrap rounded-full border border-[#FF3344]/60 bg-[#1B1016]/95 px-2.5 py-0.5 text-[10px] font-bold text-[#FF8A94] shadow-lg">
             {labels.destination} · {END_POINT.name}
           </span>
           <span className="mt-1 flex size-6 items-center justify-center rounded-full border-2 border-white bg-[#FF3344] text-white shadow-md">
             <Flag className="size-3" />
           </span>
         </div>
-      </div>
-
-      {/* Top-Right Compact Zoom & Recenter Controls */}
-      <div className="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
-        <button
-          type="button"
-          onClick={() => setZoom((z) => Math.min(16, z + 1))}
-          aria-label="Zoom in"
-          className="flex size-8 items-center justify-center rounded-lg border border-white/15 bg-[#121620]/90 text-white backdrop-blur-sm transition hover:border-primary hover:text-primary"
-        >
-          <Plus className="size-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => setZoom((z) => Math.max(10, z - 1))}
-          aria-label="Zoom out"
-          className="flex size-8 items-center justify-center rounded-lg border border-white/15 bg-[#121620]/90 text-white backdrop-blur-sm transition hover:border-primary hover:text-primary"
-        >
-          <Minus className="size-4" />
-        </button>
-        <button
-          type="button"
-          onClick={resetView}
-          aria-label="Recenter route"
-          className="flex size-8 items-center justify-center rounded-lg border border-white/15 bg-[#121620]/90 text-white backdrop-blur-sm transition hover:border-primary hover:text-primary"
-        >
-          <Crosshair className="size-4" />
-        </button>
       </div>
 
       {/* Bottom Floating HUD Route Strip */}
@@ -362,18 +343,17 @@ export function JakartaRouteLiveMap() {
             <p className="truncate font-display text-xs font-extrabold text-white sm:text-sm">
               KFC Kemayoran → Senayan City
             </p>
-            <p className="font-mono text-[10px] text-[#9AA5B8]">{labels.dragHint}</p>
+            <p className="text-[10px] text-[#9AA5B8]">{labels.subtitle}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="rounded-lg border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[10.5px] font-bold text-emerald-300">
+          <span className="rounded-lg border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-1 text-[10.5px] font-bold text-emerald-300">
             {labels.eta}
           </span>
         </div>
       </div>
 
-      {/* OSM attribution (compact) */}
-      <span className="pointer-events-none absolute top-3 left-3 z-10 rounded bg-black/55 px-1.5 py-0.5 font-mono text-[9px] text-white/60">
+      <span className="pointer-events-none absolute top-3 left-3 z-10 rounded bg-black/55 px-1.5 py-0.5 text-[9px] text-white/60">
         © OpenStreetMap
       </span>
     </div>

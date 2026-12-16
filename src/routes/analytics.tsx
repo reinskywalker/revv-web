@@ -212,7 +212,7 @@ function AdminAnalyticsPage() {
               title="14-Day Ride Distance & Active Riders Trend"
               description="Daily kilometers ridden vs active riders & trips (UTC)"
               className="lg:col-span-2"
-              actions={<span className="font-mono text-[11px] font-semibold text-primary">LAST 14 DAYS</span>}
+              actions={<span className="text-[11px] font-semibold text-primary">LAST 14 DAYS</span>}
             >
               <div className="h-56 w-full">
                 <ResponsiveContainer width="100%" height="100%">
@@ -275,7 +275,7 @@ function AdminAnalyticsPage() {
                     const share = Math.round((b.count / totalBucketTrips) * 100);
                     return (
                       <div key={b.label} className="space-y-1">
-                        <div className="flex items-center justify-between font-mono text-xs">
+                        <div className="flex items-center justify-between text-xs">
                           <span className="text-foreground font-semibold">{b.label}</span>
                           <span className="text-muted-foreground">
                             {b.count} trips ({share}%) · {b.distance_km.toFixed(1)} km
@@ -357,7 +357,7 @@ function AdminAnalyticsPage() {
                 {data.top_brands.map((item) => (
                   <div
                     key={item.brand}
-                    className="flex items-center justify-between rounded-xl border border-border/60 bg-secondary/30 px-3.5 py-2 font-mono text-xs"
+                    className="flex items-center justify-between rounded-xl border border-border/60 bg-secondary/30 px-3.5 py-2 text-xs"
                   >
                     <span className="font-bold text-foreground">{item.brand}</span>
                     <span className="text-primary font-black">{item.count} bikes</span>
@@ -384,7 +384,7 @@ function AdminAnalyticsPage() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as UserSortKey)}
-                  className="rounded-xl border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                  className="rounded-xl border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
                 >
                   <option value="last_active">Sort: Last Active</option>
                   <option value="last_login">Sort: Last Login</option>
@@ -425,11 +425,11 @@ function AdminAnalyticsPage() {
                     <tr key={u.id} className="hover:bg-secondary/25">
                       <td className="py-3 px-4">
                         <div className="font-bold text-foreground">{u.display_name}</div>
-                        <div className="font-mono text-[11px] text-muted-foreground">
+                        <div className="text-[11px] text-muted-foreground">
                           @{u.username} {u.email ? `• ${u.email}` : ""}
                         </div>
                       </td>
-                      <td className="py-3 px-4 font-mono">
+                      <td className="py-3 px-4">
                         <div className="text-foreground font-semibold">
                           {u.last_active_at ? formatRelativeTime(u.last_active_at) : "Never"}
                         </div>
@@ -437,7 +437,7 @@ function AdminAnalyticsPage() {
                           {formatShortDate(u.last_active_at)}
                         </div>
                       </td>
-                      <td className="py-3 px-4 font-mono">
+                      <td className="py-3 px-4">
                         <div className="text-foreground">
                           {u.last_login_at ? formatRelativeTime(u.last_login_at) : "—"}
                         </div>
@@ -445,11 +445,11 @@ function AdminAnalyticsPage() {
                           {formatShortDate(u.last_login_at)}
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-right font-mono">
+                      <td className="py-3 px-4 text-right">
                         <span className="font-bold text-primary">{u.login_count}</span>
                         <span className="text-muted-foreground"> / {u.session_count}</span>
                       </td>
-                      <td className="py-3 px-4 font-mono text-[11px] text-muted-foreground">
+                      <td className="py-3 px-4 text-[11px] text-muted-foreground">
                         {u.last_platform || u.last_device_model ? (
                           <span className="inline-flex items-center gap-1">
                             <Smartphone className="size-3 text-primary" />
@@ -462,11 +462,11 @@ function AdminAnalyticsPage() {
                           "—"
                         )}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono font-bold">{u.total_trips}</td>
-                      <td className="py-3 px-4 text-right font-mono font-bold text-primary">
+                      <td className="py-3 px-4 text-right font-bold">{u.total_trips}</td>
+                      <td className="py-3 px-4 text-right font-bold text-primary">
                         {u.total_distance_km.toFixed(1)} km
                       </td>
-                      <td className="py-3 px-4 text-right font-mono text-emerald-400">
+                      <td className="py-3 px-4 text-right text-emerald-400">
                         {u.max_speed_kmh.toFixed(0)} km/h
                       </td>
                     </tr>
@@ -497,12 +497,12 @@ function KpiCard({
   return (
     <div className="rounded-2xl border border-border bg-card p-4 flex flex-col justify-between gap-2">
       <div className="flex items-center justify-between text-muted-foreground">
-        <span className="font-mono text-[10px] font-bold uppercase tracking-wider">{label}</span>
+        <span className="text-[10px] font-bold uppercase tracking-wider">{label}</span>
         <Icon className={cn("size-4", accent)} />
       </div>
       <div>
         <div className={cn("font-display text-xl font-black", accent)}>{value}</div>
-        <div className="font-mono text-[10px] text-muted-foreground mt-0.5 truncate">{sub}</div>
+        <div className="text-[10px] text-muted-foreground mt-0.5 truncate">{sub}</div>
       </div>
     </div>
   );

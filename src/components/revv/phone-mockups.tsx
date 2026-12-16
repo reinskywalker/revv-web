@@ -46,16 +46,10 @@ import {
   type ShowcaseTabId,
 } from "@/components/revv/cockpit-showcase-i18n";
 import { useI18n } from "@/lib/i18n";
+import { useTheme } from "@/lib/theme-context";
 import { cn } from "@/lib/utils";
 
-const SHOWCASE_FRAMES = [
-  { code: "patron_wave_2m", label: "Patron Wave" },
-  { code: "apex_gold_6m", label: "Apex Gold" },
-  { code: "carbon_track_shop", label: "Carbon Track" },
-  { code: "phantom_wisp_flame", label: "Phantom Wisp" },
-] as const;
-
-type ShowcaseFrameCode = (typeof SHOWCASE_FRAMES)[number]["code"];
+type ShowcaseFrameCode = "patron_wave_2m" | "apex_gold_6m" | "carbon_track_shop" | "phantom_wisp_flame";
 
 const TAB_ORDER: ShowcaseTabId[] = ["feed", "community", "navigate", "chat", "profile"];
 
@@ -86,7 +80,7 @@ function ShowcaseBadgeMedallion({
           }}
         >
           <Award className="size-[46%] text-amber-950" strokeWidth={2.5} />
-          <span className="-mt-0.5 font-mono text-[6px] font-black tracking-tight text-amber-950">
+          <span className="-mt-0.5 text-[6px] font-black tracking-tight text-amber-950">
             CBT
           </span>
         </span>
@@ -157,6 +151,9 @@ function PhoneBezel({
   overlay?: ReactNode;
   children: ReactNode;
 }) {
+  const { resolvedTheme } = useTheme();
+  const isLight = resolvedTheme === "light";
+
   const navLeft: Array<{ id: ShowcaseTabId; icon: typeof Home; label: string }> = [
     { id: "feed", icon: Home, label: copy.tabs.feed.navLabel },
     { id: "community", icon: Compass, label: copy.tabs.community.navLabel },
@@ -168,41 +165,91 @@ function PhoneBezel({
     ];
 
   return (
-    <div className="relative mx-auto w-full max-w-[336px] rounded-[2.85rem] border-[3px] border-[#2C3446] bg-[#0B0D12] p-2.5 shadow-[0_35px_90px_-28px_rgba(0,0,0,0.85)]">
+    <div
+      className={cn(
+        "relative mx-auto w-full max-w-[336px] rounded-[2.85rem] border-[3px] p-2.5 shadow-[0_35px_90px_-28px_rgba(0,0,0,0.55)] transition-colors",
+        isLight
+          ? "border-[#CBD5E1] bg-[#E2E8F0]"
+          : "border-[#2C3446] bg-[#0B0D12] shadow-[0_35px_90px_-28px_rgba(0,0,0,0.85)]",
+      )}
+    >
+      {isLight && (
+        <style>{`
+          .revv-phone-light .bg-\\[\\#171C26\\],
+          .revv-phone-light .bg-\\[\\#141925\\],
+          .revv-phone-light .bg-\\[\\#151A24\\],
+          .revv-phone-light .bg-\\[\\#1B2130\\] { background-color: #FFFFFF !important; }
+          .revv-phone-light .bg-\\[\\#11151E\\],
+          .revv-phone-light .bg-\\[\\#121620\\],
+          .revv-phone-light .bg-\\[\\#0E121A\\] { background-color: #F1F5F9 !important; }
+          .revv-phone-light .border-\\[\\#252D3D\\],
+          .revv-phone-light .border-\\[\\#232B3B\\],
+          .revv-phone-light .border-\\[\\#232A38\\] { border-color: #E2E8F0 !important; }
+          .revv-phone-light .text-white { color: #0F172A !important; }
+          .revv-phone-light .bg-\\[\\#FF3344\\],
+          .revv-phone-light .bg-\\[\\#FF3344\\] .text-white,
+          .revv-phone-light .bg-emerald-500 .text-white { color: #FFFFFF !important; }
+          .revv-phone-light .text-\\[\\#9BA5B8\\],
+          .revv-phone-light .text-\\[\\#8E99AD\\],
+          .revv-phone-light .text-\\[\\#CBD5E1\\] { color: #475569 !important; }
+        `}</style>
+      )}
       {/* Side hardware buttons */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-[5px] top-28 h-14 w-[3px] rounded-r bg-[#313A4D]"
+        className={cn(
+          "pointer-events-none absolute -right-[5px] top-28 h-14 w-[3px] rounded-r",
+          isLight ? "bg-[#94A3B8]" : "bg-[#313A4D]",
+        )}
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -left-[5px] top-24 h-10 w-[3px] rounded-l bg-[#313A4D]"
+        className={cn(
+          "pointer-events-none absolute -left-[5px] top-24 h-10 w-[3px] rounded-l",
+          isLight ? "bg-[#94A3B8]" : "bg-[#313A4D]",
+        )}
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -left-[5px] top-36 h-10 w-[3px] rounded-l bg-[#313A4D]"
+        className={cn(
+          "pointer-events-none absolute -left-[5px] top-36 h-10 w-[3px] rounded-l",
+          isLight ? "bg-[#94A3B8]" : "bg-[#313A4D]",
+        )}
       />
 
       {/* Inner screen */}
       <div
-        className="relative flex h-[640px] flex-col overflow-hidden rounded-[2.2rem] bg-[#101319] text-[#F4F6FA]"
+        className={cn(
+          "relative flex h-[640px] flex-col overflow-hidden rounded-[2.2rem] transition-colors",
+          isLight
+            ? "revv-phone-light bg-[#F8FAFC] text-[#0F172A]"
+            : "bg-[#101319] text-[#F4F6FA]",
+        )}
         style={{
-          backgroundImage:
-            "radial-gradient(ellipse at 50% 0%, rgba(255,51,68,0.16) 0%, transparent 45%), radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)",
+          backgroundImage: isLight
+            ? "radial-gradient(ellipse at 50% 0%, rgba(255,51,68,0.09) 0%, transparent 45%), radial-gradient(rgba(15,23,42,0.06) 1px, transparent 1px)"
+            : "radial-gradient(ellipse at 50% 0%, rgba(255,51,68,0.16) 0%, transparent 45%), radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)",
           backgroundSize: "100% 100%, 15px 15px",
         }}
       >
         {/* Top Android status bar + camera punch-hole */}
-        <div className="relative z-20 flex shrink-0 items-center justify-between px-5 pt-2.5 pb-1.5 text-[10px] font-semibold text-white/90">
-          <span className="font-mono tracking-tight">21:03</span>
+        <div
+          className={cn(
+            "relative z-20 flex shrink-0 items-center justify-between px-5 pt-2.5 pb-1.5 text-[10px] font-semibold",
+            isLight ? "text-slate-900" : "text-white/90",
+          )}
+        >
+          <span className="tracking-tight">21:03</span>
           <span
             aria-hidden="true"
             className="h-3.5 w-3.5 rounded-full border border-white/10 bg-[#050608] shadow-inner"
           />
           <div className="flex items-center gap-1.5">
-            <span className="font-mono text-[9px] text-white/75">5G</span>
-            <Wifi className="size-3 text-white/85" />
-            <span className="rounded-[4px] bg-[#22C55E] px-1 py-0.2 font-mono text-[8.5px] font-bold text-black">
+            <span className={cn("text-[9px]", isLight ? "text-slate-600" : "text-white/75")}>
+              5G
+            </span>
+            <Wifi className={cn("size-3", isLight ? "text-slate-700" : "text-white/85")} />
+            <span className="rounded-[4px] bg-[#22C55E] px-1 py-0.2 text-[8.5px] font-bold text-black">
               88
             </span>
           </div>
@@ -223,7 +270,10 @@ function PhoneBezel({
         {/* Bottom 5-Tab Navigation Bar (exact mobile layout) */}
         <div
           className={cn(
-            "relative z-20 flex shrink-0 items-center border-t border-[#232A38] bg-[#121620]/98 px-1.5 pt-1.5 pb-3 backdrop-blur-md",
+            "relative z-20 flex shrink-0 items-center border-t px-1.5 pt-1.5 pb-3 backdrop-blur-md",
+            isLight
+              ? "border-slate-200 bg-white/95"
+              : "border-[#232A38] bg-[#121620]/98",
             !interactive && "pointer-events-none",
           )}
         >
@@ -237,7 +287,11 @@ function PhoneBezel({
                 onClick={() => interactive && onSelectTab(item.id)}
                 className={cn(
                   "flex flex-1 flex-col items-center gap-0.5 rounded-lg py-1 transition-colors",
-                  active ? "text-[#FF3344]" : "text-[#8B95A7] hover:text-white",
+                  active
+                    ? "text-[#FF3344]"
+                    : isLight
+                      ? "text-slate-500 hover:text-slate-900"
+                      : "text-[#8B95A7] hover:text-white",
                 )}
               >
                 <Icon className="size-4" strokeWidth={active ? 2.4 : 2} />
@@ -254,12 +308,13 @@ function PhoneBezel({
             onClick={() => interactive && onSelectTab("navigate")}
             aria-label={copy.tabs.navigate.navLabel}
             className={cn(
-              "mx-1 -mt-4 flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#FF3344] text-white shadow-[0_8px_22px_-4px_rgba(255,51,68,0.75)] ring-4 ring-[#121620] transition-transform",
+              "mx-1 -mt-4 flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#FF3344] text-white shadow-[0_8px_22px_-4px_rgba(255,51,68,0.75)] ring-4 transition-transform",
+              isLight ? "ring-white" : "ring-[#121620]",
               interactive && "hover:scale-105 active:scale-95",
               activeTab === "navigate" && "ring-[#FF3344]/35",
             )}
           >
-            <Navigation className="size-5 fill-white/15" strokeWidth={2.4} />
+            <Navigation className="size-5 fill-white/15 text-white" strokeWidth={2.4} />
           </button>
 
           {navRight.map((item) => {
@@ -272,13 +327,17 @@ function PhoneBezel({
                 onClick={() => interactive && onSelectTab(item.id)}
                 className={cn(
                   "relative flex flex-1 flex-col items-center gap-0.5 rounded-lg py-1 transition-colors",
-                  active ? "text-[#FF3344]" : "text-[#8B95A7] hover:text-white",
+                  active
+                    ? "text-[#FF3344]"
+                    : isLight
+                      ? "text-slate-500 hover:text-slate-900"
+                      : "text-[#8B95A7] hover:text-white",
                 )}
               >
                 <span className="relative">
                   <Icon className="size-4" strokeWidth={active ? 2.4 : 2} />
                   {item.unread ? (
-                    <span className="absolute -top-1 -right-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-[#FF3344] px-1 font-mono text-[8px] font-black text-white">
+                    <span className="absolute -top-1 -right-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-[#FF3344] px-1 text-[8px] font-black text-white">
                       {item.unread}
                     </span>
                   ) : null}
@@ -294,7 +353,10 @@ function PhoneBezel({
         {/* Home indicator */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-1 left-1/2 z-30 h-1 w-24 -translate-x-1/2 rounded-full bg-white/25"
+          className={cn(
+            "pointer-events-none absolute bottom-1 left-1/2 z-30 h-1 w-24 -translate-x-1/2 rounded-full",
+            isLight ? "bg-slate-900/20" : "bg-white/25",
+          )}
         />
 
         {/* In-phone translucent overlays (e.g. Badge Detail Popup) */}
@@ -350,7 +412,7 @@ function FeedScreen({
           </button>
           <span className="relative flex size-7 items-center justify-center rounded-full border border-[#283142] bg-[#171C26]">
             <Bell className="size-3.5 text-white/85" />
-            <span className="absolute -top-0.5 -right-0.5 flex size-3.5 items-center justify-center rounded-full bg-[#FF3344] font-mono text-[8px] font-black text-white">
+            <span className="absolute -top-0.5 -right-0.5 flex size-3.5 items-center justify-center rounded-full bg-[#FF3344] text-[8px] font-black text-white">
               3
             </span>
           </span>
@@ -401,7 +463,7 @@ function FeedScreen({
         {[
           { label: "REVV.STORY", icon: Sparkles, tint: "bg-amber-500/15 text-amber-300" },
           { label: "GARAGE", icon: Wrench, tint: "bg-sky-500/15 text-sky-300" },
-          { label: "INVENTORY", icon: Package, tint: "bg-purple-500/15 text-purple-300" },
+          { label: "BACKPACK", icon: Package, tint: "bg-purple-500/15 text-purple-300" },
         ].map((tile) => {
           const Icon = tile.icon;
           return (
@@ -425,7 +487,7 @@ function FeedScreen({
         <div className="relative overflow-hidden rounded-2xl border border-[#FF3344]/50 bg-[#141822] p-2.5">
           <div className="flex items-center justify-between text-[9px] font-black tracking-wider text-white">
             <span>REVV · PLAY 3D</span>
-            <span className="font-mono text-[#4ADE80]">43 KM/H · MAX 136</span>
+            <span className="text-[#4ADE80]">43 KM/H · MAX 136</span>
           </div>
           <svg viewBox="0 0 260 64" className="mt-1.5 h-14 w-full" aria-hidden="true">
             <path
@@ -455,7 +517,7 @@ function FeedScreen({
             <Navigation className="size-3.5" />
           </span>
           <div className="min-w-0">
-            <p className="font-mono text-[8px] font-bold uppercase tracking-wider text-[#8C97AB]">
+            <p className="text-[8px] font-bold uppercase tracking-wider text-[#8C97AB]">
               TRIP HISTORY
             </p>
             <p className="truncate text-[10.5px] font-extrabold text-white">{ui.feedTripBar}</p>
@@ -504,11 +566,11 @@ function FeedScreen({
               </p>
               <VerifiedCheckBadge size={12} />
             </div>
-            <p className="font-mono text-[9px] text-[#FF5C6A]">
+            <p className="text-[9px] text-[#FF5C6A]">
               @{SHOWCASE_PROFILE.username} · 12m
             </p>
           </div>
-          <span className="rounded-md bg-[#11151E] px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#9AA5B9]">
+          <span className="rounded-md bg-[#11151E] px-1.5 py-0.5 text-[8px] font-bold text-[#9AA5B9]">
             YZF-R25
           </span>
         </div>
@@ -552,7 +614,7 @@ function FeedScreen({
             />
             <div className="min-w-0">
               <p className="truncate text-[10.5px] font-extrabold text-white">Vermillion</p>
-              <p className="font-mono text-[8.5px] text-[#9BA5B8]">@vermillion_zx · Z250</p>
+              <p className="text-[8.5px] text-[#9BA5B8]">@vermillion_zx · Z250</p>
             </div>
           </div>
           {feedFilter === "recent" && (
@@ -676,7 +738,7 @@ function CommunityScreen({
               <p className="truncate text-[9.5px] text-[#A2ACC0]">
                 Official REVV-managed community...
               </p>
-              <span className="shrink-0 rounded-md bg-amber-400 px-1.5 py-0.5 font-mono text-[8px] font-black text-amber-950">
+              <span className="shrink-0 rounded-md bg-amber-400 px-1.5 py-0.5 text-[8px] font-black text-amber-950">
                 GOLD CREST
               </span>
             </div>
@@ -748,7 +810,7 @@ function CommunityScreen({
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-[11px] font-extrabold text-white">{friend.name}</p>
-                  <p className="truncate font-mono text-[8.5px] text-[#95A0B4]">
+                  <p className="truncate text-[8.5px] text-[#95A0B4]">
                     {friend.handle} · {friend.bike}
                   </p>
                 </div>
@@ -801,7 +863,7 @@ function CommunityScreen({
               <div className="flex items-center gap-2 min-w-0">
                 <span
                   className={cn(
-                    "flex size-6 shrink-0 items-center justify-center rounded-lg font-mono text-[10px] font-black",
+                    "flex size-6 shrink-0 items-center justify-center rounded-lg text-[10px] font-black",
                     entry.rank === 1
                       ? "bg-amber-400 text-amber-950"
                       : "bg-[#11151E] text-[#9CA6B9]",
@@ -815,10 +877,10 @@ function CommunityScreen({
                     <p className="truncate text-[10.5px] font-extrabold text-white">{entry.name}</p>
                     {entry.verified && <VerifiedCheckBadge size={11} />}
                   </div>
-                  <p className="truncate font-mono text-[8.5px] text-[#95A0B4]">{entry.handle}</p>
+                  <p className="truncate text-[8.5px] text-[#95A0B4]">{entry.handle}</p>
                 </div>
               </div>
-              <span className="shrink-0 font-mono text-[10px] font-black text-[#4ADE80]">
+              <span className="shrink-0 text-[10px] font-black text-[#4ADE80]">
                 {entry.km}
               </span>
             </div>
@@ -915,7 +977,7 @@ function NavigateScreen({
               frameCode={frameCode}
               size={24}
             />
-            <span className="mt-0.5 rounded-full border border-[#FF3344]/60 bg-[#10141E]/95 px-1.5 py-0.5 font-mono text-[7.5px] font-bold text-white">
+            <span className="mt-0.5 rounded-full border border-[#FF3344]/60 bg-[#10141E]/95 px-1.5 py-0.5 text-[7.5px] font-bold text-white">
               @{SHOWCASE_PROFILE.username}
             </span>
           </div>
@@ -953,7 +1015,7 @@ function NavigateScreen({
                   {ui.navVoiceLive}
                 </span>
               </div>
-              <span className="shrink-0 rounded bg-[#22C55E]/20 px-1.5 py-0.5 font-mono text-[8px] font-black text-[#4ADE80]">
+              <span className="shrink-0 rounded bg-[#22C55E]/20 px-1.5 py-0.5 text-[8px] font-black text-[#4ADE80]">
                 RC
               </span>
             </div>
@@ -962,11 +1024,11 @@ function NavigateScreen({
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="truncate text-xs font-black text-white">Puncak Pass · Bogor</p>
-                  <p className="mt-0.5 font-mono text-[9.5px] font-bold text-[#9AA5B8]">
+                  <p className="mt-0.5 text-[9.5px] font-bold text-[#9AA5B8]">
                     60.1 KM · 1h 12m ETA
                   </p>
                 </div>
-                <span className="shrink-0 rounded-lg border border-[#2C3548] bg-[#1C2230] px-1.5 py-0.5 font-mono text-[8px] font-black text-[#4ADE80]">
+                <span className="shrink-0 rounded-lg border border-[#2C3548] bg-[#1C2230] px-1.5 py-0.5 text-[8px] font-black text-[#4ADE80]">
                   {ui.navRideSession}
                 </span>
               </div>
@@ -993,13 +1055,13 @@ function NavigateScreen({
           <div className="relative rounded-2xl border border-[#283142] bg-[#161B26] p-3">
             <div className="flex items-center justify-between">
               <div className="flex-1 text-center">
-                <p className="font-mono text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#8E99AD]">
+                <p className="text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#8E99AD]">
                   FREE ROAM TELEMETRY
                 </p>
                 <p className="mt-1 font-display text-5xl font-black leading-none tracking-tight text-white">
                   84
                 </p>
-                <p className="mt-1 font-mono text-[9.5px] font-bold text-[#FF3344]">
+                <p className="mt-1 text-[9.5px] font-bold text-[#FF3344]">
                   {ui.navFreeRoamSpeed} · PEAK 136
                 </p>
               </div>
@@ -1032,10 +1094,10 @@ function NavigateScreen({
 
             {/* Lean Angle Bar */}
             <div className="mt-3 flex items-center justify-between rounded-xl bg-[#10141E] px-2.5 py-1.5">
-              <span className="font-mono text-[9px] font-bold text-[#9AA5B8]">
+              <span className="text-[9px] font-bold text-[#9AA5B8]">
                 {ui.navLeanAngle}
               </span>
-              <span className="font-mono text-[10px] font-black text-amber-300">28° L · 31° R</span>
+              <span className="text-[10px] font-black text-amber-300">28° L · 31° R</span>
             </div>
           </div>
 
@@ -1048,12 +1110,12 @@ function NavigateScreen({
                   radarActive ? "text-[#4ADE80] animate-pulse" : "text-[#8B96AA]",
                 )}
               />
-              <span className="font-mono text-[9px] font-bold text-white">
+              <span className="text-[9px] font-bold text-white">
                 {radarActive ? ui.navRadarOn : ui.navRadarOff}
               </span>
             </div>
             {radarActive && (
-              <span className="rounded-full bg-[#0F2A1D] px-2 py-0.5 font-mono text-[8.5px] font-bold text-[#4ADE80]">
+              <span className="rounded-full bg-[#0F2A1D] px-2 py-0.5 text-[8.5px] font-bold text-[#4ADE80]">
                 {ui.navNearbyCount}
               </span>
             )}
@@ -1154,7 +1216,7 @@ function ChatScreen({
           </button>
           <div className="min-w-0">
             <p className="truncate text-xs font-extrabold text-white">{activeThread.name}</p>
-            <p className="font-mono text-[8.5px] text-[#4ADE80]">{activeThread.sub}</p>
+            <p className="text-[8.5px] text-[#4ADE80]">{activeThread.sub}</p>
           </div>
         </div>
         <div className="flex-1 space-y-2 py-3">
@@ -1188,7 +1250,7 @@ function ChatScreen({
       </p>
 
       <div>
-        <p className="mb-1.5 font-mono text-[8.5px] font-bold uppercase tracking-wider text-[#8C97AB]">
+        <p className="mb-1.5 text-[8.5px] font-bold uppercase tracking-wider text-[#8C97AB]">
           {ui.chatDirect}
         </p>
         <div className="space-y-1.5">
@@ -1205,12 +1267,12 @@ function ChatScreen({
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <p className="truncate text-[11px] font-extrabold text-white">{t.name}</p>
-                    <span className="shrink-0 font-mono text-[8.5px] text-[#8C97AB]">{t.time}</span>
+                    <span className="shrink-0 text-[8.5px] text-[#8C97AB]">{t.time}</span>
                   </div>
                   <p className="truncate text-[9.5px] text-[#A2ACC0]">{t.preview}</p>
                 </div>
                 {t.unread > 0 && (
-                  <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#FF3344] font-mono text-[8.5px] font-black text-white">
+                  <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#FF3344] text-[8.5px] font-black text-white">
                     {t.unread}
                   </span>
                 )}
@@ -1220,7 +1282,7 @@ function ChatScreen({
       </div>
 
       <div>
-        <p className="mb-1.5 font-mono text-[8.5px] font-bold uppercase tracking-wider text-[#8C97AB]">
+        <p className="mb-1.5 text-[8.5px] font-bold uppercase tracking-wider text-[#8C97AB]">
           {ui.chatClubs}
         </p>
         <div className="space-y-1.5">
@@ -1233,13 +1295,13 @@ function ChatScreen({
                 onClick={() => interactive && setOpenThread(t.id)}
                 className="flex w-full items-center gap-2.5 rounded-2xl border border-[#252E40] bg-[#171C26] p-2.5 text-left transition-colors hover:border-[#FF3344]/50"
               >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#FF3344]/15 font-mono text-xs font-black text-[#FF3344]">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#FF3344]/15 text-xs font-black text-[#FF3344]">
                   #
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <p className="truncate text-[11px] font-extrabold text-white">{t.name}</p>
-                    <span className="shrink-0 font-mono text-[8.5px] text-[#8C97AB]">{t.time}</span>
+                    <span className="shrink-0 text-[8.5px] text-[#8C97AB]">{t.time}</span>
                   </div>
                   <p className="truncate text-[9.5px] text-[#A2ACC0]">{t.preview}</p>
                 </div>
@@ -1301,7 +1363,7 @@ function ProfileScreen({
             </p>
             <VerifiedCheckBadge size={15} />
           </div>
-          <p className="font-mono text-[10px] font-bold text-[#FF5C6A]">
+          <p className="text-[10px] font-bold text-[#FF5C6A]">
             @{SHOWCASE_PROFILE.username}
           </p>
           <p className="mt-1 text-[10.5px] text-[#CFD6E4]">{SHOWCASE_PROFILE.bio}</p>
@@ -1326,7 +1388,7 @@ function ProfileScreen({
           {/* Compact Badge Showcase (tap any badge -> translucent detail popup) */}
           <div className="mt-2.5 rounded-xl border border-[#283142] bg-[#11151E]/95 px-2.5 py-2">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1 font-mono text-[8.5px] font-black uppercase tracking-wider text-[#9BA5B8]">
+              <span className="inline-flex items-center gap-1 text-[8.5px] font-black uppercase tracking-wider text-[#9BA5B8]">
                 <Award className="size-3 text-[#FF3344]" />
                 {ui.profileBadgeShowcase}
               </span>
@@ -1357,7 +1419,7 @@ function ProfileScreen({
       {/* RIDER OVERVIEW 2x2 Grid */}
       <div className="rounded-2xl border border-[#262F41] bg-[#161B25] p-2.5">
         <div className="mb-2 flex items-center justify-between">
-          <span className="font-mono text-[9px] font-black uppercase tracking-wider text-[#9BA5B8]">
+          <span className="text-[9px] font-black uppercase tracking-wider text-[#9BA5B8]">
             {ui.profileOverview}
           </span>
           <span className="h-1 w-4 rounded-full bg-[#FF3344]" />
@@ -1365,7 +1427,7 @@ function ProfileScreen({
         <div className="grid grid-cols-2 gap-1.5">
           {[
             { label: ui.profileTotalDist, value: SHOWCASE_PROFILE.totalDistanceKm },
-            { label: ui.profileTopSpeed, value: SHOWCASE_PROFILE.topSpeedKmh },
+            { label: ui.profileTopSpeed, value: "18" },
             { label: ui.profilePrimaryBike, value: SHOWCASE_PROFILE.primaryBike },
             {
               label: ui.profileAchievements,
@@ -1388,10 +1450,10 @@ function ProfileScreen({
       {/* DIGITAL GARAGE (@reinskywalker's bikes) */}
       <div className="rounded-2xl border border-[#262F41] bg-[#161B25] p-2.5">
         <div className="mb-2 flex items-center justify-between">
-          <span className="font-mono text-[9px] font-black uppercase tracking-wider text-[#9BA5B8]">
+          <span className="text-[9px] font-black uppercase tracking-wider text-[#9BA5B8]">
             {ui.profileGarage}
           </span>
-          <span className="font-mono text-[8.5px] font-bold text-[#FF3344]">2 BIKES</span>
+          <span className="text-[8.5px] font-bold text-[#FF3344]">2 BIKES</span>
         </div>
         <div className="space-y-1.5">
           <div className="flex items-center gap-2 rounded-xl border border-[#FF3344]/35 bg-[#11151E] p-2">
@@ -1406,14 +1468,14 @@ function ProfileScreen({
                 <p className="truncate text-[10.5px] font-black text-white">
                   {SHOWCASE_PROFILE.primaryBikeNick}
                 </p>
-                <span className="rounded bg-[#FF3344]/20 px-1 py-0.2 font-mono text-[7.5px] font-black text-[#FF5C6A]">
+                <span className="rounded bg-[#FF3344]/20 px-1 py-0.2 text-[7.5px] font-black text-[#FF5C6A]">
                   {ui.profilePrimaryTag}
                 </span>
               </div>
               <p className="truncate text-[9px] text-[#9AA5B8]">
                 {SHOWCASE_PROFILE.primaryBike} · {SHOWCASE_PROFILE.primaryOdo}
               </p>
-              <p className="mt-0.5 font-mono text-[8px] font-bold text-amber-300">
+              <p className="mt-0.5 text-[8px] font-bold text-amber-300">
                 {ui.profileNextService}
               </p>
             </div>
@@ -1428,7 +1490,7 @@ function ProfileScreen({
                 <p className="truncate text-[10.5px] font-black text-white">
                   {SHOWCASE_PROFILE.secondaryBikeNick}
                 </p>
-                <span className="rounded bg-white/10 px-1 py-0.2 font-mono text-[7.5px] font-bold text-[#9AA5B8]">
+                <span className="rounded bg-white/10 px-1 py-0.2 text-[7.5px] font-bold text-[#9AA5B8]">
                   {ui.profileSecondaryTag}
                 </span>
               </div>
@@ -1452,7 +1514,7 @@ export function CockpitShowcaseSection() {
   const copy = LANDING_COPY[locale] ?? LANDING_COPY.en;
 
   const [activeTab, setActiveTab] = useState<ShowcaseTabId>("profile");
-  const [frameCode, setFrameCode] = useState<ShowcaseFrameCode>("patron_wave_2m");
+  const frameCode: ShowcaseFrameCode = "patron_wave_2m";
   const [selectedBadge, setSelectedBadge] = useState<ShowcaseBadgeItem | null>(null);
   const [isDesktop, setIsDesktop] = useState(true);
 
@@ -1508,7 +1570,7 @@ export function CockpitShowcaseSection() {
           <p className="mt-1.5 text-[11px] leading-relaxed text-[#CBD5E1]">
             {selectedBadge.description}
           </p>
-          <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-[9.5px] font-bold text-[#FDE68A]">
+          <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[9.5px] font-bold text-[#FDE68A]">
             <Trophy className="size-3" />
             <span>
               {copy.achievedOnPrefix} {selectedBadge.achievedDate}
@@ -1554,7 +1616,7 @@ export function CockpitShowcaseSection() {
                     : "border-panel-border bg-panel-card text-panel-fg",
                 )}
               >
-                <span className="font-mono text-[10px] opacity-75">{tab.number}</span>
+                <span className="text-[10px] opacity-75">{tab.number}</span>
                 <span>{tab.navLabel}</span>
               </button>
             );
@@ -1576,39 +1638,6 @@ export function CockpitShowcaseSection() {
             >
               {renderScreen(isDesktop)}
             </PhoneBezel>
-
-            <p className="mt-4 text-center font-mono text-[11px] text-panel-muted">
-              {isDesktop ? copy.desktopInteractiveHint : copy.mobileStaticHint}
-            </p>
-
-            {/* Desktop Animated Frame Live Switcher for @reinskywalker */}
-            <div className="mt-4 hidden w-full max-w-[336px] rounded-2xl border border-panel-border bg-panel-card p-3 lg:block">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-panel-muted">
-                  {copy.tryFrameLabel}
-                </span>
-                <span className="font-mono text-[10px] font-bold text-primary">
-                  @{SHOWCASE_PROFILE.username}
-                </span>
-              </div>
-              <div className="mt-2 grid grid-cols-2 gap-1.5">
-                {SHOWCASE_FRAMES.map((f) => (
-                  <button
-                    key={f.code}
-                    type="button"
-                    onClick={() => setFrameCode(f.code)}
-                    className={cn(
-                      "rounded-xl border px-2.5 py-1.5 text-left text-[11px] font-bold transition-colors",
-                      frameCode === f.code
-                        ? "border-primary bg-primary/15 text-primary"
-                        : "border-panel-border bg-background/60 text-panel-muted hover:text-panel-fg",
-                    )}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* Right Column: Interactive 5-Tab Documentation & UX Guide */}
@@ -1635,7 +1664,7 @@ export function CockpitShowcaseSection() {
                     <div className="flex items-center gap-3">
                       <span
                         className={cn(
-                          "inline-flex size-8 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-black",
+                          "inline-flex size-8 shrink-0 items-center justify-center rounded-xl text-xs font-black",
                           isActive
                             ? "bg-primary text-primary-foreground"
                             : "border border-panel-border bg-background text-panel-muted",
@@ -1644,7 +1673,7 @@ export function CockpitShowcaseSection() {
                         {tab.number}
                       </span>
                       <div>
-                        <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-primary">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-primary">
                           {tab.eyebrow}
                         </p>
                         <h3 className="font-display text-base font-extrabold text-panel-fg sm:text-lg">

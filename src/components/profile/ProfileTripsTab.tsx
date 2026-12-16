@@ -101,7 +101,7 @@ export function ProfileTripsTab() {
                   <h3 className="font-display text-sm font-bold text-foreground truncate">
                     {trip.title}
                   </h3>
-                  <p className="text-[11px] font-mono text-muted-foreground">
+                  <p className="text-[11px] text-muted-foreground">
                     {formatRelativeTime(trip.start_time)} • {trip.status}
                   </p>
                 </div>
@@ -115,7 +115,7 @@ export function ProfileTripsTab() {
                   <Trash2 className="size-3.5" />
                 </button>
               </div>
-              <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-4 text-[11px] text-muted-foreground">
                 <span className="inline-flex items-center gap-1 text-foreground">
                   <Navigation className="size-3 text-primary" />
                   {trip.total_distance_km.toFixed(1)} km

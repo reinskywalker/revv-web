@@ -23,7 +23,7 @@ export function LanguageSwitcher({ compact = false, className }: LanguageSwitche
         aria-label={t("nav.language")}
         value={locale}
         onChange={(e) => setLocale(e.target.value as WebLocale)}
-        className="cursor-pointer bg-transparent font-mono text-xs font-semibold uppercase text-foreground outline-none"
+        className="cursor-pointer bg-transparent text-xs font-semibold uppercase text-foreground outline-none"
       >
         {SUPPORTED_WEB_LOCALES.map((item) => (
           <option key={item.code} value={item.code} className="bg-card text-foreground">

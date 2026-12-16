@@ -103,7 +103,7 @@ export function ProfileEditorForm({
         <div>
           <label
             htmlFor="edit-display-name"
-            className="text-[11px] font-mono uppercase text-muted-foreground block mb-1"
+            className="text-[11px] uppercase text-muted-foreground block mb-1"
           >
             Middle Name (Optional)
           </label>
@@ -118,7 +118,7 @@ export function ProfileEditorForm({
         <div>
           <label
             htmlFor="edit-city"
-            className="text-[11px] font-mono uppercase text-muted-foreground block mb-1"
+            className="text-[11px] uppercase text-muted-foreground block mb-1"
           >
             City
           </label>
@@ -133,7 +133,7 @@ export function ProfileEditorForm({
         <div>
           <label
             htmlFor="edit-country"
-            className="text-[11px] font-mono uppercase text-muted-foreground block mb-1"
+            className="text-[11px] uppercase text-muted-foreground block mb-1"
           >
             Home Base / Country
           </label>
@@ -149,7 +149,7 @@ export function ProfileEditorForm({
         <div>
           <label
             htmlFor="edit-job"
-            className="text-[11px] font-mono uppercase text-muted-foreground block mb-1"
+            className="text-[11px] uppercase text-muted-foreground block mb-1"
           >
             Occupation
           </label>
@@ -167,7 +167,7 @@ export function ProfileEditorForm({
         <div>
           <label
             htmlFor="edit-account-visibility"
-            className="text-[11px] font-mono uppercase text-muted-foreground block mb-1"
+            className="text-[11px] uppercase text-muted-foreground block mb-1"
           >
             Account Visibility
           </label>
@@ -187,7 +187,7 @@ export function ProfileEditorForm({
         <div>
           <label
             htmlFor="edit-routes-visibility"
-            className="text-[11px] font-mono uppercase text-muted-foreground block mb-1"
+            className="text-[11px] uppercase text-muted-foreground block mb-1"
           >
             Default Saved Routes Privacy
           </label>
@@ -237,7 +237,7 @@ export function ProfileEditorForm({
       <div>
         <label
           htmlFor="edit-bio"
-          className="text-[11px] font-mono uppercase text-muted-foreground block mb-1"
+          className="text-[11px] uppercase text-muted-foreground block mb-1"
         >
           Bio
         </label>

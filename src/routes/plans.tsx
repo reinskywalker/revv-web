@@ -61,7 +61,7 @@ function MobileOnlyPlansNotice() {
       <div className="flex size-16 items-center justify-center rounded-2xl border border-primary/30 bg-primary/10 text-primary">
         <Smartphone className="size-8" />
       </div>
-      <span className="mt-6 inline-flex items-center rounded-full border border-border bg-secondary/60 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+      <span className="mt-6 inline-flex items-center rounded-full border border-border bg-secondary/60 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
         {c.badge}
       </span>
       <h1 className="display-heading mt-4 text-3xl font-black text-foreground sm:text-4xl">

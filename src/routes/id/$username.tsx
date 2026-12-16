@@ -417,7 +417,7 @@ function ProfilePage() {
       <div className="flex min-h-[60vh] items-center justify-center p-8">
         <div className="flex flex-col items-center gap-3">
           <div className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs uppercase tracking-wider text-muted-foreground">
             Loading Rider Profile @{username}...
           </p>
         </div>
@@ -468,7 +468,7 @@ function ProfilePage() {
             <div className="relative h-32 w-full border-b border-border/80 bg-gradient-to-r from-neutral-950 via-secondary/40 to-neutral-900">
               <div className="absolute inset-0 bg-[radial-gradient(#2D3843_1px,transparent_1px)] [background-size:16px_16px] opacity-40" />
               <div className="absolute top-4 right-4">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-400 backdrop-blur-sm">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-400 backdrop-blur-sm">
                   <Lock className="size-3" /> Private to Guests
                 </span>
               </div>
@@ -559,7 +559,7 @@ function ProfilePage() {
 
       {/* Action Notification Alert */}
       {actionNotice && (
-        <div className="flex items-center justify-between rounded-lg border border-primary/40 bg-primary/10 px-4 py-3 font-mono text-xs text-primary">
+        <div className="flex items-center justify-between rounded-lg border border-primary/40 bg-primary/10 px-4 py-3 text-xs text-primary">
           <span>{actionNotice}</span>
           <button
             type="button"
@@ -604,7 +604,7 @@ function ProfilePage() {
                 type="button"
                 disabled={uploadingBanner}
                 onClick={() => bannerInputRef.current?.click()}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/20 bg-black/60 backdrop-blur-md px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white hover:bg-black/80 transition disabled:opacity-50"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/20 bg-black/60 backdrop-blur-md px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-black/80 transition disabled:opacity-50"
               >
                 {uploadingBanner ? (
                   <Loader2 className="size-3 animate-spin" />
@@ -630,7 +630,7 @@ function ProfilePage() {
           <div className="absolute top-4 right-4 flex items-center gap-2">
             <span
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider border backdrop-blur-sm",
+                "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider border backdrop-blur-sm",
                 profile.account_visibility === "PUBLIC"
                   ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-400"
                   : "border-amber-500/40 bg-amber-500/15 text-amber-400",
@@ -838,7 +838,7 @@ function ProfilePage() {
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
               <div className="sm:col-span-2 space-y-1">
-                <label className="font-mono text-muted-foreground uppercase">
+                <label className="text-muted-foreground uppercase">
                   Username (@handle)
                 </label>
                 <div className="relative">
@@ -859,11 +859,11 @@ function ProfilePage() {
                   )}
                 </div>
                 {usernameError && (
-                  <p className="font-mono text-[11px] text-destructive">{usernameError}</p>
+                  <p className="text-[11px] text-destructive">{usernameError}</p>
                 )}
               </div>
               <div className="space-y-1">
-                <label className="font-mono text-muted-foreground uppercase">First Name</label>
+                <label className="text-muted-foreground uppercase">First Name</label>
                 <input
                   type="text"
                   value={editFirstName}
@@ -872,7 +872,7 @@ function ProfilePage() {
                 />
               </div>
               <div className="space-y-1">
-                <label className="font-mono text-muted-foreground uppercase">Last Name</label>
+                <label className="text-muted-foreground uppercase">Last Name</label>
                 <input
                   type="text"
                   value={editLastName}
@@ -1204,12 +1204,12 @@ function ProfilePage() {
                       className="rounded-xl border border-border bg-card p-5 space-y-4 relative overflow-hidden"
                     >
                       {bike.is_primary && (
-                        <div className="absolute top-3 right-3 rounded bg-primary/20 border border-primary/40 px-2 py-0.5 font-mono text-[10px] font-bold text-primary uppercase">
+                        <div className="absolute top-3 right-3 rounded bg-primary/20 border border-primary/40 px-2 py-0.5 text-[10px] font-bold text-primary uppercase">
                           Primary Ride
                         </div>
                       )}
                       <div>
-                        <div className="font-mono text-xs uppercase text-muted-foreground">
+                        <div className="text-xs uppercase text-muted-foreground">
                           {bike.brand_name}
                         </div>
                         <h4 className="font-display text-xl font-bold text-foreground">
@@ -1220,7 +1220,7 @@ function ProfilePage() {
                         )}
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 text-xs font-mono border-t border-border/60 pt-3 text-muted-foreground">
+                      <div className="grid grid-cols-2 gap-2 text-xs border-t border-border/60 pt-3 text-muted-foreground">
                         <div>
                           <span className="block text-[10px] uppercase">Capacity</span>
                           <span className="text-foreground font-bold">
@@ -1267,11 +1267,11 @@ function ProfilePage() {
                       className="rounded-xl border border-border bg-card p-4 space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {new Date(post.created_at).toLocaleDateString()}
                         </span>
                         {(post.motorcycle_label || post.bike_label) && (
-                          <span className="rounded bg-secondary/80 px-2 py-0.5 font-mono text-[10px] text-primary border border-border">
+                          <span className="rounded bg-secondary/80 px-2 py-0.5 text-[10px] text-primary border border-border">
                             {post.motorcycle_label || post.bike_label}
                           </span>
                         )}
@@ -1286,7 +1286,7 @@ function ProfilePage() {
                           className="max-h-72 rounded-xl border border-border object-cover"
                         />
                       )}
-                      <div className="flex items-center gap-4 pt-1 font-mono text-xs text-muted-foreground">
+                      <div className="flex items-center gap-4 pt-1 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1">
                           <Heart className="size-3.5 text-rose-500 fill-rose-500/20" />
                           {post.like_count}
@@ -1325,7 +1325,7 @@ function ProfilePage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-full flex items-center justify-between pb-3 text-white">
-              <span className="font-mono text-xs uppercase tracking-wider font-bold bg-white/10 px-3 py-1 rounded-full">
+              <span className="text-xs uppercase tracking-wider font-bold bg-white/10 px-3 py-1 rounded-full">
                 {previewImage.title}
               </span>
               <button

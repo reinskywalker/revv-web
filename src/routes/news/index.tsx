@@ -155,7 +155,7 @@ export function NewsPage() {
                 REVV Garage Desk.
               </p>
             </div>
-            <p className="font-mono text-sm uppercase tracking-[0.25em] text-panel-muted">
+            <p className="text-sm uppercase tracking-[0.25em] text-panel-muted">
               {filteredArticles.length} {filteredArticles.length === 1 ? "Article" : "Articles"}
             </p>
           </div>
@@ -170,8 +170,8 @@ export function NewsPage() {
                   onClick={() => setSelectedCategory(category)}
                   className={
                     selectedCategory === category
-                      ? "rounded-md bg-primary px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-primary-foreground transition-colors"
-                      : "rounded-md border border-panel-border bg-panel-card px-4 py-2 font-mono text-xs uppercase tracking-[0.15em] text-panel-muted transition-colors hover:border-panel-fg hover:text-panel-fg"
+                      ? "rounded-md bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary-foreground transition-colors"
+                      : "rounded-md border border-panel-border bg-panel-card px-4 py-2 text-xs uppercase tracking-[0.15em] text-panel-muted transition-colors hover:border-panel-fg hover:text-panel-fg"
                   }
                 >
                   {category}
@@ -204,7 +204,7 @@ export function NewsPage() {
           {loading && (
             <div className="mt-16 flex items-center justify-center gap-3 py-20 text-center">
               <RefreshCw className="size-6 animate-spin text-primary" />
-              <p className="font-mono text-sm uppercase tracking-widest text-panel-muted">
+              <p className="text-sm uppercase tracking-widest text-panel-muted">
                 Loading latest rider stories…
               </p>
             </div>
@@ -277,15 +277,15 @@ export function NewsPage() {
                 </Link>
               )}
               <div className="flex flex-wrap items-center gap-3">
-                <span className="flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-primary">
+                <span className="flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
                   <Sparkles className="size-3.5" />
                   Featured Dispatch
                 </span>
-                <span className="font-mono text-xs uppercase tracking-wider text-panel-muted">
+                <span className="text-xs uppercase tracking-wider text-panel-muted">
                   {highlightArticle.category}
                 </span>
                 <span className="text-panel-muted">•</span>
-                <span className="flex items-center gap-1 font-mono text-xs text-panel-muted">
+                <span className="flex items-center gap-1 text-xs text-panel-muted">
                   <Clock className="size-3.5" />
                   {highlightArticle.reading_time_minutes} min read
                 </span>
@@ -306,7 +306,7 @@ export function NewsPage() {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-panel-border/60 pt-4">
                 <div className="flex items-center gap-2">
                   <User className="size-4 text-primary" />
-                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-panel-fg">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-panel-fg">
                     {highlightArticle.author_name}
                   </span>
                   <span className="text-panel-muted">/</span>
@@ -324,7 +324,7 @@ export function NewsPage() {
                   <button
                     type="button"
                     onClick={() => void copyArticleLink(highlightArticle)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-panel-border bg-panel px-3 py-1.5 font-mono text-xs font-semibold text-panel-muted transition-colors hover:text-panel-fg"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-panel-border bg-panel px-3 py-1.5 text-xs font-semibold text-panel-muted transition-colors hover:text-panel-fg"
                     title="Copy article link"
                   >
                     <Copy className="size-3.5" />
@@ -372,10 +372,10 @@ export function NewsPage() {
                         </div>
                       )}
                       <div className="flex items-center justify-between gap-2">
-                        <span className="rounded bg-panel px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-panel-foreground">
+                        <span className="rounded bg-panel px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-panel-foreground">
                           {article.category}
                         </span>
-                        <span className="flex items-center gap-1 font-mono text-xs text-panel-muted">
+                        <span className="flex items-center gap-1 text-xs text-panel-muted">
                           <Clock className="size-3" />
                           {article.reading_time_minutes}m
                         </span>
@@ -391,7 +391,7 @@ export function NewsPage() {
                     </Link>
 
                     <div className="mt-6 flex items-center justify-between border-t border-panel-border/50 pt-4 text-xs text-panel-muted">
-                      <span className="font-mono uppercase tracking-wider truncate">
+                      <span className="uppercase tracking-wider truncate">
                         {article.author_name}
                       </span>
                       <div className="flex items-center gap-2 shrink-0">

@@ -293,7 +293,7 @@ function LoginPage() {
       {/* Brand Header */}
       <div className="text-center">
         <Wordmark className="justify-center" />
-        <p className="mt-3 font-mono text-xs uppercase tracking-widest text-primary">
+        <p className="mt-3 text-xs uppercase tracking-widest text-primary">
           Cockpit Access Terminal
         </p>
       </div>
@@ -307,7 +307,7 @@ function LoginPage() {
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                   {healthStatus.isDown ? "SERVICE DISRUPTION" : "MAINTENANCE MODE ACTIVE"}
                 </span>
               </div>
@@ -339,13 +339,13 @@ function LoginPage() {
                   : "R"}
             </div>
             <div className="min-w-0 flex-1">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-primary font-bold">
+              <span className="text-[10px] uppercase tracking-wider text-primary font-bold">
                 Session Active · {user.role.toUpperCase()}
               </span>
               <h2 className="font-display text-lg font-black uppercase text-foreground truncate">
                 {user.first_name} {user.last_name}
               </h2>
-              <p className="font-mono text-xs text-muted-foreground truncate">
+              <p className="text-xs text-muted-foreground truncate">
                 @{user.username || "rider"} · {user.email || user.phone || "Verified"}
               </p>
             </div>
@@ -372,7 +372,7 @@ function LoginPage() {
 
             <Link
               to="/garage"
-              className="flex items-center justify-between rounded-lg border border-border bg-secondary/40 px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-foreground transition-colors hover:border-primary/50 hover:bg-secondary"
+              className="flex items-center justify-between rounded-lg border border-border bg-secondary/40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-foreground transition-colors hover:border-primary/50 hover:bg-secondary"
             >
               <span className="flex items-center gap-2">
                 <Bike className="size-4 text-primary" />
@@ -383,7 +383,7 @@ function LoginPage() {
 
             <Link
               to="/"
-              className="flex items-center justify-between rounded-lg border border-border bg-secondary/40 px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-foreground transition-colors hover:border-primary/50 hover:bg-secondary"
+              className="flex items-center justify-between rounded-lg border border-border bg-secondary/40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-foreground transition-colors hover:border-primary/50 hover:bg-secondary"
             >
               <span className="flex items-center gap-2">
                 <Radio className="size-4 text-primary" />
@@ -396,7 +396,7 @@ function LoginPage() {
               <Link
                 to="/admin"
                 {...(isModeratorRole(user.role) ? { search: { tab: "news" } as never } : {})}
-                className="flex items-center justify-between rounded-lg border border-primary/40 bg-primary/10 px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-primary/20"
+                className="flex items-center justify-between rounded-lg border border-primary/40 bg-primary/10 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-primary/20"
               >
                 <span className="flex items-center gap-2">
                   <ShieldCheck className="size-4" />
@@ -411,7 +411,7 @@ function LoginPage() {
             <button
               type="button"
               onClick={logout}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 py-2.5 font-mono text-xs uppercase text-destructive transition-colors hover:bg-destructive/20"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 py-2.5 text-xs uppercase text-destructive transition-colors hover:bg-destructive/20"
             >
               <LogOut className="size-4" />
               Sign Out of Terminal
@@ -432,7 +432,7 @@ function LoginPage() {
 
               <div className="mt-6 space-y-4">
                 <div>
-                  <label className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-1.5">
                     Phone or Email Address
                   </label>
                   <input
@@ -488,7 +488,7 @@ function LoginPage() {
                   <div className="absolute inset-0 flex items-center">
                     <div className="w-full border-t border-border/50" />
                   </div>
-                  <span className="relative bg-card px-3 text-[10px] font-mono tracking-wider text-muted-foreground uppercase">
+                  <span className="relative bg-card px-3 text-[10px] tracking-wider text-muted-foreground uppercase">
                     OR
                   </span>
                 </div>
@@ -531,7 +531,7 @@ function LoginPage() {
               <p className="font-display text-sm font-bold uppercase tracking-wider text-foreground">
                 Signing you in…
               </p>
-              <p className="font-mono text-xs text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Preparing your REVV cockpit
               </p>
             </div>
@@ -546,7 +546,7 @@ function LoginPage() {
                   setStep("identifier");
                   setErrorMessage(null);
                 }}
-                className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
+                className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
               >
                 <ArrowLeft className="size-4" />
                 Change identifier
@@ -557,7 +557,7 @@ function LoginPage() {
                   <h3 className="font-display text-lg font-black uppercase tracking-tight text-foreground">
                     Verification Passcode
                   </h3>
-                  <span className="font-mono text-[10px] uppercase text-primary font-bold">
+                  <span className="text-[10px] uppercase text-primary font-bold">
                     6-DIGIT OTP
                   </span>
                 </div>
@@ -567,7 +567,7 @@ function LoginPage() {
                 </p>
 
                 {import.meta.env.DEV && devOtpEcho && (
-                  <div className="mt-3 rounded-lg border border-primary/30 bg-primary/10 p-3 font-mono text-xs text-primary">
+                  <div className="mt-3 rounded-lg border border-primary/30 bg-primary/10 p-3 text-xs text-primary">
                     <span className="font-bold">Dev/Echo OTP:</span> {devOtpEcho}
                   </div>
                 )}
@@ -605,13 +605,13 @@ function LoginPage() {
                 {errorMessage && <p className="mt-3 text-xs text-destructive">{errorMessage}</p>}
 
                 {step === "verifying" && (
-                  <div className="mt-4 flex items-center justify-center gap-2 font-mono text-xs text-primary">
+                  <div className="mt-4 flex items-center justify-center gap-2 text-xs text-primary">
                     <Loader2 className="size-4 animate-spin" />
                     <span>Verifying security credentials…</span>
                   </div>
                 )}
 
-                <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4 text-xs font-mono">
+                <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4 text-xs">
                   <span className="text-muted-foreground">Didn't receive the passcode?</span>
                   {resendIn > 0 ? (
                     <span className="text-muted-foreground">Resend in {resendIn}s</span>

@@ -95,7 +95,7 @@ export function RiderOverviewPanel({ profile }: RiderOverviewPanelProps) {
               key={item.label}
               className="rounded-xl border border-border/70 bg-secondary/30 px-3 py-2.5"
             >
-              <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-muted-foreground">
+              <div className="flex items-center gap-1.5 text-[10px] uppercase text-muted-foreground">
                 <Icon className="size-3 text-primary" />
                 <span>{item.label}</span>
               </div>

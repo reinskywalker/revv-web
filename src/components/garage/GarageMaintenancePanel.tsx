@@ -366,7 +366,7 @@ export function GarageMaintenancePanel({
               value={replacedMileage}
               onChange={(e) => setReplacedMileage(formatThousandsDot(e.target.value))}
               placeholder="Replaced at km (e.g. 3.000)"
-              className="min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs font-mono text-foreground"
+              className="min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs text-foreground"
             />
             <div className="flex gap-1.5">
               <input
@@ -375,7 +375,7 @@ export function GarageMaintenancePanel({
                 value={customIntervalKm}
                 onChange={(e) => setCustomIntervalKm(formatThousandsDot(e.target.value))}
                 placeholder="Every km"
-                className="w-1/2 min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs font-mono text-foreground"
+                className="w-1/2 min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs text-foreground"
               />
               <input
                 type="number"
@@ -383,7 +383,7 @@ export function GarageMaintenancePanel({
                 value={customIntervalMonths}
                 onChange={(e) => setCustomIntervalMonths(e.target.value)}
                 placeholder="Months"
-                className="w-1/2 min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs font-mono text-foreground"
+                className="w-1/2 min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs text-foreground"
               />
             </div>
             <input
@@ -392,7 +392,7 @@ export function GarageMaintenancePanel({
               value={compPrice}
               onChange={(e) => setCompPrice(formatThousandsDot(e.target.value))}
               placeholder="Price Rp (optional)"
-              className="min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs font-mono text-foreground"
+              className="min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs text-foreground"
             />
           </div>
           <div className="flex justify-end gap-2">
@@ -439,14 +439,14 @@ export function GarageMaintenancePanel({
               value={serviceMileage}
               onChange={(e) => setServiceMileage(formatThousandsDot(e.target.value))}
               placeholder="Mileage km (e.g. 3.000)"
-              className="min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs font-mono text-foreground"
+              className="min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs text-foreground"
             />
             <div className="flex gap-1.5">
               <select
                 aria-label="Service currency"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="min-h-[40px] w-20 rounded-lg border border-border bg-card px-2 text-xs font-mono text-foreground"
+                className="min-h-[40px] w-20 rounded-lg border border-border bg-card px-2 text-xs text-foreground"
               >
                 {SERVICE_CURRENCIES.map((code) => (
                   <option key={code} value={code}>
@@ -469,7 +469,7 @@ export function GarageMaintenancePanel({
               value={logIntervalKm}
               onChange={(e) => setLogIntervalKm(formatThousandsDot(e.target.value))}
               placeholder="Next every km"
-              className="min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs font-mono text-foreground"
+              className="min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs text-foreground"
             />
             <input
               type="number"
@@ -477,7 +477,7 @@ export function GarageMaintenancePanel({
               value={logIntervalMonths}
               onChange={(e) => setLogIntervalMonths(e.target.value)}
               placeholder="Next every months"
-              className="min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs font-mono text-foreground"
+              className="min-h-[40px] rounded-lg border border-border bg-card px-2.5 text-xs text-foreground"
             />
             <input
               value={workshop}
@@ -569,7 +569,7 @@ export function GarageMaintenancePanel({
                           {comp.brand_or_spec}
                         </p>
                       )}
-                      <p className="text-[11px] font-mono text-muted-foreground">
+                      <p className="text-[11px] text-muted-foreground">
                         Last {comp.last_replaced_mileage.toLocaleString("id-ID")} km
                         {typeof comp.interval_km === "number"
                           ? ` · Every ${comp.interval_km.toLocaleString("id-ID")} km`
@@ -634,7 +634,7 @@ export function GarageMaintenancePanel({
                             ? `${remainingKm.toLocaleString("id-ID")} km remaining`
                             : "On track"}
                       </span>
-                      <span className="font-mono text-muted-foreground">{pct}% used</span>
+                      <span className="text-muted-foreground">{pct}% used</span>
                     </div>
                     <div className="h-1.5 w-full rounded-full bg-border/60 overflow-hidden">
                       <div
@@ -662,7 +662,7 @@ export function GarageMaintenancePanel({
                   {log.service_type}
                   {log.part_name_or_brand ? ` — ${log.part_name_or_brand}` : ""}
                 </div>
-                <div className="text-[11px] font-mono text-muted-foreground">
+                <div className="text-[11px] text-muted-foreground">
                   {log.service_date.slice(0, 10)} · {log.mileage_at_service.toLocaleString("id-ID")}{" "}
                   km
                   {log.custom_interval_km
@@ -738,28 +738,28 @@ export function GarageMaintenancePanel({
             value={editCompReplacedKm}
             onChange={(e) => setEditCompReplacedKm(formatThousandsDot(e.target.value))}
             placeholder="Last replaced mileage (km)"
-            className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+            className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
           />
           <div className="grid grid-cols-2 gap-2">
             <input
               value={editCompIntervalKm}
               onChange={(e) => setEditCompIntervalKm(formatThousandsDot(e.target.value))}
               placeholder="Every km (e.g. 3.000)"
-              className="rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+              className="rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
             />
             <input
               type="number"
               value={editCompIntervalMonths}
               onChange={(e) => setEditCompIntervalMonths(e.target.value)}
               placeholder="Every months"
-              className="rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+              className="rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
             />
           </div>
           <input
             value={editCompPrice}
             onChange={(e) => setEditCompPrice(formatThousandsDot(e.target.value))}
             placeholder="Price Rp (optional)"
-            className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+            className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
           />
           <label className="flex items-center gap-2 text-xs">
             <input
@@ -830,20 +830,20 @@ export function GarageMaintenancePanel({
               value={editLogKm}
               onChange={(e) => setEditLogKm(formatThousandsDot(e.target.value))}
               placeholder="Odometer"
-              className="rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+              className="rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
             />
             <input
               value={editLogIntervalKm}
               onChange={(e) => setEditLogIntervalKm(formatThousandsDot(e.target.value))}
               placeholder="Every km"
-              className="rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+              className="rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
             />
             <input
               type="number"
               value={editLogIntervalMonths}
               onChange={(e) => setEditLogIntervalMonths(e.target.value)}
               placeholder="Months"
-              className="rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+              className="rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
             />
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -852,7 +852,7 @@ export function GarageMaintenancePanel({
                 aria-label="Edit service currency"
                 value={editLogCurrency}
                 onChange={(e) => setEditLogCurrency(e.target.value)}
-                className="w-20 rounded-lg border border-border bg-secondary/40 px-2 py-2 text-xs font-mono"
+                className="w-20 rounded-lg border border-border bg-secondary/40 px-2 py-2 text-xs"
               >
                 {Array.from(new Set([...SERVICE_CURRENCIES, editLogCurrency])).map((code) => (
                   <option key={code} value={code}>

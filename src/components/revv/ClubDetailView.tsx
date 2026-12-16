@@ -561,7 +561,7 @@ export function ClubDetailView({ communityId }: ClubDetailViewProps) {
                       </span>
                     )}
                     {community.custom_tag && (
-                      <span className="inline-flex items-center rounded-md border border-primary/40 bg-primary/15 px-2 py-0.5 font-mono text-xs font-extrabold tracking-wider text-primary">
+                      <span className="inline-flex items-center rounded-md border border-primary/40 bg-primary/15 px-2 py-0.5 text-xs font-extrabold tracking-wider text-primary">
                         [{community.custom_tag}]
                       </span>
                     )}
@@ -579,7 +579,7 @@ export function ClubDetailView({ communityId }: ClubDetailViewProps) {
                       (community.boost_count ?? 0) >= 1) && <VerifiedCheckBadge size={20} />}
                   </h1>
                   {community.slug && (
-                    <p className="mt-0.5 font-mono text-xs text-primary/90">
+                    <p className="mt-0.5 text-xs text-primary/90">
                       revv.one/clubs/{community.slug}
                     </p>
                   )}
@@ -651,7 +651,7 @@ export function ClubDetailView({ communityId }: ClubDetailViewProps) {
                 <button
                   type="button"
                   onClick={() => setShowMembersPopup(true)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/50 px-3 py-1 font-mono text-xs font-semibold text-foreground transition hover:border-primary/50 hover:bg-secondary"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/50 px-3 py-1 text-xs font-semibold text-foreground transition hover:border-primary/50 hover:bg-secondary"
                 >
                   <Users className="h-3.5 w-3.5 text-primary" />
                   <span>
@@ -662,7 +662,7 @@ export function ClubDetailView({ communityId }: ClubDetailViewProps) {
                 {!community.is_official && (
                   <span
                     title="Boost this club inside REVV Mobile App"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/15 px-3 py-1 font-mono text-xs font-bold text-primary"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/15 px-3 py-1 text-xs font-bold text-primary"
                   >
                     <Flame className="h-3.5 w-3.5" />
                     {community.boost_count
@@ -671,7 +671,7 @@ export function ClubDetailView({ communityId }: ClubDetailViewProps) {
                   </span>
                 )}
                 {(community.post_slow_mode_seconds ?? 0) > 0 && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-warning/40 bg-warning/10 px-2.5 py-1 font-mono text-xs text-warning">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-warning/40 bg-warning/10 px-2.5 py-1 text-xs text-warning">
                     <Clock className="h-3 w-3" />
                     Post Slow Mode: {community.post_slow_mode_seconds}s
                   </span>
@@ -1030,7 +1030,7 @@ export function ClubDetailView({ communityId }: ClubDetailViewProps) {
                               {ch.is_locked_by_downgrade ? (
                                 <Lock className="ml-auto h-3.5 w-3.5 shrink-0 text-amber-500" />
                               ) : (ch.slow_mode_seconds ?? 0) > 0 ? (
-                                <span className="ml-auto rounded bg-warning/15 px-1.5 py-0.5 font-mono text-[10px] text-warning">
+                                <span className="ml-auto rounded bg-warning/15 px-1.5 py-0.5 text-[10px] text-warning">
                                   {ch.slow_mode_seconds}s
                                 </span>
                               ) : null}

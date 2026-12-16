@@ -5,6 +5,7 @@ import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { RichHtmlContent } from "@/components/revv/RichHtmlContent";
 import { fetchLegalDocuments, type LegalDocumentItem } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
+import { useI18n, type WebLocale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/legal/$slug")({
@@ -20,9 +21,66 @@ export const Route = createFileRoute("/legal/$slug")({
   component: LegalDocumentDetailPage,
 });
 
+const LEGAL_DETAIL_COPY: Record<
+  WebLocale,
+  {
+    backAll: string;
+    loading: string;
+    notFoundTitle: string;
+    notFoundBody: string;
+    browseAll: string;
+    updatedPrefix: string;
+    otherDocs: string;
+    dateLocale: string;
+  }
+> = {
+  en: {
+    backAll: "All Privacy & Legal Documents",
+    loading: "Loading document…",
+    notFoundTitle: "Document not found",
+    notFoundBody: "This legal document may have moved or been archived.",
+    browseAll: "Browse all legal documents",
+    updatedPrefix: "Updated",
+    otherDocs: "Other Legal & Compliance Documents",
+    dateLocale: "en-US",
+  },
+  id: {
+    backAll: "Semua Dokumen Privasi & Legal",
+    loading: "Memuat dokumen…",
+    notFoundTitle: "Dokumen tidak ditemukan",
+    notFoundBody: "Dokumen legal ini mungkin sudah dipindahkan atau diarsipkan.",
+    browseAll: "Lihat semua dokumen legal",
+    updatedPrefix: "Diperbarui",
+    otherDocs: "Dokumen Legal & Kepatuhan Lainnya",
+    dateLocale: "id-ID",
+  },
+  ja: {
+    backAll: "プライバシー・法務ドキュメント一覧",
+    loading: "ドキュメントを読み込み中…",
+    notFoundTitle: "ドキュメントが見つかりません",
+    notFoundBody: "この法務ドキュメントは移動またはアーカイブされた可能性があります。",
+    browseAll: "すべての法務ドキュメントを見る",
+    updatedPrefix: "更新日",
+    otherDocs: "その他の法務・コンプライアンス文書",
+    dateLocale: "ja-JP",
+  },
+  de: {
+    backAll: "Alle Datenschutz- & Rechtsdokumente",
+    loading: "Dokument wird geladen…",
+    notFoundTitle: "Dokument nicht gefunden",
+    notFoundBody: "Dieses Rechtsdokument wurde möglicherweise verschoben oder archiviert.",
+    browseAll: "Alle Rechtsdokumente ansehen",
+    updatedPrefix: "Aktualisiert",
+    otherDocs: "Weitere Rechts- & Compliance-Dokumente",
+    dateLocale: "de-DE",
+  },
+};
+
 function LegalDocumentDetailPage() {
   const { slug } = Route.useParams();
   const { isAuthenticated } = useAuth();
+  const { locale } = useI18n();
+  const copy = LEGAL_DETAIL_COPY[locale] ?? LEGAL_DETAIL_COPY.en;
   const [docs, setDocs] = useState<LegalDocumentItem[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -56,27 +114,25 @@ function LegalDocumentDetailPage() {
               className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground transition hover:text-primary"
             >
               <ArrowLeft className="size-4" />
-              All Privacy &amp; Legal Documents
+              {copy.backAll}
             </Link>
             {loading && (
               <span className="inline-flex items-center gap-2 text-xs font-medium text-panel-muted">
                 <RefreshCw className="size-3.5 animate-spin text-primary" />
-                Loading document…
+                {copy.loading}
               </span>
             )}
           </div>
 
           {!loading && !doc && (
             <div className="panel-card p-10 text-center">
-              <h1 className="text-xl font-bold text-panel-fg">Document not found</h1>
-              <p className="mt-2 text-sm text-panel-muted">
-                This legal document may have moved or been archived.
-              </p>
+              <h1 className="text-xl font-bold text-panel-fg">{copy.notFoundTitle}</h1>
+              <p className="mt-2 text-sm text-panel-muted">{copy.notFoundBody}</p>
               <Link
                 to="/privacy"
                 className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
               >
-                Browse all legal documents
+                {copy.browseAll}
               </Link>
             </div>
           )}
@@ -94,8 +150,8 @@ function LegalDocumentDetailPage() {
                   </span>
                 </div>
                 <span className="text-xs text-panel-muted">
-                  Updated{" "}
-                  {new Date(doc.updated_at).toLocaleDateString("en-US", {
+                  {copy.updatedPrefix}{" "}
+                  {new Date(doc.updated_at).toLocaleDateString(copy.dateLocale, {
                     month: "short",
                     day: "numeric",
                     year: "numeric",
@@ -114,7 +170,7 @@ function LegalDocumentDetailPage() {
           {otherDocs.length > 0 && (
             <section className="mt-10 border-t border-panel-border pt-8">
               <h2 className="text-sm font-bold uppercase tracking-wider text-panel-muted">
-                Other Legal &amp; Compliance Documents
+                {copy.otherDocs}
               </h2>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 {otherDocs.map((other) => (

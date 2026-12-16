@@ -52,7 +52,7 @@ export function UpdateOdometerModal({ bike, onClose, onUpdated, onError }: Odome
         <div>
           <label
             htmlFor="odometer-km"
-            className="text-[11px] font-mono uppercase text-muted-foreground block mb-1"
+            className="text-[11px] uppercase text-muted-foreground block mb-1"
           >
             Current Odometer (km)
           </label>
@@ -174,7 +174,7 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
       <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+            <label className="text-[11px] uppercase text-muted-foreground block mb-1">
               Nickname
             </label>
             <input
@@ -185,7 +185,7 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
             />
           </div>
           <div>
-            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+            <label className="text-[11px] uppercase text-muted-foreground block mb-1">
               Plate Number
             </label>
             <input
@@ -196,7 +196,7 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
             />
           </div>
           <div>
-            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+            <label className="text-[11px] uppercase text-muted-foreground block mb-1">
               Transmission
             </label>
             <select
@@ -211,7 +211,7 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
             </select>
           </div>
           <div>
-            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+            <label className="text-[11px] uppercase text-muted-foreground block mb-1">
               Model Year
             </label>
             <select
@@ -228,7 +228,7 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+            <label className="text-[11px] uppercase text-muted-foreground block mb-1">
               Odometer (km)
             </label>
             <input
@@ -236,11 +236,11 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
               inputMode="numeric"
               value={mileage}
               onChange={(e) => setMileage(formatThousandsDot(e.target.value))}
-              className="w-full min-h-[44px] rounded-xl border border-border bg-secondary/40 px-3 py-2 text-sm font-mono text-foreground"
+              className="w-full min-h-[44px] rounded-xl border border-border bg-secondary/40 px-3 py-2 text-sm text-foreground"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+            <label className="text-[11px] uppercase text-muted-foreground block mb-1">
               Engine Spec
             </label>
             <input
@@ -252,7 +252,7 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
             />
           </div>
           <div>
-            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+            <label className="text-[11px] uppercase text-muted-foreground block mb-1">
               Front Tire
             </label>
             <input
@@ -264,7 +264,7 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
             />
           </div>
           <div>
-            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+            <label className="text-[11px] uppercase text-muted-foreground block mb-1">
               Rear Tire
             </label>
             <input
@@ -276,7 +276,7 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
             />
           </div>
           <div>
-            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+            <label className="text-[11px] uppercase text-muted-foreground block mb-1">
               Front PSI
             </label>
             <input
@@ -288,7 +288,7 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
             />
           </div>
           <div>
-            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+            <label className="text-[11px] uppercase text-muted-foreground block mb-1">
               Rear PSI
             </label>
             <input
@@ -300,7 +300,7 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
+            <label className="text-[11px] uppercase text-muted-foreground block mb-1">
               Specs Notes
             </label>
             <input

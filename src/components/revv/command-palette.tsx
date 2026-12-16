@@ -53,7 +53,7 @@ export function CommandPalette({ open, onOpenChange, groups }: CommandPalettePro
                 placeholder="Jump to workspace, tool, or route..."
                 className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
               />
-              <kbd className="hidden rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline-block">
+              <kbd className="hidden rounded border border-border bg-secondary px-1.5 py-0.5 text-[10px] text-muted-foreground sm:inline-block">
                 ESC
               </kbd>
             </div>
@@ -82,7 +82,7 @@ export function CommandPalette({ open, onOpenChange, groups }: CommandPalettePro
                             <Icon className="size-4 shrink-0 text-muted-foreground" />
                             <span className="truncate font-medium">{target.label}</span>
                           </span>
-                          <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
+                          <span className="shrink-0 text-[11px] text-muted-foreground">
                             {target.to}
                             {target.search?.["tab"] ? `?${target.search["tab"]}` : ""}
                           </span>

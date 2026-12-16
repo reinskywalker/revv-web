@@ -515,7 +515,7 @@ export function AdminCosmeticsPanel() {
 
             {!editingExistingCode && (
               <div>
-                <label className="text-xs font-mono uppercase text-muted-foreground">
+                <label className="text-xs uppercase text-muted-foreground">
                   Unique Code (snake_case)
                 </label>
                 <input
@@ -529,7 +529,7 @@ export function AdminCosmeticsPanel() {
             )}
 
             <div>
-              <label className="text-xs font-mono uppercase text-muted-foreground">Title</label>
+              <label className="text-xs uppercase text-muted-foreground">Title</label>
               <input
                 required
                 value={title}
@@ -540,7 +540,7 @@ export function AdminCosmeticsPanel() {
             </div>
 
             <div>
-              <label className="text-xs font-mono uppercase text-muted-foreground">
+              <label className="text-xs uppercase text-muted-foreground">
                 Description
               </label>
               <textarea
@@ -554,7 +554,7 @@ export function AdminCosmeticsPanel() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-mono uppercase text-muted-foreground">
+                <label className="text-xs uppercase text-muted-foreground">
                   Source Track
                 </label>
                 <select
@@ -570,7 +570,7 @@ export function AdminCosmeticsPanel() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-mono uppercase text-muted-foreground">
+                <label className="text-xs uppercase text-muted-foreground">
                   Unlock Condition
                 </label>
                 <select
@@ -590,7 +590,7 @@ export function AdminCosmeticsPanel() {
 
             {conditionType !== "none" && (
               <div>
-                <label className="text-xs font-mono uppercase text-muted-foreground">
+                <label className="text-xs uppercase text-muted-foreground">
                   Condition Target Code (e.g. odometer, special_century, event slug)
                 </label>
                 <input
@@ -603,7 +603,7 @@ export function AdminCosmeticsPanel() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-mono uppercase text-muted-foreground">
+                <label className="text-xs uppercase text-muted-foreground">
                   Indonesia Price (IDR)
                 </label>
                 <input
@@ -616,7 +616,7 @@ export function AdminCosmeticsPanel() {
                 />
               </div>
               <div>
-                <label className="text-xs font-mono uppercase text-muted-foreground">
+                <label className="text-xs uppercase text-muted-foreground">
                   Global Master (USD Cents)
                 </label>
                 <input
@@ -632,7 +632,7 @@ export function AdminCosmeticsPanel() {
 
             <div>
               <div className="flex items-center justify-between">
-                <label className="text-xs font-mono uppercase text-muted-foreground">
+                <label className="text-xs uppercase text-muted-foreground">
                   Lottie JSON (Max 200 KB)
                 </label>
                 <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-primary hover:underline">
@@ -651,7 +651,7 @@ export function AdminCosmeticsPanel() {
                 value={lottieRaw}
                 onChange={(e) => handleLottieTextChange(e.target.value)}
                 placeholder='{"v":"5.7.4","fr":30,"ip":0,"op":90,"w":200,"h":200,"layers":[...]}'
-                className="mt-1 w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+                className="mt-1 w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
               />
               {lottiePreview && (
                 <div className="mt-2 flex items-center gap-3 rounded-lg border border-border/60 bg-background/60 p-3">
@@ -687,7 +687,7 @@ export function AdminCosmeticsPanel() {
                     {r.region_code} · {r.currency_code}
                   </code>
                 </div>
-                <p className="mt-2 font-mono text-xs text-muted-foreground">
+                <p className="mt-2 text-xs text-muted-foreground">
                   FX Rate: {r.usd_to_local_rate} · Discount Factor: {r.discount_factor}x
                 </p>
               </div>
@@ -715,7 +715,7 @@ export function AdminCosmeticsPanel() {
                   };
                   return (
                     <tr key={p.plan_key}>
-                      <td className="px-4 py-3 font-mono text-xs">{p.plan_key}</td>
+                      <td className="px-4 py-3 text-xs">{p.plan_key}</td>
                       <td className="px-4 py-3 text-xs">
                         <span className="font-semibold">{p.brand_name}</span>
                         <div className="text-muted-foreground">
@@ -745,7 +745,7 @@ export function AdminCosmeticsPanel() {
                               [p.plan_key]: { ...d, usd: e.target.value },
                             }))
                           }
-                          className="w-28 rounded border border-border bg-secondary/40 px-2 py-1 font-mono text-xs"
+                          className="w-28 rounded border border-border bg-secondary/40 px-2 py-1 text-xs"
                         />
                       </td>
                       <td className="px-4 py-3">
@@ -759,7 +759,7 @@ export function AdminCosmeticsPanel() {
                               [p.plan_key]: { ...d, idr: e.target.value },
                             }))
                           }
-                          className="w-32 rounded border border-border bg-secondary/40 px-2 py-1 font-mono text-xs"
+                          className="w-32 rounded border border-border bg-secondary/40 px-2 py-1 text-xs"
                         />
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -805,13 +805,13 @@ export function AdminCosmeticsPanel() {
         <form onSubmit={(e) => void handleSavePlanModal(e)} className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Tier Enum
               </label>
               <select
                 value={planTierCode}
                 onChange={(e) => setPlanTierCode(e.target.value)}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
               >
                 <option value="rookie">rookie (Free / Ignition)</option>
                 <option value="street">street (Throttle / Pass)</option>
@@ -821,7 +821,7 @@ export function AdminCosmeticsPanel() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Plan Name (Brand)
               </label>
               <input
@@ -834,7 +834,7 @@ export function AdminCosmeticsPanel() {
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Label
               </label>
               <input
@@ -845,7 +845,7 @@ export function AdminCosmeticsPanel() {
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                   USD Cents
                 </label>
                 <input
@@ -853,11 +853,11 @@ export function AdminCosmeticsPanel() {
                   min={0}
                   value={planUsdCents}
                   onChange={(e) => setPlanUsdCents(e.target.value)}
-                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
                 />
               </div>
               <div>
-                <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+                <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                   IDR Override
                 </label>
                 <input
@@ -865,14 +865,14 @@ export function AdminCosmeticsPanel() {
                   min={0}
                   value={planIdrOverride}
                   onChange={(e) => setPlanIdrOverride(e.target.value)}
-                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+                  className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs"
                 />
               </div>
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+            <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
               Description / Tagline
             </label>
             <textarea
@@ -884,7 +884,7 @@ export function AdminCosmeticsPanel() {
           </div>
 
           <div className="rounded-xl border border-border/80 bg-secondary/20 p-3.5">
-            <div className="mb-2.5 font-mono text-[11px] font-bold uppercase text-primary">
+            <div className="mb-2.5 text-[11px] font-bold uppercase text-primary">
               Entitlement Limits (limits_json · -1 = Unlimited)
             </div>
             <div className="grid gap-2.5 sm:grid-cols-3">
@@ -901,7 +901,7 @@ export function AdminCosmeticsPanel() {
                 { key: "ride_log_days", label: "Ride Log Days" },
               ].map((field) => (
                 <div key={field.key}>
-                  <label className="mb-0.5 block font-mono text-[10px] text-muted-foreground">
+                  <label className="mb-0.5 block text-[10px] text-muted-foreground">
                     {field.label}
                   </label>
                   <input
@@ -913,7 +913,7 @@ export function AdminCosmeticsPanel() {
                         [field.key]: Number(e.target.value),
                       }))
                     }
-                    className="w-full rounded border border-border bg-card px-2 py-1.5 font-mono text-xs"
+                    className="w-full rounded border border-border bg-card px-2 py-1.5 text-xs"
                   />
                 </div>
               ))}

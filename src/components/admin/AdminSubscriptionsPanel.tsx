@@ -297,7 +297,7 @@ export function AdminSubscriptionsPanel({
           <p className="font-display mt-2 text-3xl font-black text-foreground">
             {data?.active_count ?? 0}
           </p>
-          <p className="mt-1 font-mono text-[11px] text-muted-foreground">
+          <p className="mt-1 text-[11px] text-muted-foreground">
             Granted role paid_user + verified frame
           </p>
         </div>
@@ -310,7 +310,7 @@ export function AdminSubscriptionsPanel({
           <p className="font-display mt-2 text-3xl font-black text-foreground">
             {verifiedEquippedCount}
           </p>
-          <p className="mt-1 font-mono text-[11px] text-muted-foreground">
+          <p className="mt-1 text-[11px] text-muted-foreground">
             Sea-blue &amp; tosca curved aura equipped
           </p>
         </div>
@@ -323,7 +323,7 @@ export function AdminSubscriptionsPanel({
           <p className="font-display mt-2 text-3xl font-black text-foreground">
             {consecutiveCount}
           </p>
-          <p className="mt-1 font-mono text-[11px] text-muted-foreground">
+          <p className="mt-1 text-[11px] text-muted-foreground">
             Streak &ge; 2 consecutive months
           </p>
         </div>
@@ -336,7 +336,7 @@ export function AdminSubscriptionsPanel({
           <p className="font-display mt-2 text-3xl font-black text-foreground">
             {data?.total_count ?? 0}
           </p>
-          <p className="mt-1 font-mono text-[11px] text-muted-foreground">
+          <p className="mt-1 text-[11px] text-muted-foreground">
             Feature limits deferred to billing launch
           </p>
         </div>
@@ -352,14 +352,14 @@ export function AdminSubscriptionsPanel({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search @username, name, email..."
-              className="w-full rounded-lg border border-border bg-secondary/40 py-1.5 pl-8 pr-3 font-mono text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+              className="w-full rounded-lg border border-border bg-secondary/40 py-1.5 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
             />
           </div>
 
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-lg border border-border bg-secondary/40 px-2.5 py-1.5 font-mono text-xs uppercase text-foreground"
+            className="rounded-lg border border-border bg-secondary/40 px-2.5 py-1.5 text-xs uppercase text-foreground"
           >
             <option value="all">All Status</option>
             <option value="active">Active</option>
@@ -370,7 +370,7 @@ export function AdminSubscriptionsPanel({
           <select
             value={tierFilter}
             onChange={(e) => setTierFilter(e.target.value)}
-            className="rounded-lg border border-border bg-secondary/40 px-2.5 py-1.5 font-mono text-xs uppercase text-foreground"
+            className="rounded-lg border border-border bg-secondary/40 px-2.5 py-1.5 text-xs uppercase text-foreground"
           >
             <option value="all">All Tiers</option>
             <option value="street">REVV Street</option>
@@ -382,7 +382,7 @@ export function AdminSubscriptionsPanel({
         <button
           type="button"
           onClick={() => openAssignModal()}
-          className="btn-primary inline-flex items-center justify-center gap-2 px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider"
+          className="btn-primary inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider"
         >
           <Plus className="size-3.5" />
           Set Paid Tier / Assign Frame
@@ -412,7 +412,7 @@ export function AdminSubscriptionsPanel({
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-4 py-10 text-center font-mono text-muted-foreground"
+                    className="px-4 py-10 text-center text-muted-foreground"
                   >
                     No paid user records match the current filters.
                   </td>
@@ -422,22 +422,22 @@ export function AdminSubscriptionsPanel({
                   <tr key={sub.id} className="hover:bg-secondary/15">
                     <td className="px-4 py-3">
                       <div className="font-semibold text-foreground">{sub.display_name}</div>
-                      <div className="font-mono text-[11px] text-muted-foreground">
+                      <div className="text-[11px] text-muted-foreground">
                         @{sub.username} &bull; role: {sub.user_role}
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase text-primary">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2.5 py-0.5 text-[11px] font-bold uppercase text-primary">
                         <Crown className="size-3" />
                         {formatTierName(sub.tier_code)}
                       </span>
-                      <div className="mt-1 font-mono text-[11px] uppercase text-muted-foreground">
+                      <div className="mt-1 text-[11px] uppercase text-muted-foreground">
                         {sub.billing_period} ({sub.duration_days ?? 30}d)
                       </div>
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[11px] font-bold uppercase ${
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold uppercase ${
                           sub.status === "Active"
                             ? "bg-emerald-500/20 text-emerald-400"
                             : "bg-destructive/20 text-destructive"
@@ -445,25 +445,25 @@ export function AdminSubscriptionsPanel({
                       >
                         {sub.status}
                       </span>
-                      <div className="mt-1 font-mono text-[11px] text-muted-foreground">
+                      <div className="mt-1 text-[11px] text-muted-foreground">
                         {sub.is_consecutive ? "Consecutive" : "Non-consecutive"} &bull;{" "}
                         {sub.consecutive_months} mo ({sub.total_paid_days}d)
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <div className="font-mono text-xs font-semibold text-foreground">
+                      <div className="text-xs font-semibold text-foreground">
                         {formatMoney(sub.amount, sub.currency)}
                       </div>
-                      <div className="font-mono text-[11px] text-muted-foreground">
+                      <div className="text-[11px] text-muted-foreground">
                         {sub.payment_channel || sub.payment_provider || "admin_manual"}
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <div className="inline-flex items-center gap-1 font-mono text-[11px] text-sky-400">
+                      <div className="inline-flex items-center gap-1 text-[11px] text-sky-400">
                         <BadgeCheck className="size-3.5" />
                         {sub.equipped_frame_code || "none"}
                       </div>
-                      <div className="font-mono text-[11px] text-muted-foreground">
+                      <div className="text-[11px] text-muted-foreground">
                         Until:{" "}
                         {sub.active_until
                           ? new Date(sub.active_until).toLocaleDateString()
@@ -475,7 +475,7 @@ export function AdminSubscriptionsPanel({
                         <button
                           type="button"
                           onClick={() => openAssignModal(sub.user_id, sub.tier_code)}
-                          className="btn-ghost px-2.5 py-1 font-mono text-[11px] uppercase"
+                          className="btn-ghost px-2.5 py-1 text-[11px] uppercase"
                         >
                           Edit Tier
                         </button>
@@ -483,7 +483,7 @@ export function AdminSubscriptionsPanel({
                           <button
                             type="button"
                             onClick={() => setPendingRevoke(sub)}
-                            className="inline-flex items-center gap-1 rounded-md border border-destructive/40 bg-destructive/10 px-2.5 py-1 font-mono text-[11px] uppercase text-destructive hover:bg-destructive/20"
+                            className="inline-flex items-center gap-1 rounded-md border border-destructive/40 bg-destructive/10 px-2.5 py-1 text-[11px] uppercase text-destructive hover:bg-destructive/20"
                           >
                             <ShieldX className="size-3" />
                             Revoke
@@ -510,7 +510,7 @@ export function AdminSubscriptionsPanel({
             {(data?.events ?? []).slice(0, 10).map((evt) => (
               <div
                 key={evt.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/50 bg-secondary/20 px-3 py-2 font-mono text-[11px]"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/50 bg-secondary/20 px-3 py-2 text-[11px]"
               >
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="size-3.5 text-emerald-400" />
@@ -543,13 +543,13 @@ export function AdminSubscriptionsPanel({
       >
         <form onSubmit={handleAssignSubmit} className="space-y-4">
           {modalError && (
-            <div className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 font-mono text-xs text-destructive">
+            <div className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
               {modalError}
             </div>
           )}
 
           <div>
-            <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+            <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
               Find Rider Account
             </label>
             <input
@@ -557,12 +557,12 @@ export function AdminSubscriptionsPanel({
               value={userSearch}
               onChange={(e) => setUserSearch(e.target.value)}
               placeholder="Filter users by @username, name or email..."
-              className="mb-2 w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+              className="mb-2 w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
             />
             <select
               value={selectedUserId}
               onChange={(e) => setSelectedUserId(e.target.value)}
-              className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+              className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
             >
               {pickerUsers.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -574,7 +574,7 @@ export function AdminSubscriptionsPanel({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Subscription Tier
               </label>
               <select
@@ -584,7 +584,7 @@ export function AdminSubscriptionsPanel({
                   setTierCode(nextTier);
                   applyTierDefaults(nextTier, billingPeriod, currency);
                 }}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               >
                 {tiers.map((t) => (
                   <option key={t.tier_code} value={t.tier_code}>
@@ -595,7 +595,7 @@ export function AdminSubscriptionsPanel({
             </div>
 
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Billing Period
               </label>
               <select
@@ -606,7 +606,7 @@ export function AdminSubscriptionsPanel({
                   setBillingPeriod(nextP);
                   applyTierDefaults(tierCode, nextP, currency);
                 }}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground disabled:opacity-50"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground disabled:opacity-50"
               >
                 <option value="weekly">Weekly (7 days)</option>
                 <option value="monthly">Monthly (30 days)</option>
@@ -619,7 +619,7 @@ export function AdminSubscriptionsPanel({
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Duration (Days)
               </label>
               <input
@@ -629,12 +629,12 @@ export function AdminSubscriptionsPanel({
                 disabled={tierCode === "rookie"}
                 value={durationDays}
                 onChange={(e) => setDurationDays(Number(e.target.value) || 30)}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
             </div>
 
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Currency
               </label>
               <select
@@ -645,7 +645,7 @@ export function AdminSubscriptionsPanel({
                   setCurrency(nextCur);
                   applyTierDefaults(tierCode, billingPeriod, nextCur);
                 }}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               >
                 <option value="IDR">IDR (Rp)</option>
                 <option value="USD">USD ($)</option>
@@ -653,7 +653,7 @@ export function AdminSubscriptionsPanel({
             </div>
 
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Amount ({currency})
               </label>
               <input
@@ -662,14 +662,14 @@ export function AdminSubscriptionsPanel({
                 disabled={tierCode === "rookie"}
                 value={amount}
                 onChange={(e) => setAmount(Number(e.target.value) || 0)}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
             </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Consecutive Months
               </label>
               <input
@@ -679,19 +679,19 @@ export function AdminSubscriptionsPanel({
                 disabled={tierCode === "rookie"}
                 value={consecutiveMonths}
                 onChange={(e) => setConsecutiveMonths(Number(e.target.value) || 1)}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
             </div>
 
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Payment Channel
               </label>
               <select
                 value={paymentChannel}
                 disabled={tierCode === "rookie"}
                 onChange={(e) => setPaymentChannel(e.target.value)}
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               >
                 <option value="admin_manual">Admin Grant</option>
                 <option value="google_play">Google Play</option>
@@ -703,7 +703,7 @@ export function AdminSubscriptionsPanel({
             </div>
 
             <div className="flex items-end pb-2">
-              <label className="inline-flex items-center gap-2 font-mono text-xs text-foreground">
+              <label className="inline-flex items-center gap-2 text-xs text-foreground">
                 <input
                   type="checkbox"
                   checked={isConsecutive}
@@ -716,7 +716,7 @@ export function AdminSubscriptionsPanel({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Paid By Label (Encrypted at Rest)
               </label>
               <input
@@ -724,11 +724,11 @@ export function AdminSubscriptionsPanel({
                 value={paidByLabel}
                 onChange={(e) => setPaidByLabel(e.target.value)}
                 placeholder="e.g. Manual Transfer / Admin Comp"
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
             </div>
             <div>
-              <label className="mb-1 block font-mono text-[11px] font-semibold uppercase text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
                 Admin Notes
               </label>
               <input
@@ -736,7 +736,7 @@ export function AdminSubscriptionsPanel({
                 value={adminNotes}
                 onChange={(e) => setAdminNotes(e.target.value)}
                 placeholder="Reason / tracker note..."
-                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs text-foreground"
+                className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               />
             </div>
           </div>
@@ -746,14 +746,14 @@ export function AdminSubscriptionsPanel({
               type="button"
               disabled={saving}
               onClick={() => setAssignOpen(false)}
-              className="btn-ghost px-4 py-2 font-mono text-xs uppercase"
+              className="btn-ghost px-4 py-2 text-xs uppercase"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="btn-primary inline-flex items-center gap-2 px-4 py-2 font-mono text-xs font-bold uppercase"
+              className="btn-primary inline-flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase"
             >
               {saving && <Loader2 className="size-3.5 animate-spin" />}
               Save Tier &amp; Sync Frame
