@@ -66,37 +66,37 @@ const PRIVACY_COPY: Record<WebLocale, PrivacyCopy> = {
         key: "collect",
         title: "1. Information We Collect",
         items: [
-          "Account & Profile: Email address (for passwordless OTP login), username, display name, optional bio, city/country, avatar, and Digital Garage bike details.",
-          "Location & Rides: GPS coordinates, route geometry, distance, ride duration, and lean-angle estimates recorded only when you actively start Free Roam or Turn-by-Turn Navigation.",
-          "Voice Intercom: Live voice audio is encrypted and streamed only to riders in your active ride room. Audio is processed on-device and never recorded or stored on our servers.",
-          "Community & Purchases: Posts, club messages, uploaded media (stored in Cloudflare R2), and Google Play / App Store subscription or digital item records.",
+          "Account & Profile: Your email address (for sign-in codes), username, display name, optional bio/city, avatar, and any bikes you add to your Digital Garage.",
+          "Location & Rides: Your route, distance, ride time, and lean-angle stats — only while you're actively running a ride or Free Roam.",
+          "Voice Chat: Live voice audio only streams to riders in your active group ride and is never recorded or saved.",
+          "Community & Purchases: Your posts, club messages, uploaded photos, and any memberships or digital items you pick up via Google Play or the App Store.",
         ],
       },
       {
         key: "use",
         title: "2. How We Use Your Data",
         items: [
-          "To power navigation, Road Captain group ride sync, 3D REVV.PLAY replays, Digital Garage logs, and REVV.BACKPACK items.",
-          "To share your profile, posts, or ride stats only according to your chosen privacy settings.",
-          "To integrate trusted services for maps, search, and billing (such as OpenFreeMap, Google services, Cloudflare R2, and Google Play / Apple App Store).",
-          "REVV never sells your personal data or location history to advertisers or data brokers.",
+          "To power navigation, group ride sync, 3D REVV.PLAY replays, Digital Garage reminders, and REVV.BACKPACK items.",
+          "To show your profile, posts, or ride stats only the way you choose in your privacy settings.",
+          "To keep maps, search, and store purchases working smoothly with trusted partners.",
+          "REVV never sells your personal info or where you ride to advertisers or data brokers.",
         ],
       },
       {
         key: "location",
-        title: "3. Location & Background Recording",
+        title: "3. Location & Ride Tracking",
         items: [
-          "REVV only records GPS while you run a ride session or Free Roam (including background tracking when your screen is off, if you grant permission).",
-          "Short accidental recordings under 0.3 km are automatically discarded to keep your history clean.",
+          "REVV only tracks your location while a ride session or Free Roam is running (including in the background when your screen is off, if you allow it).",
+          "Accidental pocket taps or tiny non-rides are automatically cleaned up so your logbook stays neat.",
         ],
       },
       {
         key: "controls",
         title: "4. Your Privacy Controls",
         items: [
-          "Turn on Stealth Mode in Free Roam to stay invisible on the nearby rider radar.",
+          "Turn on Stealth Mode in Free Roam whenever you want to ride off the radar.",
           "Hide your country, garage, or leaderboard ranking anytime in Privacy Settings.",
-          "Replacing your avatar, banner, or media automatically removes the previous file from cloud storage.",
+          "Whenever you swap out a profile photo or banner, the old one is cleanly removed.",
         ],
       },
       {
@@ -129,37 +129,37 @@ const PRIVACY_COPY: Record<WebLocale, PrivacyCopy> = {
         key: "collect",
         title: "1. Informasi yang Kami Kumpulkan",
         items: [
-          "Akun & Profil: Alamat email (untuk login OTP tanpa kata sandi), username, nama tampilan, bio/kota/negara opsional, foto profil, dan data motor di Garasi Digital.",
-          "Lokasi & Perjalanan: Koordinat GPS, rute, jarak tempuh, durasi, dan estimasi sudut kemiringan yang direkam hanya saat kamu menjalankan Free Roam atau Navigasi.",
-          "Voice Intercom: Suara grup dienkripsi dan hanya mengalir langsung ke peserta ruang riding aktif. Audio diproses di perangkat dan tidak pernah direkam atau disimpan di server.",
-          "Komunitas & Pembelian: Postingan, chat klub, media unggahan (disimpan di Cloudflare R2), serta catatan langganan dan item digital via Google Play / App Store.",
+          "Akun & Profil: Alamat email (untuk kode masuk), username, nama tampilan, bio/kota opsional, foto profil, dan data motor di Garasi Digital.",
+          "Lokasi & Perjalanan: Rute, jarak, durasi, dan catatan kemiringan yang direkam hanya saat kamu aktif menjalankan perjalanan atau Free Roam.",
+          "Suara Grup: Obrolan suara hanya mengalir langsung ke peserta riding aktif dan tidak pernah direkam atau disimpan.",
+          "Komunitas & Pembelian: Postingan, chat klub, foto yang kamu unggah, serta langganan atau item digital lewat Google Play / App Store.",
         ],
       },
       {
         key: "use",
         title: "2. Cara Kami Menggunakan Data",
         items: [
-          "Menjalankan navigasi, sinkronisasi rombongan Road Captain, replay 3D REVV.PLAY, catatan Garasi Digital, dan item REVV.BACKPACK.",
+          "Menjalankan navigasi, sinkronisasi rombongan Road Captain, replay 3D REVV.PLAY, pengingat Garasi Digital, dan item REVV.BACKPACK.",
           "Menampilkan profil, postingan, atau statistik riding sesuai pengaturan privasi yang kamu pilih.",
-          "Menggunakan layanan tepercaya untuk peta, pencarian, dan pembayaran (seperti OpenFreeMap, layanan Google, Cloudflare R2, dan Google Play / App Store).",
+          "Menjaga fitur peta, pencarian, dan pembelian toko berjalan lancar bersama mitra tepercaya.",
           "REVV tidak pernah menjual data pribadi atau riwayat lokasimu ke pengiklan atau pihak ketiga.",
         ],
       },
       {
         key: "location",
-        title: "3. Lokasi & Rekaman Latar Belakang",
+        title: "3. Lokasi & Rekaman Perjalanan",
         items: [
-          "REVV hanya merekam GPS saat kamu menjalankan sesi perjalanan atau Free Roam (termasuk saat layar mati jika kamu memberi izin).",
-          "Rekaman singkat tak sengaja di bawah 0,3 km otomatis dihapus agar riwayatmu tetap bersih.",
+          "REVV hanya melacak lokasi saat sesi perjalanan atau Free Roam berjalan (termasuk saat layar mati jika kamu memberi izin).",
+          "Salah pencet sebentar atau rekaman tak sengaja otomatis dibersihkan agar catatanmu tetap rapi.",
         ],
       },
       {
         key: "controls",
         title: "4. Kontrol Privasi Kamu",
         items: [
-          "Aktifkan Stealth Mode di Free Roam agar tidak terlihat di radar rider sekitar.",
+          "Aktifkan Stealth Mode di Free Roam kapan saja saat ingin riding santai tanpa terlihat di radar.",
           "Sembunyikan negara, garasi, atau peringkatmu di Leaderboard kapan saja melalui Pengaturan Privasi.",
-          "Saat kamu mengganti foto profil atau banner, file lama otomatis dihapus dari penyimpanan cloud.",
+          "Saat kamu mengganti foto profil atau banner, foto lama langsung dibersihkan.",
         ],
       },
       {
@@ -192,10 +192,10 @@ const PRIVACY_COPY: Record<WebLocale, PrivacyCopy> = {
         key: "collect",
         title: "1. 収集する情報",
         items: [
-          "アカウントとプロフィール：メールアドレス（OTPログイン用）、ユーザー名、表示名、任意の地域・自己紹介、アバター、デジタルガレージのバイク情報。",
-          "位置情報と走行データ：フリーロームまたはナビゲーションを開始した時のみ記録されるGPS座標、ルート、距離、走行時間、バンク角の推定値。",
-          "ボイスインターコム：通話音声は暗号化され、参加中のルーム内のみでリアルタイムに配信されます。サーバーに録音・保存されることはありません。",
-          "コミュニティと購入：投稿、クラブメッセージ、アップロード画像（Cloudflare R2に保存）、Google Play / App Storeの購入・サブスクリプション記録。",
+          "アカウントとプロフィール：メールアドレス（ログインコード用）、ユーザー名、表示名、任意の地域・自己紹介、アバター、デジタルガレージのバイク情報。",
+          "位置情報と走行データ：フリーロームまたはナビを開始した時のみ記録されるルート、距離、走行時間、バンク角の記録。",
+          "グループ通話：通話音声は参加中のメンバー間でのみリアルタイムに配信され、録音・保存されることはありません。",
+          "コミュニティと購入：投稿、クラブメッセージ、アップロード画像、Google Play / App Storeでの購入記録。",
         ],
       },
       {
@@ -204,16 +204,16 @@ const PRIVACY_COPY: Record<WebLocale, PrivacyCopy> = {
         items: [
           "ナビゲーション、グループ走行の同期、3Dリプレイ（REVV.PLAY）、デジタルガレージ、REVV.BACKPACKの提供のため。",
           "選択されたプライバシー設定に従い、プロフィールや走行記録を表示するため。",
-          "地図・検索・決済のための信頼できる外部サービス（OpenFreeMap、Googleサービス、Cloudflare R2、Google Play / App Store等）との連携のため。",
+          "地図・検索・ストア決済を信頼できるパートナーと連携してスムーズに提供するため。",
           "REVVが個人データや位置情報履歴を第三者に販売することは一切ありません。",
         ],
       },
       {
         key: "location",
-        title: "3. 位置情報とバックグラウンド記録",
+        title: "3. 位置情報と走行記録",
         items: [
-          "GPS記録は走行セッションまたはフリーローム実行中のみ行われます（許可した場合、画面オフ時も記録されます）。",
-          "0.3km未満の誤記録は自動的に破棄されます。",
+          "位置情報の記録は走行セッションまたはフリーローム実行中のみ行われます（許可した場合、画面オフ時も記録されます）。",
+          "ポケットでの誤操作など短い記録は自動的に整理され、ログをきれいに保ちます。",
         ],
       },
       {
@@ -222,7 +222,7 @@ const PRIVACY_COPY: Record<WebLocale, PrivacyCopy> = {
         items: [
           "フリーロームのステルスモードで周辺レーダーから位置を隠せます。",
           "国・ガレージ・ランキング表示はプライバシー設定からいつでも非表示にできます。",
-          "アバターやバナーを差し替えると、古いファイルはクラウドから自動削除されます。",
+          "アバターやバナーを差し替えると、古い画像はきれいに削除されます。",
         ],
       },
       {
@@ -255,10 +255,10 @@ const PRIVACY_COPY: Record<WebLocale, PrivacyCopy> = {
         key: "collect",
         title: "1. Welche Daten wir erheben",
         items: [
-          "Konto & Profil: E-Mail-Adresse (für passwortlosen OTP-Login), Benutzername, Anzeigename, optionale Stadt/Land, Profilbild und Bike-Daten in der Digitalen Garage.",
-          "Standort & Fahrten: GPS-Koordinaten, Route, Distanz, Fahrzeit und Schräglagen-Schätzungen — nur wenn du Free Roam oder Navigation aktiv startest.",
-          "Sprachfunk: Gruppen-Audio wird verschlüsselt und nur live an Teilnehmer deines aktiven Raums übertragen. Es wird niemals aufgezeichnet oder gespeichert.",
-          "Community & Käufe: Beiträge, Club-Nachrichten, hochgeladene Medien (gespeichert auf Cloudflare R2) sowie Google Play / App Store Kauf- und Abo-Nachweise.",
+          "Konto & Profil: E-Mail-Adresse (für Anmeldecodes), Benutzername, Anzeigename, optionale Stadt/Bio, Profilbild und Bike-Daten in der Digitalen Garage.",
+          "Standort & Fahrten: Route, Distanz, Fahrzeit und Schräglagen-Statistiken — nur während du aktiv eine Fahrt oder Free Roam startest.",
+          "Sprachfunk: Gruppen-Audio wird nur live an Teilnehmer deines aktiven Raums übertragen und niemals aufgezeichnet oder gespeichert.",
+          "Community & Käufe: Beiträge, Club-Nachrichten, hochgeladene Fotos sowie Käufe oder Mitgliedschaften über Google Play oder den App Store.",
         ],
       },
       {
@@ -267,16 +267,16 @@ const PRIVACY_COPY: Record<WebLocale, PrivacyCopy> = {
         items: [
           "Für Navigation, Road-Captain-Gruppensynchronisation, 3D-REVV.PLAY-Replays, Digitale Garage und REVV.BACKPACK.",
           "Zur Anzeige deines Profils und deiner Fahrten gemäß deinen gewählten Privatsphäre-Einstellungen.",
-          "Für Karten-, Such- und Abrechnungsdienste (z. B. OpenFreeMap, Google-Dienste, Cloudflare R2 und Google Play / App Store).",
+          "Damit Karten, Suche und Store-Käufe mit vertrauenswürdigen Partnern reibungslos funktionieren.",
           "REVV verkauft niemals deine persönlichen Daten oder deinen Standortverlauf.",
         ],
       },
       {
         key: "location",
-        title: "3. Standort & Hintergrundaufzeichnung",
+        title: "3. Standort & Fahrtenaufzeichnung",
         items: [
-          "GPS wird nur während einer aktiven Fahrt oder im Free Roam aufgezeichnet (bei Erlaubnis auch bei ausgeschaltetem Bildschirm).",
-          "Versehentliche Kurzaufzeichnungen unter 0,3 km werden automatisch verworfen.",
+          "Der Standort wird nur während einer aktiven Fahrt oder im Free Roam aufgezeichnet (bei Erlaubnis auch bei ausgeschaltetem Bildschirm).",
+          "Versehentliches Tippen in der Tasche wird automatisch bereinigt, damit dein Fahrtenbuch sauber bleibt.",
         ],
       },
       {
@@ -285,7 +285,7 @@ const PRIVACY_COPY: Record<WebLocale, PrivacyCopy> = {
         items: [
           "Aktiviere den Stealth-Modus im Free Roam, um auf dem Fahrer-Radar unsichtbar zu bleiben.",
           "Verberge Land, Garage oder Bestenlisten-Platzierung jederzeit in den Privatsphäre-Einstellungen.",
-          "Ersetzte Profilbilder oder Banner werden automatisch aus dem Cloud-Speicher gelöscht.",
+          "Ersetzte Profilbilder oder Banner werden automatisch sauber entfernt.",
         ],
       },
       {

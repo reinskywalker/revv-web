@@ -455,10 +455,7 @@ function LoginPage() {
                       <p className="font-semibold">{errorMessage}</p>
                       {isAccountNotFound && (
                         <p className="mt-1 text-muted-foreground">
-                          <Link to="/register" className="text-primary underline">
-                            Register for Closed Beta
-                          </Link>{" "}
-                          or join via the REVV mobile app.
+                          Create your rider profile in the REVV mobile app first, then sign in here.
                         </p>
                       )}
                     </div>
@@ -631,12 +628,9 @@ function LoginPage() {
         </>
       )}
 
-      {/* Footer pre-registration link */}
+      {/* Footer app hint */}
       <div className="mt-8 text-center text-xs text-muted-foreground">
-        <span>Don't have a REVV account yet? </span>
-        <Link to="/register" className="font-semibold text-primary hover:underline">
-          Register for Closed Beta
-        </Link>
+        <span>New to REVV? Download the REVV mobile app to create your rider profile in seconds.</span>
       </div>
     </div>
   );

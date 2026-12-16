@@ -1265,13 +1265,20 @@ function MarketingLandingPage() {
         </div>
       </section>
 
-      {/* Story Progress Bar (01/03 -> 02/03 -> 03/03 auto-advancing every 4s with fade) */}
+      {/* Story Progress Bar (01/03 -> 02/03 -> 03/03 auto-advancing every 4s with 0->100% fill & fade) */}
       <section className="border-t border-border bg-background py-14 sm:py-20">
+        <style>{`
+          @keyframes revvStoryProgressFill {
+            from { width: 0%; }
+            to { width: 100%; }
+          }
+        `}</style>
         <div className="mx-auto w-full max-w-6xl px-6">
           <div className="max-w-2xl">
             <div className="flex gap-2" role="tablist" aria-label="Story highlights">
               {copy.heroSlides.map((slide, idx) => {
                 const active = idx === slideIdx;
+                const completed = idx < slideIdx;
                 return (
                   <button
                     key={slide.step}
@@ -1282,11 +1289,16 @@ function MarketingLandingPage() {
                     onClick={() => handleSelectSlide(idx)}
                     className="group flex-1 py-2 text-left focus:outline-none"
                   >
-                    <span
-                      className={`block h-1.5 w-full rounded-full transition-colors duration-300 ${
-                        active ? "bg-primary" : "bg-border group-hover:bg-primary/40"
-                      }`}
-                    />
+                    <span className="relative block h-1.5 w-full overflow-hidden rounded-full bg-border transition-colors group-hover:bg-primary/25">
+                      {completed && <span className="absolute inset-0 rounded-full bg-primary" />}
+                      {active && (
+                        <span
+                          key={`progress-${slideIdx}`}
+                          className="absolute inset-y-0 left-0 rounded-full bg-primary"
+                          style={{ animation: "revvStoryProgressFill 4000ms linear forwards" }}
+                        />
+                      )}
+                    </span>
                   </button>
                 );
               })}

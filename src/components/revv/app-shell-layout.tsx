@@ -663,14 +663,6 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
           >
             <Search className="size-4" />
           </button>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-secondary/60 text-foreground"
-          >
-            {resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-          </button>
           <NotificationsPopover
             open={mobileNotifOpen}
             onOpenChange={setMobileNotifOpen}
@@ -902,16 +894,6 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
             </button>
 
             <LanguageSwitcher compact />
-
-            <button
-              type="button"
-              onClick={toggleTheme}
-              title={resolvedTheme === "dark" ? "Light mode" : "Dark mode"}
-              aria-label="Toggle theme"
-              className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-            >
-              {resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-            </button>
 
             <NotificationsPopover
               open={desktopNotifOpen}

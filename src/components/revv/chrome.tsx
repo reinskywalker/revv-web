@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { LayoutDashboard, Menu, Moon, Sun, X } from "lucide-react";
+import { LayoutDashboard, Menu, X } from "lucide-react";
 import { Wordmark } from "./wordmark";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useAuth } from "@/lib/auth-context";
 import { useI18n } from "@/lib/i18n";
-import { useTheme } from "@/lib/theme-context";
 import { canAccessAdmin, canAccessPartnerPortal } from "@/lib/utils";
 
 const navLinkClass =
@@ -14,7 +13,6 @@ const navLinkClass =
 export function SiteHeader() {
   const { isAuthenticated, user } = useAuth();
   const { t } = useI18n();
-  const { resolvedTheme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
@@ -80,16 +78,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            title={resolvedTheme === "dark" ? "Light mode" : "Dark mode"}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-secondary/60 text-foreground transition hover:bg-secondary"
-          >
-            {resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-          </button>
-
           <div className="hidden sm:block">
             <LanguageSwitcher compact />
           </div>
