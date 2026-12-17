@@ -24,6 +24,7 @@ import {
   type AdminRegionalRuleItem,
   archiveAdminBadge,
   archiveAdminFrame,
+  archiveAdminSpeedometerSkin,
   fetchAdminCosmetics,
   fetchAdminPricing,
   grantAdminUserCosmetic,
@@ -32,10 +33,11 @@ import {
   updateAdminPlanPrice,
 } from "@/lib/api-cosmetics-admin";
 import { invalidateCosmeticsCatalogCache } from "@/lib/cosmetics-cache";
+import { AdminSpeedometerSkinsTab } from "./AdminSpeedometerSkinsTab";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-type SubView = "frames" | "badges" | "pricing";
+type SubView = "frames" | "badges" | "speedometer_skins" | "pricing";
 
 export function AdminCosmeticsPanel() {
   const { t } = useI18n();
@@ -65,13 +67,13 @@ export function AdminCosmeticsPanel() {
 
   // Confirm Archive dialog + Grant to Rider modal
   const [confirmArchive, setConfirmArchive] = useState<{
-    kind: "frame" | "badge";
+    kind: "frame" | "badge" | "speedometer_skin";
     code: string;
     title: string;
   } | null>(null);
   const [archiveBusy, setArchiveBusy] = useState(false);
   const [grantTarget, setGrantTarget] = useState<{
-    kind: "frame" | "badge";
+    kind: "frame" | "badge" | "speedometer_skin";
     code: string;
     title: string;
   } | null>(null);
@@ -135,7 +137,7 @@ export function AdminCosmeticsPanel() {
   const [grantError, setGrantError] = useState<string | null>(null);
 
   const openGrantModal = async (target: {
-    kind: "frame" | "badge";
+    kind: "frame" | "badge" | "speedometer_skin";
     code: string;
     title: string;
   }) => {
@@ -317,6 +319,10 @@ export function AdminCosmeticsPanel() {
               id: "badges",
               label: `${t("adminCosmetics.tabBadges")} (${cosmetics?.badges.length ?? 0})`,
             },
+            {
+              id: "speedometer_skins",
+              label: `Speedometer Skins (${cosmetics?.speedometer_skins?.length ?? 0})`,
+            },
             { id: "pricing", label: `${t("adminCosmetics.tabPricing")} (${plans.length})` },
           ] as const
         ).map((tab) => (
@@ -352,7 +358,16 @@ export function AdminCosmeticsPanel() {
         </div>
       )}
 
-      {subView !== "pricing" ? (
+      {subView === "speedometer_skins" ? (
+        <AdminSpeedometerSkinsTab
+          skins={cosmetics?.speedometer_skins ?? []}
+          onReload={loadAll}
+          onNotice={setNotice}
+          onError={setError}
+          onGrant={(target) => void openGrantModal(target)}
+          onArchive={setConfirmArchive}
+        />
+      ) : subView !== "pricing" ? (
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Catalog list */}
           <div className="max-h-[640px] min-w-0 space-y-3 overflow-y-auto overscroll-contain pr-1 lg:col-span-7">
@@ -988,6 +1003,8 @@ export function AdminCosmeticsPanel() {
           try {
             if (confirmArchive.kind === "frame") {
               await archiveAdminFrame(confirmArchive.code);
+            } else if (confirmArchive.kind === "speedometer_skin") {
+              await archiveAdminSpeedometerSkin(confirmArchive.code);
             } else {
               await archiveAdminBadge(confirmArchive.code);
             }
@@ -1037,7 +1054,7 @@ export function AdminCosmeticsPanel() {
                 className="w-full rounded-xl border border-border bg-secondary/40 py-2 pl-9 pr-3 text-xs focus:border-primary focus:outline-none"
               />
             </div>
-            {grantTarget.kind === "frame" && (
+            {(grantTarget.kind === "frame" || grantTarget.kind === "speedometer_skin") && (
               <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground">
                 <input
                   type="checkbox"
@@ -1096,7 +1113,10 @@ export function AdminCosmeticsPanel() {
                         const res = await grantAdminUserCosmetic(r.id, {
                           item_type: itemType,
                           code: grantTarget.code,
-                          auto_equip: grantTarget.kind === "frame" ? grantAutoEquip : undefined,
+                          auto_equip:
+                            grantTarget.kind === "frame" || grantTarget.kind === "speedometer_skin"
+                              ? grantAutoEquip
+                              : undefined,
                         });
                         invalidateCosmeticsCatalogCache();
                         const bundleSuffix = res.bundled_badge_code

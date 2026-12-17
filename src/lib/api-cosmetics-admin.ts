@@ -4,9 +4,43 @@
 import { authRequest } from "./api";
 import type { CosmeticBadgeItem, CosmeticFrameItem } from "./cosmetics-cache";
 
+export interface AdminSpeedometerSkinItem {
+  code: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  asset_key: string;
+  category: string;
+  source_type: string;
+  price_idr?: number | null;
+  price_usd_cents?: number | null;
+  google_play_sku?: string | null;
+  is_active: boolean;
+  sort_order: number;
+  metadata?: Record<string, unknown>;
+  updated_at?: string;
+}
+
+export interface AdminUpsertSpeedometerSkinPayload {
+  code?: string;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  asset_key?: string;
+  category?: string;
+  source_type?: string;
+  price_idr?: number | null;
+  price_usd_cents?: number | null;
+  google_play_sku?: string | null;
+  is_active?: boolean;
+  sort_order?: number;
+  metadata?: Record<string, unknown>;
+}
+
 export interface AdminCosmeticsResponse {
   frames: (CosmeticFrameItem & { is_active: boolean; sort_order: number; updated_at: string })[];
   badges: (CosmeticBadgeItem & { is_active: boolean; sort_order: number; updated_at: string })[];
+  speedometer_skins?: AdminSpeedometerSkinItem[];
 }
 
 export interface AdminUpsertCosmeticPayload {
@@ -101,6 +135,28 @@ export async function saveAdminBadge(
 
 export async function archiveAdminBadge(code: string): Promise<void> {
   await authRequest(`/admin/cosmetics/badges/${encodeURIComponent(code)}`, {
+    method: "DELETE",
+  });
+}
+
+export async function saveAdminSpeedometerSkin(
+  payload: AdminUpsertSpeedometerSkinPayload,
+  existingCode?: string,
+): Promise<{ code: string }> {
+  if (existingCode) {
+    return authRequest(`/admin/cosmetics/speedometer-skins/${encodeURIComponent(existingCode)}`, {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    });
+  }
+  return authRequest("/admin/cosmetics/speedometer-skins", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function archiveAdminSpeedometerSkin(code: string): Promise<void> {
+  await authRequest(`/admin/cosmetics/speedometer-skins/${encodeURIComponent(code)}`, {
     method: "DELETE",
   });
 }
@@ -315,7 +371,7 @@ export async function fetchAdminUserCosmetics(userId: string): Promise<AdminUser
 export async function grantAdminUserCosmetic(
   userId: string,
   payload: {
-    item_type: "early_user" | "frame" | "badge";
+    item_type: "early_user" | "frame" | "badge" | "speedometer_skin";
     code?: string | undefined;
     reason?: string | undefined;
     auto_equip?: boolean | undefined;
@@ -337,7 +393,7 @@ export async function grantAdminUserCosmetic(
 export async function revokeAdminUserCosmetic(
   userId: string,
   payload: {
-    item_type: "early_user" | "frame" | "badge";
+    item_type: "early_user" | "frame" | "badge" | "speedometer_skin";
     code?: string | undefined;
   },
 ): Promise<{ user_id: string; item_type: string; code?: string }> {
