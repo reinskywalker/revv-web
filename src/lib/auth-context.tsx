@@ -57,6 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         (err as { statusCode?: unknown }).statusCode === 401
       ) {
         clearSavedSession();
+        invalidateCosmeticsCatalogCache();
         setHasToken(false);
         setUser(null);
       }
@@ -65,6 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = useCallback(async (tokens: AuthTokens, username?: string) => {
+    invalidateCosmeticsCatalogCache();
     saveAuthSession(tokens.access_token, tokens.refresh_token, username);
     setHasToken(Boolean(tokens.access_token));
     try {
