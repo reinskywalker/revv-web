@@ -371,23 +371,21 @@ export function checkUrlForAuthTokens(): {
   if (typeof window === "undefined") {
     return { token: null, refreshToken: null, username: null };
   }
+  // Never ingest access/refresh tokens from URL query parameters (prevents
+  // session fixation & Referer/history token leakage). Scrub them if present.
   const params = new URLSearchParams(window.location.search);
-  const token = params.get("access_token") || params.get("token");
-  const refreshToken = params.get("refresh_token");
-  const username = params.get("username") || params.get("rider_id");
-
-  if (token) {
-    saveAuthSession(token, refreshToken, username);
-    params.delete("access_token");
-    params.delete("token");
-    params.delete("refresh_token");
-    params.delete("username");
-    params.delete("rider_id");
+  let scrubbed = false;
+  for (const key of ["access_token", "token", "refresh_token"]) {
+    if (params.has(key)) {
+      params.delete(key);
+      scrubbed = true;
+    }
+  }
+  if (scrubbed) {
     const newSearch = params.toString();
     const newUrl =
       window.location.pathname + (newSearch ? `?${newSearch}` : "") + window.location.hash;
     window.history.replaceState({}, "", newUrl);
-    return { token, refreshToken, username };
   }
   return { token: null, refreshToken: null, username: null };
 }
