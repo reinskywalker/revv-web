@@ -99,8 +99,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     checkUrlForAuthTokens();
 
     const runSync = async () => {
+      const prevSession = getSavedSession();
       const ssoToken = await syncSsoSessionFromCookie();
       if (ssoToken) {
+        if (ssoToken !== prevSession.token) {
+          invalidateCosmeticsCatalogCache();
+        }
         setHasToken(true);
         await refreshUser();
       } else {
@@ -109,6 +113,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (session.token) {
           await refreshUser();
         } else {
+          if (prevSession.token) {
+            invalidateCosmeticsCatalogCache();
+          }
           setUser(null);
         }
       }

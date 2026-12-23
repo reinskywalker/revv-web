@@ -213,6 +213,10 @@ export async function fetchCosmeticsCatalogCached(
         prewarmWebLotties(stored.catalog);
         return stored.catalog;
       }
+      if (res.status === 401 || res.status === 403) {
+        invalidateCosmeticsCatalogCache();
+        return null;
+      }
       if (!res.ok) {
         return stored.catalog ?? memoryCatalog;
       }
