@@ -323,9 +323,7 @@ export function AdminSubscriptionsPanel({
           <p className="font-display mt-2 text-3xl font-black text-foreground">
             {consecutiveCount}
           </p>
-          <p className="mt-1 text-[11px] text-muted-foreground">
-            Streak &ge; 2 consecutive months
-          </p>
+          <p className="mt-1 text-[11px] text-muted-foreground">Streak &ge; 2 consecutive months</p>
         </div>
 
         <div className="hud-card p-5">
@@ -410,10 +408,7 @@ export function AdminSubscriptionsPanel({
             <tbody className="divide-y divide-border/40">
               {filteredSubs.length === 0 ? (
                 <tr>
-                  <td
-                    colSpan={6}
-                    className="px-4 py-10 text-center text-muted-foreground"
-                  >
+                  <td colSpan={6} className="px-4 py-10 text-center text-muted-foreground">
                     No paid user records match the current filters.
                   </td>
                 </tr>

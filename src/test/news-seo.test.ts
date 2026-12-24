@@ -21,9 +21,7 @@ describe("News SEO helpers", () => {
       title: "Riders Can Test Drive The Latest Motorcycles At IMOS 2026",
       published_at: "2026-12-10T11:20:00Z",
     });
-    expect(path).toBe(
-      "/news/2026/12/10/riders-can-test-drive-the-latest-motorcycles-at-imos-2026",
-    );
+    expect(path).toBe("/news/2026/12/10/riders-can-test-drive-the-latest-motorcycles-at-imos-2026");
   });
 
   it("falls back cleanly to UUID when title has no ASCII characters and keeps legacy lookup working", () => {
@@ -36,13 +34,11 @@ describe("News SEO helpers", () => {
     ).toBe("44444444-5555-6666-7777-888888888801");
 
     expect(
-      extractNewsLookupKey(
-        "pre-touring-checklist--44444444-5555-6666-7777-888888888801",
-      ),
+      extractNewsLookupKey("pre-touring-checklist--44444444-5555-6666-7777-888888888801"),
     ).toBe("44444444-5555-6666-7777-888888888801");
-    expect(
-      extractNewsLookupKey("riders-can-test-drive-the-latest-motorcycles-at-imos-2026"),
-    ).toBe("riders-can-test-drive-the-latest-motorcycles-at-imos-2026");
+    expect(extractNewsLookupKey("riders-can-test-drive-the-latest-motorcycles-at-imos-2026")).toBe(
+      "riders-can-test-drive-the-latest-motorcycles-at-imos-2026",
+    );
   });
 
   it("auto-generates deduplicated SEO topic tags", () => {

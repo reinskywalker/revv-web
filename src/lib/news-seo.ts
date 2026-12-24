@@ -2,8 +2,7 @@ import type { NewsArticle } from "./api-types";
 
 const MAX_SLUG_LENGTH = 72;
 
-const UUID_SUFFIX_REGEX =
-  /--([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
+const UUID_SUFFIX_REGEX = /--([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
 
 const STOP_WORDS = new Set([
   "about",
@@ -121,9 +120,7 @@ export function getNewsDateParts(publishedAt?: string | null): {
  * Returns the canonical slug segment for a news article (falling back to
  * slugified title or UUID when the title has no ASCII letters).
  */
-export function buildNewsSlugParam(
-  article: Pick<NewsArticle, "id" | "slug" | "title">,
-): string {
+export function buildNewsSlugParam(article: Pick<NewsArticle, "id" | "slug" | "title">): string {
   return (
     (article.slug ? slugifyNewsTitle(article.slug) : "") ||
     slugifyNewsTitle(article.title) ||

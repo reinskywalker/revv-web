@@ -173,9 +173,13 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
               <p className="line-clamp-2 text-xs text-muted-foreground">{p.description}</p>
               <div className="flex flex-wrap gap-2 pt-1 text-[10px] text-muted-foreground">
                 <span>Partner: {p.partner_name}</span>
-                <span>• Scope: {p.geo_scope} ({p.city || p.country_code || "Global"})</span>
+                <span>
+                  • Scope: {p.geo_scope} ({p.city || p.country_code || "Global"})
+                </span>
                 <span>• Expires: {new Date(p.expires_at).toLocaleDateString()}</span>
-                <span>• Claims: {p.claimed_count}/{p.max_quota ?? "∞"}</span>
+                <span>
+                  • Claims: {p.claimed_count}/{p.max_quota ?? "∞"}
+                </span>
                 <span>• Font: {p.font_family}</span>
               </div>
             </div>
@@ -270,8 +274,10 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
                     onChange={(e) => {
                       const next = e.target.value;
                       setEditCurrency(next);
-                      if (editNormalPrice) setEditNormalPrice(formatNumericPrice(editNormalPrice, next));
-                      if (editMemberPrice) setEditMemberPrice(formatNumericPrice(editMemberPrice, next));
+                      if (editNormalPrice)
+                        setEditNormalPrice(formatNumericPrice(editNormalPrice, next));
+                      if (editMemberPrice)
+                        setEditMemberPrice(formatNumericPrice(editMemberPrice, next));
                     }}
                     className="rounded-lg border border-border bg-secondary/40 px-2.5 py-1.5 text-xs text-foreground"
                   >
@@ -283,13 +289,17 @@ export function AdminPartnerModerationPanel({ onNotice }: { onNotice?: (msg: str
                   </select>
                   <input
                     value={editNormalPrice}
-                    onChange={(e) => setEditNormalPrice(formatNumericPrice(e.target.value, editCurrency))}
+                    onChange={(e) =>
+                      setEditNormalPrice(formatNumericPrice(e.target.value, editCurrency))
+                    }
                     placeholder="Normal price"
                     className="rounded-lg border border-border bg-secondary/40 px-3 py-1.5 text-xs text-foreground"
                   />
                   <input
                     value={editMemberPrice}
-                    onChange={(e) => setEditMemberPrice(formatNumericPrice(e.target.value, editCurrency))}
+                    onChange={(e) =>
+                      setEditMemberPrice(formatNumericPrice(e.target.value, editCurrency))
+                    }
                     placeholder="Member perk price"
                     className="rounded-lg border border-border bg-secondary/40 px-3 py-1.5 text-xs text-foreground"
                   />

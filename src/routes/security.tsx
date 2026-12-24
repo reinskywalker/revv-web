@@ -122,8 +122,7 @@ const SECURITY_COPY: Record<WebLocale, SecurityPageCopy> = {
       },
     ],
     complianceHeading: "Global & Indonesian regulatory readiness",
-    complianceSub:
-      "Clear rules, honest consent, and real control over your own rider footprint.",
+    complianceSub: "Clear rules, honest consent, and real control over your own rider footprint.",
     complianceCards: [
       {
         badge: "UU PDP · Komdigi Indonesia",
@@ -424,8 +423,7 @@ const SECURITY_COPY: Record<WebLocale, SecurityPageCopy> = {
       },
     ],
     complianceHeading: "国内外の法令・プライバシー基準への対応",
-    complianceSub:
-      "透明な同意と細やかなプライバシー設定で、自分のデータを自分で管理できます。",
+    complianceSub: "透明な同意と細やかなプライバシー設定で、自分のデータを自分で管理できます。",
     complianceCards: [
       {
         badge: "UU PDP · Komdigi（インドネシア）",
@@ -860,9 +858,7 @@ function SecurityPage() {
                 <h3 className="font-display mt-4 text-base font-extrabold text-foreground">
                   {ctrl.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {ctrl.detail}
-                </p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{ctrl.detail}</p>
               </div>
             ))}
           </div>
@@ -881,9 +877,7 @@ function SecurityPage() {
             <h2 className="display-heading text-2xl font-black text-foreground sm:text-3xl">
               {c.compareHeading}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              {c.compareSub}
-            </p>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">{c.compareSub}</p>
           </div>
 
           <div className="mt-10 overflow-x-auto rounded-2xl border border-border bg-card">

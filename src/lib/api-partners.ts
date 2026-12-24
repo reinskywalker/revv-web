@@ -2,11 +2,7 @@ import { authRequest } from "./api-core";
 import type { BannerFontFamily } from "./api-cosmetics-admin";
 
 export type PartnerProgramCategory =
-  | "training"
-  | "track_day"
-  | "coaching"
-  | "brand_collab"
-  | "workshop";
+  "training" | "track_day" | "coaching" | "brand_collab" | "workshop";
 
 export type PartnerGeoScope = "local_radius" | "city" | "country" | "global";
 
@@ -133,8 +129,11 @@ export async function reviewAdminPartnerProgram(
     max_quota?: number | null;
   },
 ): Promise<PartnerProgramItem> {
-  return authRequest<PartnerProgramItem>(`/admin/partner-programs/${encodeURIComponent(id)}/review`, {
-    method: "PATCH",
-    body: JSON.stringify(payload),
-  });
+  return authRequest<PartnerProgramItem>(
+    `/admin/partner-programs/${encodeURIComponent(id)}/review`,
+    {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    },
+  );
 }

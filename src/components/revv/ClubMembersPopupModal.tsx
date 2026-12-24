@@ -120,9 +120,7 @@ export function ClubMembersPopupModal({
                       <span className="truncate">{m.display_name}</span>
                       {m.is_verified_profile && <VerifiedCheckBadge size={14} />}
                     </div>
-                    <div className="truncate text-xs text-muted-foreground">
-                      @{m.username}
-                    </div>
+                    <div className="truncate text-xs text-muted-foreground">@{m.username}</div>
                   </div>
                 </div>
                 <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">

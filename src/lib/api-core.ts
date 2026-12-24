@@ -4,8 +4,7 @@ export const PLAY_STORE_URL =
   import.meta.env["VITE_PLAY_STORE_URL"]?.trim() ||
   "https://play.google.com/store/apps/details?id=com.revv.revv_frontend";
 export const APP_STORE_URL =
-  import.meta.env["VITE_APP_STORE_URL"]?.trim() ||
-  "https://apps.apple.com/search?term=REVV";
+  import.meta.env["VITE_APP_STORE_URL"]?.trim() || "https://apps.apple.com/search?term=REVV";
 
 export function getPublicSiteUrl(): string {
   const envUrl = import.meta.env["VITE_PUBLIC_SITE_URL"]?.trim();

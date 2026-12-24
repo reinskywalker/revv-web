@@ -5,11 +5,7 @@ import { RequireRole } from "@/components/revv/RequireRole";
 import { WysiwygBannerEditor } from "@/components/shared/WysiwygBannerEditor";
 import { PageHeader } from "@/components/ui/page-header";
 import type { BannerFontFamily } from "@/lib/api-cosmetics-admin";
-import {
-  CURRENCY_OPTIONS,
-  formatNumericPrice,
-  toSubmittedPriceLabel,
-} from "@/lib/currency-format";
+import { CURRENCY_OPTIONS, formatNumericPrice, toSubmittedPriceLabel } from "@/lib/currency-format";
 import {
   createPartnerProgram,
   type PartnerGeoScope,
@@ -255,8 +251,10 @@ function CreatePartnerProgramPage() {
                 onChange={(e) => {
                   const next = e.target.value;
                   setCurrency(next);
-                  if (normalPriceLabel) setNormalPriceLabel(formatNumericPrice(normalPriceLabel, next));
-                  if (memberPriceLabel) setMemberPriceLabel(formatNumericPrice(memberPriceLabel, next));
+                  if (normalPriceLabel)
+                    setNormalPriceLabel(formatNumericPrice(normalPriceLabel, next));
+                  if (memberPriceLabel)
+                    setMemberPriceLabel(formatNumericPrice(memberPriceLabel, next));
                 }}
                 className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-xs text-foreground"
               >

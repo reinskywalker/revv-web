@@ -124,7 +124,9 @@ export function AdminCosmeticsPanel() {
         is_active: planIsActive,
         limits_json: planLimits,
       });
-      setNotice(`Updated plan "${editingPlan.plan_key}" pricing & entitlement limits in PostgreSQL.`);
+      setNotice(
+        `Updated plan "${editingPlan.plan_key}" pricing & entitlement limits in PostgreSQL.`,
+      );
       setEditingPlan(null);
       await loadAll();
     } catch (err) {
@@ -555,9 +557,7 @@ export function AdminCosmeticsPanel() {
             </div>
 
             <div>
-              <label className="text-xs uppercase text-muted-foreground">
-                Description
-              </label>
+              <label className="text-xs uppercase text-muted-foreground">Description</label>
               <textarea
                 required
                 rows={2}
@@ -569,9 +569,7 @@ export function AdminCosmeticsPanel() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs uppercase text-muted-foreground">
-                  Source Track
-                </label>
+                <label className="text-xs uppercase text-muted-foreground">Source Track</label>
                 <select
                   value={sourceType}
                   onChange={(e) => setSourceType(e.target.value)}
@@ -585,9 +583,7 @@ export function AdminCosmeticsPanel() {
                 </select>
               </div>
               <div>
-                <label className="text-xs uppercase text-muted-foreground">
-                  Unlock Condition
-                </label>
+                <label className="text-xs uppercase text-muted-foreground">Unlock Condition</label>
                 <select
                   value={conditionType}
                   onChange={(e) => setConditionType(e.target.value)}

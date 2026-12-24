@@ -106,9 +106,7 @@ export function SupportDeskPanel() {
         )}
 
         <div>
-          <label className="text-[11px] uppercase text-muted-foreground block mb-1">
-            Category
-          </label>
+          <label className="text-[11px] uppercase text-muted-foreground block mb-1">Category</label>
           <select
             value={purposeId}
             onChange={(e) => setPurposeId(e.target.value)}
@@ -208,9 +206,7 @@ export function SupportDeskPanel() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-primary">
-                      {t.reference_code}
-                    </span>
+                    <span className="text-xs font-bold text-primary">{t.reference_code}</span>
                     <span className="text-xs font-semibold text-foreground">{t.purpose_label}</span>
                   </div>
                   <div className="flex items-center gap-2">

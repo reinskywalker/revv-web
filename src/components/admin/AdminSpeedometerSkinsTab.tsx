@@ -1,9 +1,6 @@
 import { Gauge, Gift, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
-import {
-  type AdminSpeedometerSkinItem,
-  saveAdminSpeedometerSkin,
-} from "@/lib/api-cosmetics-admin";
+import { type AdminSpeedometerSkinItem, saveAdminSpeedometerSkin } from "@/lib/api-cosmetics-admin";
 import { invalidateCosmeticsCatalogCache } from "@/lib/cosmetics-cache";
 
 interface AdminSpeedometerSkinsTabProps {
@@ -269,7 +266,9 @@ export function AdminSpeedometerSkinsTab({
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-muted-foreground">Description</label>
+          <label className="mb-1 block text-xs font-medium text-muted-foreground">
+            Description
+          </label>
           <textarea
             rows={2}
             value={description}

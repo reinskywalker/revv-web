@@ -136,11 +136,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     <ThemeContext.Provider value={contextValue}>
       {children}
       {shockwaveKey !== null && (
-        <div
-          key={shockwaveKey}
-          aria-hidden="true"
-          className="revv-theme-shockwave"
-        />
+        <div key={shockwaveKey} aria-hidden="true" className="revv-theme-shockwave" />
       )}
     </ThemeContext.Provider>
   );

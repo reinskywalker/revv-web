@@ -528,9 +528,7 @@ function LoginPage() {
               <p className="font-display text-sm font-bold uppercase tracking-wider text-foreground">
                 Signing you in…
               </p>
-              <p className="text-xs text-muted-foreground">
-                Preparing your REVV cockpit
-              </p>
+              <p className="text-xs text-muted-foreground">Preparing your REVV cockpit</p>
             </div>
           )}
 
@@ -554,9 +552,7 @@ function LoginPage() {
                   <h3 className="font-display text-lg font-black uppercase tracking-tight text-foreground">
                     Verification Passcode
                   </h3>
-                  <span className="text-[10px] uppercase text-primary font-bold">
-                    6-DIGIT OTP
-                  </span>
+                  <span className="text-[10px] uppercase text-primary font-bold">6-DIGIT OTP</span>
                 </div>
 
                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
@@ -630,7 +626,9 @@ function LoginPage() {
 
       {/* Footer app hint */}
       <div className="mt-8 text-center text-xs text-muted-foreground">
-        <span>New to REVV? Download the REVV mobile app to create your rider profile in seconds.</span>
+        <span>
+          New to REVV? Download the REVV mobile app to create your rider profile in seconds.
+        </span>
       </div>
     </div>
   );

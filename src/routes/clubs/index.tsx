@@ -250,68 +250,68 @@ function ClubsDirectoryPage() {
         ) : (
           <div className="mt-8 max-h-[680px] overflow-y-auto overscroll-contain pr-1">
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {clubs.map((club) => {
-              const isPrivate = (club.visibility || "public").toLowerCase() === "private";
-              const st = normalizeStatus(club.my_status);
-              const isMember = st === "approved" || st === "active" || st === "joined";
-              const isPending = st === "pending";
+              {clubs.map((club) => {
+                const isPrivate = (club.visibility || "public").toLowerCase() === "private";
+                const st = normalizeStatus(club.my_status);
+                const isMember = st === "approved" || st === "active" || st === "joined";
+                const isPending = st === "pending";
 
-              return (
-                <Link
-                  key={club.id}
-                  to="/clubs/$id"
-                  params={{ id: club.id }}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:border-primary/45 hover:shadow-md"
-                >
-                  <ClubMediaBanner
-                    name={club.name}
-                    bannerUrl={club.banner_url}
-                    isPrivate={isPrivate}
-                  />
+                return (
+                  <Link
+                    key={club.id}
+                    to="/clubs/$id"
+                    params={{ id: club.id }}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:border-primary/45 hover:shadow-md"
+                  >
+                    <ClubMediaBanner
+                      name={club.name}
+                      bannerUrl={club.banner_url}
+                      isPrivate={isPrivate}
+                    />
 
-                  {/* Card Body (relative z-10 keeps avatar cleanly above banner) */}
-                  <div className="relative z-10 flex flex-1 flex-col px-5 pb-5">
-                    <div className="-mt-8 flex items-end justify-between gap-2">
-                      <ClubMediaAvatar name={club.name} avatarUrl={club.avatar_url} />
+                    {/* Card Body (relative z-10 keeps avatar cleanly above banner) */}
+                    <div className="relative z-10 flex flex-1 flex-col px-5 pb-5">
+                      <div className="-mt-8 flex items-end justify-between gap-2">
+                        <ClubMediaAvatar name={club.name} avatarUrl={club.avatar_url} />
 
-                      {(isMember || isPending) && (
-                        <span
-                          className={cn(
-                            "mb-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold",
-                            isMember
-                              ? "border-primary/40 bg-primary/15 text-primary"
-                              : "border-amber-500/40 bg-amber-500/15 text-amber-600 dark:text-amber-300",
-                          )}
-                        >
-                          {isMember ? "Member" : "Pending"}
+                        {(isMember || isPending) && (
+                          <span
+                            className={cn(
+                              "mb-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold",
+                              isMember
+                                ? "border-primary/40 bg-primary/15 text-primary"
+                                : "border-amber-500/40 bg-amber-500/15 text-amber-600 dark:text-amber-300",
+                            )}
+                          >
+                            {isMember ? "Member" : "Pending"}
+                          </span>
+                        )}
+                      </div>
+
+                      <h2 className="mt-3 text-lg font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
+                        {club.name}
+                      </h2>
+
+                      <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted-foreground line-clamp-2">
+                        {club.description?.trim() || "Motorcycle club on REVV."}
+                      </p>
+
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
+                        <span className="inline-flex items-center gap-1.5 font-medium text-foreground/85">
+                          <Users className="h-3.5 w-3.5 text-primary" />
+                          {club.member_count} {club.member_count === 1 ? "rider" : "riders"}
                         </span>
-                      )}
+                        {club.location_name && (
+                          <span className="inline-flex items-center gap-1 truncate max-w-[60%]">
+                            <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
+                            <span className="truncate">{club.location_name}</span>
+                          </span>
+                        )}
+                      </div>
                     </div>
-
-                    <h2 className="mt-3 text-lg font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
-                      {club.name}
-                    </h2>
-
-                    <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted-foreground line-clamp-2">
-                      {club.description?.trim() || "Motorcycle club on REVV."}
-                    </p>
-
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
-                      <span className="inline-flex items-center gap-1.5 font-medium text-foreground/85">
-                        <Users className="h-3.5 w-3.5 text-primary" />
-                        {club.member_count} {club.member_count === 1 ? "rider" : "riders"}
-                      </span>
-                      {club.location_name && (
-                        <span className="inline-flex items-center gap-1 truncate max-w-[60%]">
-                          <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
-                          <span className="truncate">{club.location_name}</span>
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         )}

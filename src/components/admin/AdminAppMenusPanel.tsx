@@ -168,7 +168,8 @@ export function AdminAppMenusPanel({ onNotice }: { onNotice?: (msg: string) => v
               {editingId ? `Edit Menu (${code})` : "Add Master Feed Menu"}
             </h4>
             <p className="text-xs text-muted-foreground">
-              Synced to mobile Feed quick-actions via ETag. Inactive menus appear greyed-out &amp; disabled.
+              Synced to mobile Feed quick-actions via ETag. Inactive menus appear greyed-out &amp;
+              disabled.
             </p>
           </div>
           <div className="flex items-center gap-2">

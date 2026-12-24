@@ -423,9 +423,7 @@ export function AdminOverviewAnalyticsPanel({
                           <td className="py-2.5 px-3 text-sm text-muted-foreground">
                             {formatShortDate(u.last_login_at)}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-semibold">
-                            {u.login_count}
-                          </td>
+                          <td className="py-2.5 px-3 text-right font-semibold">{u.login_count}</td>
                           <td className="py-2.5 px-3 text-right text-muted-foreground">
                             {u.session_count}
                           </td>

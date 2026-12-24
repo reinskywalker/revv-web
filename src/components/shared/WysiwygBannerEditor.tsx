@@ -1,5 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Crop, ImagePlus, Loader2, Move, RotateCcw, Type, Upload, X, ZoomIn } from "lucide-react";
+import {
+  Check,
+  Crop,
+  ImagePlus,
+  Loader2,
+  Move,
+  RotateCcw,
+  Type,
+  Upload,
+  X,
+  ZoomIn,
+} from "lucide-react";
 import { resolveMediaUrl, uploadCompressedMedia } from "@/lib/api";
 import type {
   BannerFontFamily,
@@ -152,8 +163,11 @@ export function WysiwygBannerEditor({
     };
   }, [rawObjectUrl]);
 
-  const activePreset: AspectPreset =
-    ASPECT_PRESETS.find((p) => p.id === aspectId) ?? { id: "16:9", label: "16:9 Wide", ratio: 16 / 9 };
+  const activePreset: AspectPreset = ASPECT_PRESETS.find((p) => p.id === aspectId) ?? {
+    id: "16:9",
+    label: "16:9 Wide",
+    ratio: 16 / 9,
+  };
   const resolvedPreviewUrl = imageUrl ? (resolveMediaUrl(imageUrl) ?? imageUrl) : null;
   const activeFontCss = getBannerFontCss(fontFamily);
   const clampedIntensity = Math.max(0, Math.min(1, vignetteIntensity));

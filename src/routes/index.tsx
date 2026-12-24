@@ -397,9 +397,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
     try {
       const res = await followRider(targetId);
       setActionNotice(
-        res.is_mutual_friend
-          ? "You are now mutual friends!"
-          : "You are following this rider",
+        res.is_mutual_friend ? "You are now mutual friends!" : "You are following this rider",
       );
       setTimeout(() => setActionNotice(null), 3000);
       setSearchResults((prev) =>
@@ -407,9 +405,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
           item.id === targetId
             ? {
                 ...item,
-                friendship_status: res.is_mutual_friend
-                  ? "friends"
-                  : "outgoing_request",
+                friendship_status: res.is_mutual_friend ? "friends" : "outgoing_request",
               }
             : item,
         ),
@@ -433,8 +429,8 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
           </div>
           <p className="text-sm text-muted-foreground mt-1">
             Welcome back,{" "}
-            <span className="font-semibold text-foreground">@{user?.username || "rider"}</span>. Road
-            alerts, maintenance logs, and brotherhood chatter.
+            <span className="font-semibold text-foreground">@{user?.username || "rider"}</span>.
+            Road alerts, maintenance logs, and brotherhood chatter.
           </p>
         </div>
       </div>
@@ -541,9 +537,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
           {loadingFeed ? (
             <div className="rounded-2xl border border-border bg-card/50 p-12 text-center">
               <div className="mx-auto size-7 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-              <p className="text-xs text-muted-foreground mt-3">
-                Loading crew updates...
-              </p>
+              <p className="text-xs text-muted-foreground mt-3">Loading crew updates...</p>
             </div>
           ) : feedError ? (
             <div className="rounded-2xl border border-destructive/40 bg-destructive/10 p-8 text-center space-y-3">
@@ -833,9 +827,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
                                     e.currentTarget.nextElementSibling?.classList.remove("hidden");
                                   }}
                                 />
-                                <span className="hidden">
-                                  {r.username.charAt(0).toUpperCase()}
-                                </span>
+                                <span className="hidden">{r.username.charAt(0).toUpperCase()}</span>
                               </>
                             ) : (
                               r.username.charAt(0).toUpperCase()
@@ -915,9 +907,7 @@ function AuthenticatedHome({ user }: { user: RiderProfile | null }) {
                                 e.currentTarget.nextElementSibling?.classList.remove("hidden");
                               }}
                             />
-                            <span className="hidden">
-                              {req.username.charAt(0).toUpperCase()}
-                            </span>
+                            <span className="hidden">{req.username.charAt(0).toUpperCase()}</span>
                           </>
                         ) : (
                           req.username.charAt(0).toUpperCase()
@@ -1352,9 +1342,7 @@ function MarketingLandingPage() {
                   <h3 className="display-heading mt-5 text-2xl font-bold uppercase text-white">
                     {pillar.title}
                   </h3>
-                  <p className="mt-3 text-base leading-relaxed text-slate-200/90">
-                    {pillar.body}
-                  </p>
+                  <p className="mt-3 text-base leading-relaxed text-slate-200/90">{pillar.body}</p>
                 </div>
               </div>
             ))}
@@ -1553,18 +1541,10 @@ function MarketingLandingPage() {
           <div className="panel-card flex flex-col gap-6 p-9 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="eyebrow-panel">{copy.newsEyebrow}</p>
-              <h2 className="display-heading-panel mt-3 text-2xl sm:text-3xl">
-                {copy.newsTitle}
-              </h2>
-              <p className="mt-2 text-lg text-panel-muted">
-                {copy.newsBody}
-              </p>
+              <h2 className="display-heading-panel mt-3 text-2xl sm:text-3xl">{copy.newsTitle}</h2>
+              <p className="mt-2 text-lg text-panel-muted">{copy.newsBody}</p>
             </div>
-            <Link
-              to="/news"
-              className="btn-ghost-panel w-fit shrink-0"
-              aria-label={copy.newsCta}
-            >
+            <Link to="/news" className="btn-ghost-panel w-fit shrink-0" aria-label={copy.newsCta}>
               {copy.newsCta}
               <ArrowRight className="size-5" />
             </Link>

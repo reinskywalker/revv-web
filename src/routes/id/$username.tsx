@@ -361,9 +361,7 @@ function ProfilePage() {
     try {
       const res = await followRider(profile.id);
       setActionNotice(
-        res.is_mutual_friend
-          ? "You are now mutual friends!"
-          : "You are following this rider",
+        res.is_mutual_friend ? "You are now mutual friends!" : "You are following this rider",
       );
       await loadData();
     } catch (err: unknown) {
@@ -838,9 +836,7 @@ function ProfilePage() {
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
               <div className="sm:col-span-2 space-y-1">
-                <label className="text-muted-foreground uppercase">
-                  Username (@handle)
-                </label>
+                <label className="text-muted-foreground uppercase">Username (@handle)</label>
                 <div className="relative">
                   <input
                     type="text"
@@ -858,9 +854,7 @@ function ProfilePage() {
                     <Loader2 className="size-4 animate-spin text-muted-foreground absolute right-3 top-3" />
                   )}
                 </div>
-                {usernameError && (
-                  <p className="text-[11px] text-destructive">{usernameError}</p>
-                )}
+                {usernameError && <p className="text-[11px] text-destructive">{usernameError}</p>}
               </div>
               <div className="space-y-1">
                 <label className="text-muted-foreground uppercase">First Name</label>

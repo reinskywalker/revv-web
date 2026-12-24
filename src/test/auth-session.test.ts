@@ -41,8 +41,7 @@ describe("REVV Web Auth & Session Management", () => {
     expect(session.username).toBeNull();
   });
 
-  it("extracts OAuth tokens from URL query parameters and cleans up history", () => {
-    // Setup window location search
+  it("rejects OAuth tokens from URL query parameters and scrubs them from history", () => {
     const fakeUrl =
       "http://localhost:3000/login?access_token=oauth-access-token&refresh_token=oauth-refresh-token&username=scobby_rider";
     delete (window as unknown as { location: unknown }).location;
@@ -51,14 +50,13 @@ describe("REVV Web Auth & Session Management", () => {
     ) as unknown as Location;
 
     const session = checkUrlForAuthTokens();
-    expect(session).not.toBeNull();
-    expect(session?.token).toBe("oauth-access-token");
-    expect(session?.refreshToken).toBe("oauth-refresh-token");
-    expect(session?.username).toBe("scobby_rider");
+    expect(session.token).toBeNull();
+    expect(session.refreshToken).toBeNull();
+    expect(session.username).toBeNull();
 
-    // Check stored session
+    // Must never persist untrusted query-string tokens into storage
     const stored = getSavedSession();
-    expect(stored.token).toBe("oauth-access-token");
-    expect(stored.username).toBe("scobby_rider");
+    expect(stored.token).toBeNull();
+    expect(stored.username).toBeNull();
   });
 });

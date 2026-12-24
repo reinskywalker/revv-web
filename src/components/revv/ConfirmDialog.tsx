@@ -62,10 +62,7 @@ export function ConfirmDialog({
             >
               <AlertTriangle className="size-5" />
             </div>
-            <h3
-              id="confirm-dialog-title"
-              className="text-base font-bold tracking-tight"
-            >
+            <h3 id="confirm-dialog-title" className="text-base font-bold tracking-tight">
               {title}
             </h3>
           </div>

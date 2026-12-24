@@ -10,7 +10,8 @@ export const Route = createFileRoute("/plans")({
       { title: "REVV — Available in the Mobile App" },
       {
         name: "description",
-        content: "REVV rider memberships and profile cosmetics are available exclusively inside the REVV mobile app.",
+        content:
+          "REVV rider memberships and profile cosmetics are available exclusively inside the REVV mobile app.",
       },
     ],
   }),

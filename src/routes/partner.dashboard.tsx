@@ -27,7 +27,8 @@ export const Route = createFileRoute("/partner/dashboard")({
       { title: "Partner Portal — REVV Web" },
       {
         name: "description",
-        content: "Manage REVV Partner Booking Pass programs, telemetry impressions, and pass verification.",
+        content:
+          "Manage REVV Partner Booking Pass programs, telemetry impressions, and pass verification.",
       },
     ],
   }),
@@ -198,15 +199,16 @@ function PartnerDashboardPage() {
             </h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
               Enter the rider&apos;s Booking Pass code (e.g.{" "}
-              <code className="rounded bg-secondary px-1 py-0.5 text-[11px]">
-                REVV-8A2F4C
-              </code>
-              ) to validate eligibility and mark it as redeemed.
+              <code className="rounded bg-secondary px-1 py-0.5 text-[11px]">REVV-8A2F4C</code>) to
+              validate eligibility and mark it as redeemed.
             </p>
           </div>
         </div>
 
-        <form onSubmit={(e) => void handleVerifyPass(e)} className="mt-4 flex flex-col gap-2.5 sm:flex-row">
+        <form
+          onSubmit={(e) => void handleVerifyPass(e)}
+          className="mt-4 flex flex-col gap-2.5 sm:flex-row"
+        >
           <input
             value={passCodeInput}
             onChange={(e) => setPassCodeInput(e.target.value.toUpperCase())}
@@ -219,7 +221,11 @@ function PartnerDashboardPage() {
             disabled={verifying || passCodeInput.trim().length < 4}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
           >
-            {verifying ? <Loader2 className="size-4 animate-spin" /> : <CheckCircle2 className="size-4" />}
+            {verifying ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : (
+              <CheckCircle2 className="size-4" />
+            )}
             Verify &amp; Mark Used
           </button>
         </form>
@@ -319,9 +325,7 @@ function PartnerDashboardPage() {
                     <td className="px-3 py-3 font-bold">
                       {p.claimed_count} / {p.max_quota ?? "∞"}
                     </td>
-                    <td className="px-3 py-3 text-muted-foreground">
-                      {p.impressions_count}
-                    </td>
+                    <td className="px-3 py-3 text-muted-foreground">{p.impressions_count}</td>
                     <td className="pl-3 py-3">
                       <div className="flex flex-wrap items-center gap-1">
                         <span

@@ -233,7 +233,8 @@ const ADMIN_SECTIONS: readonly AdminNavSection[] = [
   {
     id: "reports",
     label: "Reports",
-    summary: "Review user/post moderation reports grouped by reported rider and manage master reasons.",
+    summary:
+      "Review user/post moderation reports grouped by reported rider and manage master reasons.",
     domain: "governance",
     superuserOnly: true,
   },
@@ -306,11 +307,7 @@ function AdminPage() {
   useEffect(() => {
     if (isModerator && !isSuperuser) {
       setActiveSubTab(
-        searchTab === "overview"
-          ? "overview"
-          : searchTab === "partners"
-            ? "partners"
-            : "news",
+        searchTab === "overview" ? "overview" : searchTab === "partners" ? "partners" : "news",
       );
       return;
     }
@@ -971,9 +968,7 @@ function AdminPage() {
           {/* SUPPORT TICKETS INBOX */}
           {isSuperuser && activeSubTab === "support" && <SupportInboxTab onNotice={setNotice} />}
 
-          {isSuperuser && activeSubTab === "reports" && (
-            <AdminReportsPanel onNotice={setNotice} />
-          )}
+          {isSuperuser && activeSubTab === "reports" && <AdminReportsPanel onNotice={setNotice} />}
 
           {/* PRIVACY & GLOBAL COMPLIANCE CMS */}
           {isSuperuser && activeSubTab === "legal" && <LegalCmsTab onNotice={setNotice} />}
@@ -2103,10 +2098,7 @@ function LegalCmsTab({ onNotice }: { onNotice: (msg: string | null) => void }) {
           )}
         </div>
 
-        <Link
-          to="/privacy"
-          className="text-xs font-semibold text-primary hover:underline"
-        >
+        <Link to="/privacy" className="text-xs font-semibold text-primary hover:underline">
           View Public /privacy →
         </Link>
       </div>
@@ -2147,9 +2139,7 @@ function LegalCmsTab({ onNotice }: { onNotice: (msg: string | null) => void }) {
           />
         </div>
         <label className="flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-border bg-secondary/30 px-3 py-2">
-          <span className="text-xs font-semibold uppercase text-foreground">
-            Published
-          </span>
+          <span className="text-xs font-semibold uppercase text-foreground">Published</span>
           <input
             type="checkbox"
             checked={isPublished}

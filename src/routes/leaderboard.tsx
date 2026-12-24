@@ -1,15 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  Award,
-  Compass,
-  Crown,
-  Flame,
-  MapPin,
-  RefreshCw,
-  Search,
-  Trophy,
-} from "lucide-react";
+import { Award, Compass, Crown, Flame, MapPin, RefreshCw, Search, Trophy } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { RevvAvatar, VerifiedCheckBadge } from "@/components/revv/RevvAvatar";
 import {
@@ -31,8 +22,7 @@ export const Route = createFileRoute("/leaderboard")({
       { title: "Daily Rider Leaderboard — REVV" },
       {
         name: "description",
-        content:
-          "Top REVV riders ranked by verified GPS distance and total rides.",
+        content: "Top REVV riders ranked by verified GPS distance and total rides.",
       },
     ],
   }),
@@ -202,8 +192,8 @@ function LeaderboardPage() {
                 REVV Top 5 Riders
               </h1>
               <p className="text-sm text-muted-foreground max-w-2xl">
-                Featuring the Top 5 riders across verified rides (0.3 km or longer). Rankings refresh
-                automatically every night at 00:00 UTC.
+                Featuring the Top 5 riders across verified rides (0.3 km or longer). Rankings
+                refresh automatically every night at 00:00 UTC.
               </p>
             </div>
 
@@ -368,11 +358,7 @@ function LeaderboardPage() {
                 {topThree.map((rider, idx) => {
                   const rankNum = idx + 1;
                   const orderClass =
-                    rankNum === 1
-                      ? "md:order-2"
-                      : rankNum === 2
-                        ? "md:order-1"
-                        : "md:order-3";
+                    rankNum === 1 ? "md:order-2" : rankNum === 2 ? "md:order-1" : "md:order-3";
                   return (
                     <div key={rider.user_id} className={orderClass}>
                       <PodiumCard rider={rider} rankNum={rankNum} />
@@ -517,13 +503,7 @@ function LeaderboardPage() {
   );
 }
 
-function PodiumCard({
-  rider,
-  rankNum,
-}: {
-  rider: LeaderboardEntry;
-  rankNum: number;
-}) {
+function PodiumCard({ rider, rankNum }: { rider: LeaderboardEntry; rankNum: number }) {
   const isFirst = rankNum === 1;
   const isSecond = rankNum === 2;
   const badgeColors = isFirst

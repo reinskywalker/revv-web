@@ -31,14 +31,22 @@ function extractPolyline(meta?: Record<string, unknown>): RoutePoint[] {
     if (Array.isArray(item) && item.length >= 2) {
       const lat = Number(item[0]);
       const lng = Number(item[1]);
-      if (Number.isFinite(lat) && Number.isFinite(lng) && (Math.abs(lat) > 0.0001 || Math.abs(lng) > 0.0001)) {
+      if (
+        Number.isFinite(lat) &&
+        Number.isFinite(lng) &&
+        (Math.abs(lat) > 0.0001 || Math.abs(lng) > 0.0001)
+      ) {
         pts.push({ lat, lng });
       }
     } else if (item && typeof item === "object") {
       const obj = item as Record<string, unknown>;
       const lat = Number(obj["lat"] ?? obj["latitude"]);
       const lng = Number(obj["lng"] ?? obj["longitude"]);
-      if (Number.isFinite(lat) && Number.isFinite(lng) && (Math.abs(lat) > 0.0001 || Math.abs(lng) > 0.0001)) {
+      if (
+        Number.isFinite(lat) &&
+        Number.isFinite(lng) &&
+        (Math.abs(lat) > 0.0001 || Math.abs(lng) > 0.0001)
+      ) {
         pts.push({ lat, lng });
       }
     }
@@ -72,7 +80,9 @@ function RoutePolylineSvg({ points }: { points: RoutePoint[] }) {
       x: offsetX + (p.lng - minLng) * scale,
       y: h - (offsetY + (p.lat - minLat) * scale),
     }));
-    const d = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+    const d = coords
+      .map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`)
+      .join(" ");
     return { d, start: coords[0], end: coords[coords.length - 1], w, h };
   }, [points]);
 
@@ -85,12 +95,40 @@ function RoutePolylineSvg({ points }: { points: RoutePoint[] }) {
       className="h-18 w-full rounded-lg border border-border/60 bg-background/80"
       aria-label="Attached ride route preview"
     >
-      <path d={d} fill="none" stroke="rgba(239,68,68,0.28)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} fill="none" stroke="#EF4444" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d={d}
+        fill="none"
+        stroke="rgba(239,68,68,0.28)"
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d={d}
+        fill="none"
+        stroke="#EF4444"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
       {start && (
         <g>
-          <circle cx={start.x} cy={start.y} r="6.5" fill="#16A34A" stroke="#FFFFFF" strokeWidth="1.5" />
-          <text x={start.x} y={start.y + 3} textAnchor="middle" fill="#FFFFFF" fontSize="7.5" fontWeight="900">
+          <circle
+            cx={start.x}
+            cy={start.y}
+            r="6.5"
+            fill="#16A34A"
+            stroke="#FFFFFF"
+            strokeWidth="1.5"
+          />
+          <text
+            x={start.x}
+            y={start.y + 3}
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="7.5"
+            fontWeight="900"
+          >
             S
           </text>
         </g>
@@ -98,7 +136,14 @@ function RoutePolylineSvg({ points }: { points: RoutePoint[] }) {
       {end && (
         <g>
           <circle cx={end.x} cy={end.y} r="6.5" fill="#EF4444" stroke="#FFFFFF" strokeWidth="1.5" />
-          <text x={end.x} y={end.y + 3} textAnchor="middle" fill="#FFFFFF" fontSize="7.5" fontWeight="900">
+          <text
+            x={end.x}
+            y={end.y + 3}
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="7.5"
+            fontWeight="900"
+          >
             F
           </text>
         </g>
@@ -119,14 +164,10 @@ export function FeedPostMediaAndRoute({ post }: { post: FeedPostItem }) {
     "";
   const distanceKm = Number(meta?.["total_distance_km"] ?? meta?.["distance_km"] ?? 0);
   const durationMin =
-    Number(meta?.["duration_min"] ?? 0) ||
-    Math.round(Number(meta?.["duration_sec"] ?? 0) / 60);
+    Number(meta?.["duration_min"] ?? 0) || Math.round(Number(meta?.["duration_sec"] ?? 0) / 60);
   const maxSpeed = Number(meta?.["max_speed_kmh"] ?? 0);
   const hasRoute =
-    Boolean(meta?.["trip_id"]) ||
-    polyline.length > 1 ||
-    distanceKm > 0 ||
-    routeTitle.length > 0;
+    Boolean(meta?.["trip_id"]) || polyline.length > 1 || distanceKm > 0 || routeTitle.length > 0;
 
   const renderTile = (src: string, idx: number, className: string) => (
     <button

@@ -248,11 +248,7 @@ export async function deleteAdminRevvEvent(id: string): Promise<void> {
 export type BannerDisplayModeEnum = "RECURRING" | "PERIODIC" | "ONCE";
 
 export type BannerFontFamily =
-  | "inter"
-  | "space_grotesk"
-  | "montserrat"
-  | "jetbrains_mono"
-  | "playfair";
+  "inter" | "space_grotesk" | "montserrat" | "jetbrains_mono" | "playfair";
 
 export type BannerTextAlign = "left" | "center" | "right";
 export type BannerVignetteMode = "dark" | "light" | "none";

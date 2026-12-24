@@ -221,9 +221,7 @@ function MessagesPage() {
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] uppercase tracking-widest text-primary">
-            Rider Comms
-          </p>
+          <p className="text-[11px] uppercase tracking-widest text-primary">Rider Comms</p>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground">
             Messages & Friends
           </h1>
@@ -512,9 +510,7 @@ function MessagesPage() {
                           <span className="truncate">{req.display_name || req.username}</span>
                           {req.is_verified_profile && <VerifiedCheckBadge size={12} />}
                         </div>
-                        <div className="text-[11px] text-muted-foreground">
-                          @{req.username}
-                        </div>
+                        <div className="text-[11px] text-muted-foreground">@{req.username}</div>
                       </div>
                     </Link>
                     <div className="flex items-center gap-1.5">
@@ -584,9 +580,7 @@ function MessagesPage() {
                   <div className="font-display text-sm font-bold text-foreground">
                     {activePeer.displayName}
                   </div>
-                  <div className="text-[11px] text-muted-foreground">
-                    @{activePeer.username}
-                  </div>
+                  <div className="text-[11px] text-muted-foreground">@{activePeer.username}</div>
                 </Link>
               </div>
 

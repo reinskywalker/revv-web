@@ -166,14 +166,11 @@ function TripPlannerPage() {
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(
     initialSearch.get("plan") ?? null,
   );
-  const setNotice = useCallback(
-    (next: { kind: "ok" | "err"; text: string } | null) => {
-      if (!next) return;
-      if (next.kind === "err") toast.error(next.text);
-      else toast.success(next.text);
-    },
-    [],
-  );
+  const setNotice = useCallback((next: { kind: "ok" | "err"; text: string } | null) => {
+    if (!next) return;
+    if (next.kind === "err") toast.error(next.text);
+    else toast.success(next.text);
+  }, []);
 
   // Create / Edit modal state
   const [editorOpen, setEditorOpen] = useState(false);

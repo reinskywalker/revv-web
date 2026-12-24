@@ -783,9 +783,7 @@ export function AdminUsersTablePanel({
                 <div className="rounded-2xl border border-border bg-secondary/30 p-4 space-y-2">
                   <div className="text-xs font-semibold text-muted-foreground">Rider UUID</div>
                   <div className="flex items-center justify-between gap-2">
-                    <code className="truncate text-xs text-foreground">
-                      {editingUser.id}
-                    </code>
+                    <code className="truncate text-xs text-foreground">{editingUser.id}</code>
                     <button
                       type="button"
                       onClick={() => {

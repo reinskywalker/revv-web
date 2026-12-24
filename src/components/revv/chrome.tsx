@@ -182,9 +182,7 @@ export function SiteFooter() {
               {t("nav.signIn")}
             </Link>
           </div>
-          <p className="text-xs text-muted-foreground">
-            © 2026 REVV · revv.one
-          </p>
+          <p className="text-xs text-muted-foreground">© 2026 REVV · revv.one</p>
         </div>
       </div>
     </footer>

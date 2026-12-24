@@ -109,9 +109,7 @@ export function AdminReportsPanel({ onNotice }: AdminReportsPanelProps) {
       const qs = params.toString();
 
       const [reportsRes, reasonsRes] = await Promise.all([
-        authRequest<{ groups: AdminReportedUserGroup[] }>(
-          `/admin/reports${qs ? `?${qs}` : ""}`,
-        ),
+        authRequest<{ groups: AdminReportedUserGroup[] }>(`/admin/reports${qs ? `?${qs}` : ""}`),
         authRequest<ReportReasonItem[]>("/admin/report-reasons"),
       ]);
       setGroups(reportsRes.groups ?? []);
@@ -157,10 +155,7 @@ export function AdminReportsPanel({ onNotice }: AdminReportsPanelProps) {
     }
   };
 
-  const handleBulkUserStatus = async (
-    userId: string,
-    nextStatus: AdminReportItem["status"],
-  ) => {
+  const handleBulkUserStatus = async (userId: string, nextStatus: AdminReportItem["status"]) => {
     try {
       await authRequest(`/admin/reports/user/${userId}/status`, {
         method: "PATCH",
@@ -362,10 +357,7 @@ export function AdminReportsPanel({ onNotice }: AdminReportsPanelProps) {
             )}
           </div>
 
-          <form
-            onSubmit={handleSaveReason}
-            className="grid grid-cols-1 gap-2 sm:grid-cols-12"
-          >
+          <form onSubmit={handleSaveReason} className="grid grid-cols-1 gap-2 sm:grid-cols-12">
             <input
               type="text"
               value={reasonCode}
@@ -391,9 +383,7 @@ export function AdminReportsPanel({ onNotice }: AdminReportsPanelProps) {
             />
             <select
               value={reasonTarget}
-              onChange={(e) =>
-                setReasonTarget(e.target.value as "all" | "post" | "profile")
-              }
+              onChange={(e) => setReasonTarget(e.target.value as "all" | "post" | "profile")}
               className="h-8 rounded-lg border border-border bg-background px-2 text-xs sm:col-span-1"
             >
               <option value="all">all</option>
@@ -496,9 +486,7 @@ export function AdminReportsPanel({ onNotice }: AdminReportsPanelProps) {
                         <span className="truncate text-sm font-bold text-foreground">
                           {group.display_name}
                         </span>
-                        <span className="text-xs text-muted-foreground">
-                          @{group.username}
-                        </span>
+                        <span className="text-xs text-muted-foreground">@{group.username}</span>
                         <span
                           className={cn(
                             "rounded-md border px-1.5 py-0.5 text-[10px] font-semibold",
@@ -541,18 +529,14 @@ export function AdminReportsPanel({ onNotice }: AdminReportsPanelProps) {
                   <div className="flex shrink-0 flex-wrap items-center gap-1.5 pl-6 sm:pl-0">
                     <button
                       type="button"
-                      onClick={() =>
-                        void handleBulkUserStatus(group.reported_user_id, "reviewed")
-                      }
+                      onClick={() => void handleBulkUserStatus(group.reported_user_id, "reviewed")}
                       className="rounded-lg border border-border bg-background px-2 py-1 text-[11px] font-semibold text-foreground hover:bg-secondary"
                     >
                       Mark Reviewed
                     </button>
                     <button
                       type="button"
-                      onClick={() =>
-                        void handleBulkUserStatus(group.reported_user_id, "dismissed")
-                      }
+                      onClick={() => void handleBulkUserStatus(group.reported_user_id, "dismissed")}
                       className="rounded-lg border border-border bg-background px-2 py-1 text-[11px] font-semibold text-muted-foreground hover:bg-secondary"
                     >
                       Dismiss All
@@ -584,7 +568,8 @@ export function AdminReportsPanel({ onNotice }: AdminReportsPanelProps) {
                               {rep.reason_label}
                             </span>
                             <span className="text-muted-foreground">
-                              by <strong className="text-foreground">@{rep.reporter_username}</strong>
+                              by{" "}
+                              <strong className="text-foreground">@{rep.reporter_username}</strong>
                             </span>
                             <span className="text-[11px] text-muted-foreground">
                               • {formatDateTimeCompact(rep.created_at)}
@@ -606,7 +591,7 @@ export function AdminReportsPanel({ onNotice }: AdminReportsPanelProps) {
                           <span
                             className={cn(
                               "rounded-md border px-1.5 py-0.5 text-[10px] font-semibold capitalize",
-                              STATUS_BADGE[rep.status] ?? STATUS_BADGE['open'],
+                              STATUS_BADGE[rep.status] ?? STATUS_BADGE["open"],
                             )}
                           >
                             {rep.status}

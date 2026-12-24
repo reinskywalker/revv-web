@@ -295,75 +295,75 @@ function RidesHubPage() {
           ) : (
             <div className="max-h-[640px] overflow-y-auto overscroll-contain pr-1">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {communities.map((club) => {
-                const st = (club.my_status || "").trim().toLowerCase();
-                const isMember = st === "approved" || st === "active" || st === "joined";
-                const isPending = st === "pending";
-                const isPrivate = (club.visibility || "public").toLowerCase() === "private";
-                return (
-                  <article
-                    key={club.id}
-                    className="rounded-2xl border border-border bg-card p-5 flex flex-col justify-between gap-4"
-                  >
-                    <div className="space-y-1.5">
-                      <div className="flex items-start justify-between gap-2">
-                        <Link
-                          to="/clubs/$id"
-                          params={{ id: club.id }}
-                          className="inline-flex min-w-0 items-center gap-1.5 font-display text-base font-bold text-foreground hover:text-primary transition-colors"
-                        >
-                          <span className="truncate">{club.name}</span>
-                          {(club.is_verified_club ||
-                            club.is_official ||
-                            (club.boost_count ?? 0) >= 1) && <VerifiedCheckBadge size={14} />}
-                          {club.custom_tag && (
-                            <span className="shrink-0 rounded border border-primary/40 bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary">
-                              [{club.custom_tag}]
-                            </span>
-                          )}
-                        </Link>
-                        <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-medium capitalize text-muted-foreground">
-                          {club.visibility}
-                        </span>
-                      </div>
-                      {club.description && (
-                        <p className="text-sm text-muted-foreground line-clamp-2">
-                          {club.description}
-                        </p>
-                      )}
-                    </div>
-                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/60">
-                      <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                        <span>{club.member_count} riders</span>
-                        {club.location_name && (
-                          <span className="inline-flex items-center gap-1">
-                            <MapPin className="size-3 text-primary" />
-                            {club.location_name}
+                {communities.map((club) => {
+                  const st = (club.my_status || "").trim().toLowerCase();
+                  const isMember = st === "approved" || st === "active" || st === "joined";
+                  const isPending = st === "pending";
+                  const isPrivate = (club.visibility || "public").toLowerCase() === "private";
+                  return (
+                    <article
+                      key={club.id}
+                      className="rounded-2xl border border-border bg-card p-5 flex flex-col justify-between gap-4"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <Link
+                            to="/clubs/$id"
+                            params={{ id: club.id }}
+                            className="inline-flex min-w-0 items-center gap-1.5 font-display text-base font-bold text-foreground hover:text-primary transition-colors"
+                          >
+                            <span className="truncate">{club.name}</span>
+                            {(club.is_verified_club ||
+                              club.is_official ||
+                              (club.boost_count ?? 0) >= 1) && <VerifiedCheckBadge size={14} />}
+                            {club.custom_tag && (
+                              <span className="shrink-0 rounded border border-primary/40 bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary">
+                                [{club.custom_tag}]
+                              </span>
+                            )}
+                          </Link>
+                          <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-medium capitalize text-muted-foreground">
+                            {club.visibility}
                           </span>
+                        </div>
+                        {club.description && (
+                          <p className="text-sm text-muted-foreground line-clamp-2">
+                            {club.description}
+                          </p>
                         )}
                       </div>
-                      <button
-                        type="button"
-                        disabled={busyClubId === club.id || isPending}
-                        onClick={() => void toggleMembership(club)}
-                        className={`min-h-[40px] rounded-full px-4 text-xs font-semibold transition-colors disabled:opacity-50 ${
-                          isMember
-                            ? "border border-border text-foreground hover:border-destructive hover:text-destructive"
-                            : "bg-primary text-primary-foreground hover:bg-primary/90"
-                        }`}
-                      >
-                        {isPending
-                          ? "Pending"
-                          : isMember
-                            ? "Leave"
-                            : isPrivate
-                              ? "Request to Join"
-                              : "Join"}
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
+                      <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/60">
+                        <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                          <span>{club.member_count} riders</span>
+                          {club.location_name && (
+                            <span className="inline-flex items-center gap-1">
+                              <MapPin className="size-3 text-primary" />
+                              {club.location_name}
+                            </span>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          disabled={busyClubId === club.id || isPending}
+                          onClick={() => void toggleMembership(club)}
+                          className={`min-h-[40px] rounded-full px-4 text-xs font-semibold transition-colors disabled:opacity-50 ${
+                            isMember
+                              ? "border border-border text-foreground hover:border-destructive hover:text-destructive"
+                              : "bg-primary text-primary-foreground hover:bg-primary/90"
+                          }`}
+                        >
+                          {isPending
+                            ? "Pending"
+                            : isMember
+                              ? "Leave"
+                              : isPrivate
+                                ? "Request to Join"
+                                : "Join"}
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </div>
           )}

@@ -381,10 +381,12 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
     securityCta: "See more",
     newsEyebrow: "Motorcycle stories",
     newsTitle: "Fresh notes from the garage desk.",
-    newsBody: "Bike care tips, road safety, and real riding stories — written by riders, for riders.",
+    newsBody:
+      "Bike care tips, road safety, and real riding stories — written by riders, for riders.",
     newsCta: "Read stories",
     ctaTitle: "Ready to roll?",
-    ctaBody: "Claim your rider ID and join the neighborhood. Passwordless, friendly, and built for the open road.",
+    ctaBody:
+      "Claim your rider ID and join the neighborhood. Passwordless, friendly, and built for the open road.",
     ctaSignIn: "Rider Sign In",
     ctaLeaderboard: "View Leaderboard",
     phoneUi: {
@@ -399,7 +401,8 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
       feedNotFriend: "Not friends",
       feedAdd: "+ Add",
       feedRequested: "Sent",
-      feedPost1Caption: "Early morning warm-up with AO TENSHI before Sunmori meetup. Clear skies all the way up!",
+      feedPost1Caption:
+        "Early morning warm-up with AO TENSHI before Sunmori meetup. Clear skies all the way up!",
       feedPost2Caption: "Fresh tires scrubbed in on the coastal loop. Ready for Sunday convoy.",
       commTitle: "COMMUNITY",
       commFriends: "FRIENDS",
@@ -441,21 +444,24 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
       {
         code: "cbt_founder",
         title: "Pioneer Rider",
-        description: "Awarded to early riders who road-tested REVV navigation, voice chat, and ride logs from day one.",
+        description:
+          "Awarded to early riders who road-tested REVV navigation, voice chat, and ride logs from day one.",
         achievedDate: "12 Oct 2026",
         kind: "cbt",
       },
       {
         code: "cosmic_sparkle",
         title: "Patron Spark",
-        description: "Special prestige emblem celebrating riders who support REVV development and community.",
+        description:
+          "Special prestige emblem celebrating riders who support REVV development and community.",
         achievedDate: "04 Nov 2026",
         kind: "sparkle",
       },
       {
         code: "road_captain",
         title: "Road Captain",
-        description: "Led multi-rider group rides from start to finish with synced stops and live squad voice chat.",
+        description:
+          "Led multi-rider group rides from start to finish with synced stops and live squad voice chat.",
         achievedDate: "19 Nov 2026",
         kind: "image",
         imageSrc: "/badges/emblem_road_captain.webp",
@@ -463,7 +469,8 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
       {
         code: "knee_down",
         title: "Apex Carver",
-        description: "Completed mountain canyon rides with smooth cornering logged in your trip replay.",
+        description:
+          "Completed mountain canyon rides with smooth cornering logged in your trip replay.",
         achievedDate: "28 Nov 2026",
         kind: "image",
         imageSrc: "/badges/special_knee_down.webp",
@@ -693,10 +700,12 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
     securityCta: "Lihat selengkapnya",
     newsEyebrow: "Cerita roda dua",
     newsTitle: "Catatan terbaru dari meja garasi.",
-    newsBody: "Tips rawat motor, keselamatan berkendara, dan kisah perjalanan nyata — ditulis oleh rider untuk rider.",
+    newsBody:
+      "Tips rawat motor, keselamatan berkendara, dan kisah perjalanan nyata — ditulis oleh rider untuk rider.",
     newsCta: "Baca cerita",
     ctaTitle: "Siap gas?",
-    ctaBody: "Klaim ID rider-mu dan gabung bersama komunitas. Tanpa ribet, ramah, dan siap menemani setiap kilometer.",
+    ctaBody:
+      "Klaim ID rider-mu dan gabung bersama komunitas. Tanpa ribet, ramah, dan siap menemani setiap kilometer.",
     ctaSignIn: "Masuk Rider",
     ctaLeaderboard: "Lihat Leaderboard",
     phoneUi: {
@@ -711,7 +720,8 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
       feedNotFriend: "Belum berteman",
       feedAdd: "+ Tambah",
       feedRequested: "Terkirim",
-      feedPost1Caption: "Pemanasan pagi bareng AO TENSHI sebelum kumpul Sunmori. Langit cerah sampai puncak!",
+      feedPost1Caption:
+        "Pemanasan pagi bareng AO TENSHI sebelum kumpul Sunmori. Langit cerah sampai puncak!",
       feedPost2Caption: "Ban baru sudah scrub in di jalur pesisir. Siap konvoi Minggu pagi.",
       commTitle: "KOMUNITAS",
       commFriends: "TEMAN",
@@ -753,7 +763,8 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
       {
         code: "cbt_founder",
         title: "Perintis REVV",
-        description: "Diberikan kepada rider awal yang ikut menguji navigasi, suara grup, dan catatan trip REVV sejak hari pertama.",
+        description:
+          "Diberikan kepada rider awal yang ikut menguji navigasi, suara grup, dan catatan trip REVV sejak hari pertama.",
         achievedDate: "12 Okt 2026",
         kind: "cbt",
       },
@@ -767,7 +778,8 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
       {
         code: "road_captain",
         title: "Road Captain",
-        description: "Memimpin perjalanan rombongan dari awal hingga finis dengan rute tersinkron dan suara grup aktif.",
+        description:
+          "Memimpin perjalanan rombongan dari awal hingga finis dengan rute tersinkron dan suara grup aktif.",
         achievedDate: "19 Nov 2026",
         kind: "image",
         imageSrc: "/badges/emblem_road_captain.webp",
@@ -775,7 +787,8 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
       {
         code: "knee_down",
         title: "Apex Carver",
-        description: "Menyelesaikan rute tikungan pegunungan dan terekam rapi di replay perjalananmu.",
+        description:
+          "Menyelesaikan rute tikungan pegunungan dan terekam rapi di replay perjalananmu.",
         achievedDate: "28 Nov 2026",
         kind: "image",
         imageSrc: "/badges/special_knee_down.webp",
@@ -970,12 +983,7 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
     securityTitle: "あなたの走り、声、データはあなたのもの。",
     securitySubtitle:
       "REVVで共有する情報はしっかり保護されます。位置情報や個人データを販売することは決してなく、公開範囲はいつでも自分で決められます。",
-    securityBadges: [
-      "しっかり保護",
-      "通話の録音なし",
-      "データ販売ゼロ",
-      "いつでも削除可能",
-    ],
+    securityBadges: ["しっかり保護", "通話の録音なし", "データ販売ゼロ", "いつでも削除可能"],
     securityPillars: [
       {
         key: "encryption",
@@ -1005,7 +1013,8 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
     securityCta: "詳しく見る",
     newsEyebrow: "バイクストーリー",
     newsTitle: "ガレージデスクからの最新ノート。",
-    newsBody: "メンテナンスのコツ、安全運転、リアルなツーリング体験記をライダー目線でお届けします。",
+    newsBody:
+      "メンテナンスのコツ、安全運転、リアルなツーリング体験記をライダー目線でお届けします。",
     newsCta: "記事を読む",
     ctaTitle: "走り出す準備はできた？",
     ctaBody: "ライダーIDを取得して仲間に加わろう。パスワード不要で、すぐに公道へ。",
@@ -1320,7 +1329,8 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
     newsBody: "Pflegetipps, Fahrsicherheit und echte Tourenberichte — von Fahrern für Fahrer.",
     newsCta: "Berichte lesen",
     ctaTitle: "Bereit zum Losrollen?",
-    ctaBody: "Sichere dir deine Fahrer-ID und komm in die Community. Ohne Passwort, freundlich und bereit für die Straße.",
+    ctaBody:
+      "Sichere dir deine Fahrer-ID und komm in die Community. Ohne Passwort, freundlich und bereit für die Straße.",
     ctaSignIn: "Anmelden",
     ctaLeaderboard: "Bestenliste ansehen",
     phoneUi: {
@@ -1335,8 +1345,10 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
       feedNotFriend: "Kein Freund",
       feedAdd: "+ Hinzufügen",
       feedRequested: "Gesendet",
-      feedPost1Caption: "Frühes Aufwärmen mit AO TENSHI vor dem Sunmori-Treffen. Klarer Himmel bis ganz nach oben!",
-      feedPost2Caption: "Frische Reifen auf der Küstenrunde eingefahren. Bereit für die Sonntags-Ausfahrt.",
+      feedPost1Caption:
+        "Frühes Aufwärmen mit AO TENSHI vor dem Sunmori-Treffen. Klarer Himmel bis ganz nach oben!",
+      feedPost2Caption:
+        "Frische Reifen auf der Küstenrunde eingefahren. Bereit für die Sonntags-Ausfahrt.",
       commTitle: "COMMUNITY",
       commFriends: "FREUNDE",
       commClubs: "CLUBS & EVENTS",
@@ -1377,21 +1389,24 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
       {
         code: "cbt_founder",
         title: "Pionier-Fahrer",
-        description: "Für frühe Fahrer, die Navigation, Sprachfunk und Tour-Logs von Tag eins an getestet haben.",
+        description:
+          "Für frühe Fahrer, die Navigation, Sprachfunk und Tour-Logs von Tag eins an getestet haben.",
         achievedDate: "12. Okt 2026",
         kind: "cbt",
       },
       {
         code: "cosmic_sparkle",
         title: "Patron Spark",
-        description: "Besonderes Emblem für Fahrer, die die Entwicklung und Community von REVV unterstützen.",
+        description:
+          "Besonderes Emblem für Fahrer, die die Entwicklung und Community von REVV unterstützen.",
         achievedDate: "04. Nov 2026",
         kind: "sparkle",
       },
       {
         code: "road_captain",
         title: "Road Captain",
-        description: "Hat Gruppenfahrten vom Start bis zum Ziel mit synchronisierten Stopps und Sprachfunk angeführt.",
+        description:
+          "Hat Gruppenfahrten vom Start bis zum Ziel mit synchronisierten Stopps und Sprachfunk angeführt.",
         achievedDate: "19. Nov 2026",
         kind: "image",
         imageSrc: "/badges/emblem_road_captain.webp",

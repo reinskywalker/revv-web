@@ -15,11 +15,7 @@ import {
 } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { fetchNewsArticles, resolveMediaUrl, type NewsArticle } from "@/lib/api";
-import {
-  buildNewsArticlePath,
-  buildNewsSlugParam,
-  getNewsDateParts,
-} from "@/lib/news-seo";
+import { buildNewsArticlePath, buildNewsSlugParam, getNewsDateParts } from "@/lib/news-seo";
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
 

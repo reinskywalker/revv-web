@@ -34,7 +34,7 @@ const JAKARTA_ROUTE_COORDS: LatLng[] = [
   { lat: -6.1765, lng: 106.8312 },
   { lat: -6.1818, lng: 106.8276 },
   { lat: -6.1869, lng: 106.8235 },
-  { lat: -6.1948, lng: 106.8230 },
+  { lat: -6.1948, lng: 106.823 },
   { lat: -6.2025, lng: 106.8226 },
   { lat: -6.2096, lng: 106.8211 },
   { lat: -6.2162, lng: 106.8174 },
@@ -161,7 +161,12 @@ export function JakartaRouteLiveMap() {
 
   // Cache static tiles in browser Cache API for 30 days (1 month)
   useEffect(() => {
-    if (!isVisible || tiles.length === 0 || typeof window === "undefined" || !("caches" in window)) {
+    if (
+      !isVisible ||
+      tiles.length === 0 ||
+      typeof window === "undefined" ||
+      !("caches" in window)
+    ) {
       return;
     }
     let cancelled = false;

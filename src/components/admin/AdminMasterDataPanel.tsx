@@ -28,12 +28,7 @@ import { cn } from "@/lib/utils";
 import { AdminAppMenusPanel } from "./AdminAppMenusPanel";
 
 export type MasterSubTab =
-  | "brands"
-  | "components"
-  | "notifications"
-  | "emails"
-  | "settings"
-  | "menus";
+  "brands" | "components" | "notifications" | "emails" | "settings" | "menus";
 
 const TRANSMISSIONS = ["matic", "manual", "semi_auto", "dct"] as const;
 const CATEGORIES = [
@@ -849,9 +844,7 @@ export function AdminMasterDataPanel({
                       <span className="text-xs uppercase rounded bg-primary/15 px-2 py-0.5 text-primary font-bold">
                         {gs.category}
                       </span>
-                      <span className="text-xs font-bold text-foreground">
-                        {gs.setting_key}
-                      </span>
+                      <span className="text-xs font-bold text-foreground">{gs.setting_key}</span>
                     </div>
                     <div className="text-sm font-semibold">{gs.label}</div>
                     {gs.description && (

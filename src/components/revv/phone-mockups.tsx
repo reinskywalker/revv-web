@@ -49,17 +49,12 @@ import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme-context";
 import { cn } from "@/lib/utils";
 
-type ShowcaseFrameCode = "patron_wave_2m" | "apex_gold_6m" | "carbon_track_shop" | "phantom_wisp_flame";
+type ShowcaseFrameCode =
+  "patron_wave_2m" | "apex_gold_6m" | "carbon_track_shop" | "phantom_wisp_flame";
 
 const TAB_ORDER: ShowcaseTabId[] = ["feed", "community", "navigate", "chat", "profile"];
 
-function ShowcaseBadgeMedallion({
-  badge,
-  size = 38,
-}: {
-  badge: ShowcaseBadgeItem;
-  size?: number;
-}) {
+function ShowcaseBadgeMedallion({ badge, size = 38 }: { badge: ShowcaseBadgeItem; size?: number }) {
   if (badge.kind === "cbt") {
     return (
       <div
@@ -80,9 +75,7 @@ function ShowcaseBadgeMedallion({
           }}
         >
           <Award className="size-[46%] text-amber-950" strokeWidth={2.5} />
-          <span className="-mt-0.5 text-[6px] font-black tracking-tight text-amber-950">
-            CBT
-          </span>
+          <span className="-mt-0.5 text-[6px] font-black tracking-tight text-amber-950">CBT</span>
         </span>
       </div>
     );
@@ -221,9 +214,7 @@ function PhoneBezel({
       <div
         className={cn(
           "relative flex h-[640px] flex-col overflow-hidden rounded-[2.2rem] transition-colors",
-          isLight
-            ? "revv-phone-light bg-[#F8FAFC] text-[#0F172A]"
-            : "bg-[#101319] text-[#F4F6FA]",
+          isLight ? "revv-phone-light bg-[#F8FAFC] text-[#0F172A]" : "bg-[#101319] text-[#F4F6FA]",
         )}
         style={{
           backgroundImage: isLight
@@ -271,9 +262,7 @@ function PhoneBezel({
         <div
           className={cn(
             "relative z-20 flex shrink-0 items-center border-t px-1.5 pt-1.5 pb-3 backdrop-blur-md",
-            isLight
-              ? "border-slate-200 bg-white/95"
-              : "border-[#232A38] bg-[#121620]/98",
+            isLight ? "border-slate-200 bg-white/95" : "border-[#232A38] bg-[#121620]/98",
             !interactive && "pointer-events-none",
           )}
         >
@@ -539,9 +528,7 @@ function FeedScreen({
               onClick={() => interactive && setFeedFilter(mode)}
               className={cn(
                 "rounded-md px-2 py-0.5 transition-colors",
-                feedFilter === mode
-                  ? "bg-[#FF3344] text-white"
-                  : "text-[#909BB0] hover:text-white",
+                feedFilter === mode ? "bg-[#FF3344] text-white" : "text-[#909BB0] hover:text-white",
               )}
             >
               {mode === "relevant" ? ui.feedRelevant : ui.feedRecent}
@@ -566,9 +553,7 @@ function FeedScreen({
               </p>
               <VerifiedCheckBadge size={12} />
             </div>
-            <p className="text-[9px] text-[#FF5C6A]">
-              @{SHOWCASE_PROFILE.username} · 12m
-            </p>
+            <p className="text-[9px] text-[#FF5C6A]">@{SHOWCASE_PROFILE.username} · 12m</p>
           </div>
           <span className="rounded-md bg-[#11151E] px-1.5 py-0.5 text-[8px] font-bold text-[#9AA5B9]">
             YZF-R25
@@ -880,9 +865,7 @@ function CommunityScreen({
                   <p className="truncate text-[8.5px] text-[#95A0B4]">{entry.handle}</p>
                 </div>
               </div>
-              <span className="shrink-0 text-[10px] font-black text-[#4ADE80]">
-                {entry.km}
-              </span>
+              <span className="shrink-0 text-[10px] font-black text-[#4ADE80]">{entry.km}</span>
             </div>
           ))}
         </div>
@@ -1094,9 +1077,7 @@ function NavigateScreen({
 
             {/* Lean Angle Bar */}
             <div className="mt-3 flex items-center justify-between rounded-xl bg-[#10141E] px-2.5 py-1.5">
-              <span className="text-[9px] font-bold text-[#9AA5B8]">
-                {ui.navLeanAngle}
-              </span>
+              <span className="text-[9px] font-bold text-[#9AA5B8]">{ui.navLeanAngle}</span>
               <span className="text-[10px] font-black text-amber-300">28° L · 31° R</span>
             </div>
           </div>
@@ -1148,13 +1129,7 @@ function NavigateScreen({
    SCREEN 04: CHAT TAB (DIRECT MESSAGES & CLUB CHANNELS)
    ========================================================================== */
 
-function ChatScreen({
-  copy,
-  interactive,
-}: {
-  copy: LandingCopy;
-  interactive: boolean;
-}) {
+function ChatScreen({ copy, interactive }: { copy: LandingCopy; interactive: boolean }) {
   const [openThread, setOpenThread] = useState<string | null>(null);
   const ui = copy.phoneUi;
 
@@ -1363,9 +1338,7 @@ function ProfileScreen({
             </p>
             <VerifiedCheckBadge size={15} />
           </div>
-          <p className="text-[10px] font-bold text-[#FF5C6A]">
-            @{SHOWCASE_PROFILE.username}
-          </p>
+          <p className="text-[10px] font-bold text-[#FF5C6A]">@{SHOWCASE_PROFILE.username}</p>
           <p className="mt-1 text-[10.5px] text-[#CFD6E4]">{SHOWCASE_PROFILE.bio}</p>
 
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -1475,9 +1448,7 @@ function ProfileScreen({
               <p className="truncate text-[9px] text-[#9AA5B8]">
                 {SHOWCASE_PROFILE.primaryBike} · {SHOWCASE_PROFILE.primaryOdo}
               </p>
-              <p className="mt-0.5 text-[8px] font-bold text-amber-300">
-                {ui.profileNextService}
-              </p>
+              <p className="mt-0.5 text-[8px] font-bold text-amber-300">{ui.profileNextService}</p>
             </div>
           </div>
 
@@ -1494,9 +1465,7 @@ function ProfileScreen({
                   {ui.profileSecondaryTag}
                 </span>
               </div>
-              <p className="truncate text-[9px] text-[#9AA5B8]">
-                {SHOWCASE_PROFILE.secondaryBike}
-              </p>
+              <p className="truncate text-[9px] text-[#9AA5B8]">{SHOWCASE_PROFILE.secondaryBike}</p>
             </div>
           </div>
         </div>
@@ -1564,9 +1533,7 @@ export function CockpitShowcaseSection() {
           <div className="flex justify-center">
             <ShowcaseBadgeMedallion badge={selectedBadge} size={74} />
           </div>
-          <p className="mt-3 font-display text-base font-black text-white">
-            {selectedBadge.title}
-          </p>
+          <p className="mt-3 font-display text-base font-black text-white">{selectedBadge.title}</p>
           <p className="mt-1.5 text-[11px] leading-relaxed text-[#CBD5E1]">
             {selectedBadge.description}
           </p>

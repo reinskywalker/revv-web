@@ -176,7 +176,8 @@ const PRIVACY_COPY: Record<WebLocale, PrivacyCopy> = {
     emptyDocs: "Belum ada dokumen legal yang dipublikasikan.",
     updatedPrefix: "Diperbarui",
     readDoc: "Baca dokumen",
-    footerPrompt: "Ada pertanyaan atau permintaan data? Hubungi kami lewat menu Support di aplikasi.",
+    footerPrompt:
+      "Ada pertanyaan atau permintaan data? Hubungi kami lewat menu Support di aplikasi.",
     viewSecurity: "Lihat Ringkasan Keamanan",
   },
   ja: {

@@ -1083,7 +1083,9 @@ export function ClubDetailView({ communityId }: ClubDetailViewProps) {
                                       alt={m.sender_display_name}
                                       onError={(e) => {
                                         e.currentTarget.classList.add("hidden");
-                                        e.currentTarget.nextElementSibling?.classList.remove("hidden");
+                                        e.currentTarget.nextElementSibling?.classList.remove(
+                                          "hidden",
+                                        );
                                       }}
                                       className="h-full w-full object-cover"
                                     />

@@ -260,7 +260,9 @@ export async function fetchPublicProfile(identifier: string): Promise<PublicProf
   return data;
 }
 
-export async function followRider(userId: string): Promise<{ is_following: boolean; is_mutual_friend: boolean }> {
+export async function followRider(
+  userId: string,
+): Promise<{ is_following: boolean; is_mutual_friend: boolean }> {
   return authRequest<{ is_following: boolean; is_mutual_friend: boolean }>("/social/follow", {
     method: "POST",
     body: JSON.stringify({ user_id: userId }),

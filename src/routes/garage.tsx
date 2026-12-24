@@ -65,14 +65,11 @@ function GaragePage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const setNotice = useCallback(
-    (next: { type: "success" | "error"; message: string } | null) => {
-      if (!next) return;
-      if (next.type === "error") toast.error(next.message);
-      else toast.success(next.message);
-    },
-    [],
-  );
+  const setNotice = useCallback((next: { type: "success" | "error"; message: string } | null) => {
+    if (!next) return;
+    if (next.type === "error") toast.error(next.message);
+    else toast.success(next.message);
+  }, []);
 
   const [editingBike, setEditingBike] = useState<GarageMotorcycle | null>(null);
   const [odometerBike, setOdometerBike] = useState<GarageMotorcycle | null>(null);
@@ -348,9 +345,7 @@ function GaragePage() {
                 <Plus className="size-4 text-primary" />
                 Add Machine
               </h2>
-              <span className="text-[10px] uppercase text-muted-foreground">
-                Fleet Intake
-              </span>
+              <span className="text-[10px] uppercase text-muted-foreground">Fleet Intake</span>
             </div>
 
             <div className="space-y-3">
