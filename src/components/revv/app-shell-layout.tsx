@@ -723,7 +723,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
 
   const isDashboardPage =
     currentPath.startsWith("/id") ||
-    currentPath === "/garage" ||
+    currentPath.startsWith("/garage") ||
     currentPath === "/rides" ||
     currentPath === "/messages" ||
     currentPath === "/leaderboard" ||

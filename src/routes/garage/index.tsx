@@ -18,7 +18,6 @@ import {
 import { ConfirmDialog } from "@/components/revv/ConfirmDialog";
 import { ModalShell } from "@/components/revv/ModalShell";
 import { EditBikeModal, UpdateOdometerModal } from "@/components/garage/GarageBikeModals";
-import { GarageMaintenancePanel } from "@/components/garage/GarageMaintenancePanel";
 import {
   addGarageMotorcycle,
   deleteGarageMotorcycle,
@@ -32,16 +31,12 @@ import {
   updateGarageMotorcycle,
 } from "@/lib/api";
 import { formatThousandsDot, parseThousandsDot } from "@/lib/number-format";
-import {
-  fetchMasterComponentsPublic,
-  uploadGarageBikeImage,
-  type MasterComponentItemPublic,
-} from "@/lib/api-rider";
+import { uploadGarageBikeImage } from "@/lib/api-rider";
 import { useAuth } from "@/lib/auth-context";
 import { getErrorMessage } from "@/lib/utils";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/garage")({
+export const Route = createFileRoute("/garage/")({
   head: () => ({
     meta: [
       { title: "Digital Garage — REVV Motorsport Web" },
@@ -62,7 +57,6 @@ function GaragePage() {
   const [selectedBrandId, setSelectedBrandId] = useState<string>("");
   const [masterCatalog, setMasterCatalog] = useState<MasterMotorcycleItem[]>([]);
   const [loadingModels, setLoadingModels] = useState(false);
-  const [masterComponents, setMasterComponents] = useState<MasterComponentItemPublic[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -77,7 +71,6 @@ function GaragePage() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<GarageMotorcycle | null>(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
-  const [expandedMaintId, setExpandedMaintId] = useState<string | null>(null);
   const [uploadingPhotoId, setUploadingPhotoId] = useState<string | null>(null);
   const photoInputRef = useRef<HTMLInputElement | null>(null);
   const [photoTargetId, setPhotoTargetId] = useState<string | null>(null);
@@ -101,14 +94,12 @@ function GaragePage() {
     try {
       setLoading(true);
       setLoadError(null);
-      const [gar, brands, comps] = await Promise.all([
+      const [gar, brands] = await Promise.all([
         fetchMyGarage(),
         fetchPublicMasterBrands().catch(() => []),
-        fetchMasterComponentsPublic().catch(() => []),
       ]);
       setGarage(gar);
       setMasterBrands(brands);
-      setMasterComponents(comps);
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Failed to load Digital Garage.";
       setLoadError(msg);
@@ -117,20 +108,6 @@ function GaragePage() {
       setLoading(false);
     }
   }, [setNotice]);
-
-  const handleMaintenanceError = useCallback(
-    (message: string) => {
-      setNotice({ type: "error", message });
-    },
-    [setNotice],
-  );
-
-  const handleMaintenanceNotice = useCallback(
-    (message: string) => {
-      setNotice({ type: "success", message });
-    },
-    [setNotice],
-  );
 
   const handleSelectCatalogBrand = async (brandIdStr: string) => {
     setSelectedBrandId(brandIdStr);
@@ -398,14 +375,13 @@ function GaragePage() {
               const displayName = bike.nickname || bike.series_name || bike.name || "Motorcycle";
               const isPrimary = bike.is_primary;
               const imgUrl = resolveMediaUrl(bike.image_path);
-              const isMaintOpen = expandedMaintId === bike.id;
 
               return (
                 <div
                   key={bike.id}
                   className={`hud-card group relative p-5 transition-all duration-200 ${
-                    isMaintOpen ? "xl:col-span-2" : ""
-                  } ${isPrimary ? "border-primary/50 bg-gradient-to-br from-card to-primary/5" : ""}`}
+                    isPrimary ? "border-primary/50 bg-gradient-to-br from-card to-primary/5" : ""
+                  }`}
                 >
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                     <div className="flex flex-col sm:flex-row gap-4">
@@ -440,7 +416,13 @@ function GaragePage() {
                         </div>
 
                         <h3 className="font-display text-2xl font-black uppercase tracking-tight text-foreground">
-                          {displayName}
+                          <Link
+                            to="/garage/$id"
+                            params={{ id: bike.id }}
+                            className="transition-colors hover:text-primary"
+                          >
+                            {displayName}
+                          </Link>
                         </h3>
 
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
@@ -539,19 +521,13 @@ function GaragePage() {
                       >
                         Update KM
                       </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setExpandedMaintId((prev) => (prev === bike.id ? null : bike.id))
-                        }
-                        className={`inline-flex min-h-[40px] items-center gap-1 rounded-lg border px-3 py-2 text-xs font-semibold uppercase transition-colors ${
-                          expandedMaintId === bike.id
-                            ? "border-primary bg-primary/15 text-primary"
-                            : "border-border bg-secondary/50 text-foreground hover:bg-secondary"
-                        }`}
+                      <Link
+                        to="/garage/$id"
+                        params={{ id: bike.id }}
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/12 px-3.5 py-2 text-xs font-bold uppercase text-primary transition-colors hover:bg-primary/20"
                       >
-                        <Wrench className="size-3.5" /> Service
-                      </button>
+                        <Wrench className="size-3.5" /> Garage Log
+                      </Link>
                       <button
                         type="button"
                         onClick={() => setDeleteTarget(bike)}
@@ -563,17 +539,6 @@ function GaragePage() {
                       </button>
                     </div>
                   </div>
-
-                  {expandedMaintId === bike.id && (
-                    <GarageMaintenancePanel
-                      garageId={bike.id}
-                      currentMileage={bike.current_mileage}
-                      transmissionType={bike.transmission}
-                      masterComponents={masterComponents}
-                      onError={handleMaintenanceError}
-                      onNotice={handleMaintenanceNotice}
-                    />
-                  )}
 
                   {/* Telemetry Footer Info */}
                   <div className="mt-4 border-t border-border/40 pt-3 flex items-center justify-between text-[11px] text-muted-foreground">

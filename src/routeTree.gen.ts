@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AnalyticsRouteImport } from './routes/analytics'
-import { Route as GarageRouteImport } from './routes/garage'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MessagesRouteImport } from './routes/messages'
@@ -28,6 +27,8 @@ import { Route as ClubsIndexRouteImport } from './routes/clubs/index'
 import { Route as ClubsIdRouteImport } from './routes/clubs/$id'
 import { Route as CommunityIdRouteImport } from './routes/community/$id'
 import { Route as ETokenRouteImport } from './routes/e/$token'
+import { Route as GarageIndexRouteImport } from './routes/garage/index'
+import { Route as GarageIdRouteImport } from './routes/garage/$id'
 import { Route as IdUsernameRouteImport } from './routes/id/$username'
 import { Route as LegalSlugRouteImport } from './routes/legal.$slug'
 import { Route as NewsIndexRouteImport } from './routes/news/index'
@@ -49,11 +50,6 @@ const AdminRoute = AdminRouteImport.update({
 const AnalyticsRoute = AnalyticsRouteImport.update({
   id: '/analytics',
   path: '/analytics',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GarageRoute = GarageRouteImport.update({
-  id: '/garage',
-  path: '/garage',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LeaderboardRoute = LeaderboardRouteImport.update({
@@ -131,6 +127,16 @@ const ETokenRoute = ETokenRouteImport.update({
   path: '/e/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GarageIndexRoute = GarageIndexRouteImport.update({
+  id: '/garage/',
+  path: '/garage/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GarageIdRoute = GarageIdRouteImport.update({
+  id: '/garage/$id',
+  path: '/garage/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IdUsernameRoute = IdUsernameRouteImport.update({
   id: '/id/$username',
   path: '/id/$username',
@@ -171,7 +177,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/analytics': typeof AnalyticsRoute
-  '/garage': typeof GarageRoute
   '/leaderboard': typeof LeaderboardRoute
   '/login': typeof LoginRoute
   '/messages': typeof MessagesRoute
@@ -186,11 +191,13 @@ export interface FileRoutesByFullPath {
   '/clubs/$id': typeof ClubsIdRoute
   '/community/$id': typeof CommunityIdRoute
   '/e/$token': typeof ETokenRoute
+  '/garage/$id': typeof GarageIdRoute
   '/id/$username': typeof IdUsernameRoute
   '/legal/$slug': typeof LegalSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/partner/dashboard': typeof PartnerDashboardRoute
   '/clubs/': typeof ClubsIndexRoute
+  '/garage/': typeof GarageIndexRoute
   '/news/': typeof NewsIndexRoute
   '/partner/programs/create': typeof PartnerProgramsCreateRoute
   '/news/$year/$month/$day/$slug': typeof NewsYearMonthDaySlugRoute
@@ -199,7 +206,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/analytics': typeof AnalyticsRoute
-  '/garage': typeof GarageRoute
   '/leaderboard': typeof LeaderboardRoute
   '/login': typeof LoginRoute
   '/messages': typeof MessagesRoute
@@ -214,11 +220,13 @@ export interface FileRoutesByTo {
   '/clubs/$id': typeof ClubsIdRoute
   '/community/$id': typeof CommunityIdRoute
   '/e/$token': typeof ETokenRoute
+  '/garage/$id': typeof GarageIdRoute
   '/id/$username': typeof IdUsernameRoute
   '/legal/$slug': typeof LegalSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/partner/dashboard': typeof PartnerDashboardRoute
   '/clubs': typeof ClubsIndexRoute
+  '/garage': typeof GarageIndexRoute
   '/news': typeof NewsIndexRoute
   '/partner/programs/create': typeof PartnerProgramsCreateRoute
   '/news/$year/$month/$day/$slug': typeof NewsYearMonthDaySlugRoute
@@ -228,7 +236,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/analytics': typeof AnalyticsRoute
-  '/garage': typeof GarageRoute
   '/leaderboard': typeof LeaderboardRoute
   '/login': typeof LoginRoute
   '/messages': typeof MessagesRoute
@@ -243,11 +250,13 @@ export interface FileRoutesById {
   '/clubs/$id': typeof ClubsIdRoute
   '/community/$id': typeof CommunityIdRoute
   '/e/$token': typeof ETokenRoute
+  '/garage/$id': typeof GarageIdRoute
   '/id/$username': typeof IdUsernameRoute
   '/legal/$slug': typeof LegalSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/partner/dashboard': typeof PartnerDashboardRoute
   '/clubs/': typeof ClubsIndexRoute
+  '/garage/': typeof GarageIndexRoute
   '/news/': typeof NewsIndexRoute
   '/partner/programs/create': typeof PartnerProgramsCreateRoute
   '/news/$year/$month/$day/$slug': typeof NewsYearMonthDaySlugRoute
@@ -258,7 +267,6 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/analytics'
-    | '/garage'
     | '/leaderboard'
     | '/login'
     | '/messages'
@@ -273,11 +281,13 @@ export interface FileRouteTypes {
     | '/clubs/$id'
     | '/community/$id'
     | '/e/$token'
+    | '/garage/$id'
     | '/id/$username'
     | '/legal/$slug'
     | '/news/$slug'
     | '/partner/dashboard'
     | '/clubs/'
+    | '/garage/'
     | '/news/'
     | '/partner/programs/create'
     | '/news/$year/$month/$day/$slug'
@@ -286,7 +296,6 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/analytics'
-    | '/garage'
     | '/leaderboard'
     | '/login'
     | '/messages'
@@ -301,11 +310,13 @@ export interface FileRouteTypes {
     | '/clubs/$id'
     | '/community/$id'
     | '/e/$token'
+    | '/garage/$id'
     | '/id/$username'
     | '/legal/$slug'
     | '/news/$slug'
     | '/partner/dashboard'
     | '/clubs'
+    | '/garage'
     | '/news'
     | '/partner/programs/create'
     | '/news/$year/$month/$day/$slug'
@@ -314,7 +325,6 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/analytics'
-    | '/garage'
     | '/leaderboard'
     | '/login'
     | '/messages'
@@ -329,11 +339,13 @@ export interface FileRouteTypes {
     | '/clubs/$id'
     | '/community/$id'
     | '/e/$token'
+    | '/garage/$id'
     | '/id/$username'
     | '/legal/$slug'
     | '/news/$slug'
     | '/partner/dashboard'
     | '/clubs/'
+    | '/garage/'
     | '/news/'
     | '/partner/programs/create'
     | '/news/$year/$month/$day/$slug'
@@ -343,7 +355,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   AnalyticsRoute: typeof AnalyticsRoute
-  GarageRoute: typeof GarageRoute
   LeaderboardRoute: typeof LeaderboardRoute
   LoginRoute: typeof LoginRoute
   MessagesRoute: typeof MessagesRoute
@@ -358,11 +369,13 @@ export interface RootRouteChildren {
   ClubsIdRoute: typeof ClubsIdRoute
   CommunityIdRoute: typeof CommunityIdRoute
   ETokenRoute: typeof ETokenRoute
+  GarageIdRoute: typeof GarageIdRoute
   IdUsernameRoute: typeof IdUsernameRoute
   LegalSlugRoute: typeof LegalSlugRoute
   NewsSlugRoute: typeof NewsSlugRoute
   PartnerDashboardRoute: typeof PartnerDashboardRoute
   ClubsIndexRoute: typeof ClubsIndexRoute
+  GarageIndexRoute: typeof GarageIndexRoute
   NewsIndexRoute: typeof NewsIndexRoute
   PartnerProgramsCreateRoute: typeof PartnerProgramsCreateRoute
   NewsYearMonthDaySlugRoute: typeof NewsYearMonthDaySlugRoute
@@ -389,13 +402,6 @@ declare module '@tanstack/react-router' {
       path: '/analytics'
       fullPath: '/analytics'
       preLoaderRoute: typeof AnalyticsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/garage': {
-      id: '/garage'
-      path: '/garage'
-      fullPath: '/garage'
-      preLoaderRoute: typeof GarageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/leaderboard': {
@@ -503,6 +509,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ETokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/garage/': {
+      id: '/garage/'
+      path: '/garage'
+      fullPath: '/garage/'
+      preLoaderRoute: typeof GarageIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/garage/$id': {
+      id: '/garage/$id'
+      path: '/garage/$id'
+      fullPath: '/garage/$id'
+      preLoaderRoute: typeof GarageIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/id/$username': {
       id: '/id/$username'
       path: '/id/$username'
@@ -559,7 +579,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   AnalyticsRoute: AnalyticsRoute,
-  GarageRoute: GarageRoute,
   LeaderboardRoute: LeaderboardRoute,
   LoginRoute: LoginRoute,
   MessagesRoute: MessagesRoute,
@@ -574,11 +593,13 @@ const rootRouteChildren: RootRouteChildren = {
   ClubsIdRoute: ClubsIdRoute,
   CommunityIdRoute: CommunityIdRoute,
   ETokenRoute: ETokenRoute,
+  GarageIdRoute: GarageIdRoute,
   IdUsernameRoute: IdUsernameRoute,
   LegalSlugRoute: LegalSlugRoute,
   NewsSlugRoute: NewsSlugRoute,
   PartnerDashboardRoute: PartnerDashboardRoute,
   ClubsIndexRoute: ClubsIndexRoute,
+  GarageIndexRoute: GarageIndexRoute,
   NewsIndexRoute: NewsIndexRoute,
   PartnerProgramsCreateRoute: PartnerProgramsCreateRoute,
   NewsYearMonthDaySlugRoute: NewsYearMonthDaySlugRoute,

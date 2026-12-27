@@ -33,7 +33,8 @@ describe("App routing", () => {
   it("matches dedicated application routes (/garage, /rides, /messages, /admin)", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-    expect(router.matchRoutes("/garage").at(-1)?.routeId).toBe("/garage");
+    expect(router.matchRoutes("/garage").at(-1)?.routeId).toBe("/garage/");
+    expect(router.matchRoutes("/garage/bike-123").at(-1)?.routeId).toBe("/garage/$id");
     expect(router.matchRoutes("/rides").at(-1)?.routeId).toBe("/rides");
     expect(router.matchRoutes("/messages").at(-1)?.routeId).toBe("/messages");
     expect(router.matchRoutes("/admin").at(-1)?.routeId).toBe("/admin");
