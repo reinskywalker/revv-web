@@ -125,12 +125,16 @@ function readStoredCatalog(): { catalog: CosmeticsCatalogResponse | null; etag: 
   }
 }
 
+let catalogEpoch = 0;
+
 function writeStoredCatalog(catalog: CosmeticsCatalogResponse, etag: string | null): void {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(catalog));
     if (etag) {
       window.localStorage.setItem(STORAGE_ETAG_KEY, etag);
+    } else {
+      window.localStorage.removeItem(STORAGE_ETAG_KEY);
     }
   } catch {
     // ignore storage quota errors
@@ -138,6 +142,7 @@ function writeStoredCatalog(catalog: CosmeticsCatalogResponse, etag: string | nu
 }
 
 export function clearCosmeticsMemoryCache(): void {
+  catalogEpoch += 1;
   memoryCatalog = null;
   memoryCatalogFetchedAt = 0;
   inflightCatalogPromise = null;
@@ -192,7 +197,10 @@ export async function fetchCosmeticsCatalogCached(
     return inflightCatalogPromise;
   }
 
-  inflightCatalogPromise = (async () => {
+  const reqEpoch = forceRefresh ? ++catalogEpoch : catalogEpoch;
+  const startToken = getSavedSession().token ?? "";
+  let myPromise: Promise<CosmeticsCatalogResponse | null> | null = null;
+  myPromise = (async () => {
     const stored = readStoredCatalog();
     const baseUrl = getApiBaseUrl();
     const session = getSavedSession();
@@ -204,8 +212,12 @@ export async function fetchCosmeticsCatalogCached(
       headers["If-None-Match"] = stored.etag;
     }
 
+    const isStale = () =>
+      reqEpoch !== catalogEpoch || (getSavedSession().token ?? "") !== startToken;
+
     try {
       const res = await fetch(`${baseUrl}/cosmetics/catalog`, { headers });
+      if (isStale()) return null;
       if (res.status === 304 && stored.catalog) {
         memoryCatalog = stored.catalog;
         memoryCatalogFetchedAt = Date.now();
@@ -221,6 +233,7 @@ export async function fetchCosmeticsCatalogCached(
         return stored.catalog ?? memoryCatalog;
       }
       const json = (await res.json()) as { data?: CosmeticsCatalogResponse };
+      if (isStale()) return null;
       const catalog = json.data ?? null;
       if (catalog) {
         const etag = res.headers.get("ETag") || catalog.catalog_etag || null;
@@ -232,13 +245,16 @@ export async function fetchCosmeticsCatalogCached(
       }
       return catalog;
     } catch {
-      return stored.catalog ?? memoryCatalog;
+      return isStale() ? null : (stored.catalog ?? memoryCatalog);
     } finally {
-      inflightCatalogPromise = null;
+      if (inflightCatalogPromise === myPromise) {
+        inflightCatalogPromise = null;
+      }
     }
   })();
 
-  return inflightCatalogPromise;
+  inflightCatalogPromise = myPromise;
+  return myPromise;
 }
 
 export async function fetchLottieByHashCached(

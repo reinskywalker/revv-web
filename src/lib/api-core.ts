@@ -457,7 +457,14 @@ export async function syncSsoSessionFromCookie(): Promise<string | null> {
     const hasHint = /(?:^|;\s*)revv_sso=1(?:;|$)/.test(document.cookie);
     if (!hasHint && !getSavedSession().refreshToken) return null;
   }
-  return performRefreshSession(true);
+  if (refreshInFlight) {
+    return refreshInFlight;
+  }
+  lastRefreshRejected = false;
+  refreshInFlight = performRefreshSession(true).finally(() => {
+    refreshInFlight = null;
+  });
+  return refreshInFlight;
 }
 
 export async function logoutSession(): Promise<void> {
@@ -513,9 +520,16 @@ export async function authRequestRaw<T>(
     });
   };
 
+  const startRiderId = getSavedSession().riderId ?? null;
   let res = await doFetch(token);
   if (res.status === 401) {
-    const latestToken = getSavedSession().token;
+    const latestSession = getSavedSession();
+    const latestToken = latestSession.token;
+    const sameUser =
+      (latestSession.riderId ?? null) === startRiderId || !startRiderId;
+    if (!sameUser) {
+      throw new AuthApiError("Account changed. Please retry.", 401);
+    }
     if (latestToken && latestToken !== token) {
       token = latestToken;
       res = await doFetch(token);
