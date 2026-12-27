@@ -278,12 +278,12 @@ describe("Web Overhaul: AppOpenBanner, ThemeProvider, RevvAvatar & Country Curre
     expect(formatDuration(3900)).toBe("1h 5m");
   });
 
-  it("enforces backend-aligned RBAC across the 6 enterprise navigation groups", () => {
+  it("enforces backend-aligned RBAC across the enterprise CMS navigation groups", () => {
     const riderGroups = buildEnterpriseNavGroups({
       role: "rider",
       myProfilePath: "/id/alex",
     });
-    expect(riderGroups.map((g) => g.id)).toEqual(["feed", "community", "garage"]);
+    expect(riderGroups.map((g) => g.id)).toEqual(["feed", "community", "garage", "account"]);
     const riderItems = flattenNavItems(riderGroups);
     expect(riderItems.some((item) => item.id === "profile" && item.to === "/id/alex")).toBe(true);
     expect(riderItems.some((item) => item.to === "/analytics")).toBe(false);
@@ -292,13 +292,27 @@ describe("Web Overhaul: AppOpenBanner, ThemeProvider, RevvAvatar & Country Curre
       role: "partner",
       myProfilePath: "/id/partner",
     });
-    expect(partnerGroups.map((g) => g.id)).toEqual(["feed", "community", "garage", "partner"]);
+    expect(partnerGroups.map((g) => g.id)).toEqual([
+      "feed",
+      "community",
+      "garage",
+      "account",
+      "partner",
+    ]);
 
     const modGroups = buildEnterpriseNavGroups({
       role: "moderator",
       myProfilePath: "/id/mod",
     });
-    expect(modGroups.map((g) => g.id)).toEqual(["feed", "community", "garage", "editorial"]);
+    expect(modGroups.map((g) => g.id)).toEqual([
+      "feed",
+      "community",
+      "garage",
+      "account",
+      "cms-insights",
+      "cms-content",
+      "cms-trust",
+    ]);
     const modItems = flattenNavItems(modGroups);
     expect(modItems.map((i) => i.id)).toContain("admin-partners");
     expect(modItems.map((i) => i.id)).not.toContain("admin-analytics");
@@ -313,9 +327,13 @@ describe("Web Overhaul: AppOpenBanner, ThemeProvider, RevvAvatar & Country Curre
       "feed",
       "community",
       "garage",
+      "account",
       "partner",
-      "editorial",
-      "platform",
+      "cms-insights",
+      "cms-content",
+      "cms-people",
+      "cms-trust",
+      "cms-master",
     ]);
     const adminItems = flattenNavItems(adminGroups);
     expect(adminItems.some((item) => item.id === "master-brands")).toBe(true);

@@ -35,6 +35,7 @@ import { JakartaRouteLiveMap } from "@/components/revv/JakartaRouteLiveMap";
 import { RevvAvatar, VerifiedCheckBadge } from "@/components/revv/RevvAvatar";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { CockpitShowcaseSection } from "@/components/revv/phone-mockups";
+import { OnboardingStoryShowcase } from "@/components/revv/OnboardingStoryShowcase";
 import {
   LANDING_COPY,
   type CapabilityCardCopy,
@@ -1137,8 +1138,6 @@ function MarketingLandingPage() {
     }, 180);
   };
 
-  const activeSlide = copy.heroSlides[slideIdx] ?? copy.heroSlides[0];
-
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
@@ -1255,76 +1254,25 @@ function MarketingLandingPage() {
         </div>
       </section>
 
-      {/* Story Progress Bar (01/03 -> 02/03 -> 03/03 auto-advancing every 4s with 0->100% fill & fade) */}
-      <section className="bg-background py-10 sm:py-16">
-        <style>{`
-          @keyframes revvStoryProgressFill {
-            from { width: 0%; }
-            to { width: 100%; }
-          }
-        `}</style>
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <div className="rounded-3xl border border-white/10 bg-[#151A24] p-6 sm:p-10 shadow-2xl">
-            <div className="max-w-2xl">
-              <div className="flex gap-2.5" role="tablist" aria-label="Story highlights">
-                {copy.heroSlides.map((slide, idx) => {
-                  const active = idx === slideIdx;
-                  const completed = idx < slideIdx;
-                  return (
-                    <button
-                      key={slide.step}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      aria-label={slide.step}
-                      onClick={() => handleSelectSlide(idx)}
-                      className="group flex-1 py-2 text-left focus:outline-none"
-                    >
-                      <span className="relative block h-1.5 w-full overflow-hidden rounded-full bg-white/15 transition-colors group-hover:bg-primary/30">
-                        {completed && <span className="absolute inset-0 rounded-full bg-primary" />}
-                        {active && (
-                          <span
-                            key={`progress-${slideIdx}`}
-                            className="absolute inset-y-0 left-0 rounded-full bg-primary"
-                            style={{ animation: "revvStoryProgressFill 4000ms linear forwards" }}
-                          />
-                        )}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div
-                className={`transition-opacity duration-300 ${
-                  slideVisible ? "opacity-100" : "opacity-0"
-                }`}
-              >
-                <p className="eyebrow mt-4 text-primary">{activeSlide.step}</p>
-                <h1 className="display-heading mt-3 text-[clamp(2rem,5.2vw,4rem)] text-white sm:mt-4">
-                  {activeSlide.title}
-                </h1>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200 sm:mt-5 sm:text-lg">
-                  {activeSlide.subtitle}
-                </p>
-              </div>
-
-              <div className="mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-4">
-                <Link to="/login" className="btn-primary">
-                  {copy.heroCtaPrimary}
-                  <ArrowRight className="size-5" />
-                </Link>
-                <Link
-                  to="/leaderboard"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10"
-                >
-                  {copy.heroCtaSecondary}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Onboarding Story Showcase (01/03 -> 02/03 -> 03/03 matched to mobile onboarding) */}
+      <OnboardingStoryShowcase
+        slides={copy.heroSlides}
+        slideIdx={slideIdx}
+        slideVisible={slideVisible}
+        onSelectSlide={handleSelectSlide}
+        ctaPrimary={copy.heroCtaPrimary}
+        ctaSecondary={copy.heroCtaSecondary}
+        continueLabel={
+          locale === "id"
+            ? "LANJUT"
+            : locale === "ja"
+              ? "次へ"
+              : locale === "de"
+                ? "WEITER"
+                : "CONTINUE"
+        }
+        locale={locale}
+      />
 
       {/* Pillars — editorial three-column card grid */}
       <section className="bg-background pb-14 sm:pb-20">

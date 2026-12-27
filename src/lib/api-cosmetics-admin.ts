@@ -334,6 +334,10 @@ export interface AdminUserActivitySummary {
   last_platform?: string | null;
   last_app_version?: string | null;
   last_device_model?: string | null;
+  last_device_brand?: string | null;
+  last_device_series?: string | null;
+  last_device_os?: string | null;
+  last_auth_method?: string | null;
   created_at: string;
 }
 

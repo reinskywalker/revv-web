@@ -838,15 +838,27 @@ export function AdminUsersTablePanel({
                         {userCosmetics?.activity.session_count ?? 0}
                       </div>
                     </div>
-                    <div className="rounded-xl border border-border bg-card p-3">
+                    <div className="rounded-xl border border-border bg-card p-3 sm:col-span-2">
                       <div className="text-muted-foreground">Device &amp; OS</div>
-                      <div className="mt-1 font-semibold text-foreground truncate">
+                      <div className="mt-1 font-semibold text-foreground">
                         {[
                           userCosmetics?.activity.last_platform?.toUpperCase(),
+                          userCosmetics?.activity.last_device_brand,
                           userCosmetics?.activity.last_device_model,
                         ]
                           .filter(Boolean)
                           .join(" · ") || "—"}
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-muted-foreground">
+                        {[
+                          userCosmetics?.activity.last_device_os,
+                          userCosmetics?.activity.last_device_series,
+                          userCosmetics?.activity.last_auth_method
+                            ? `via ${userCosmetics.activity.last_auth_method}`
+                            : null,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ") || "No OS details yet"}
                       </div>
                     </div>
                     <div className="rounded-xl border border-border bg-card p-3">

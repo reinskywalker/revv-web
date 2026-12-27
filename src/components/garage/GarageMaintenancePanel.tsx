@@ -271,9 +271,81 @@ export function GarageMaintenancePanel({
   }
 
   const dueCount = components.filter((c) => c.is_due).length;
+  const healthyCount = components.length - dueCount;
+
+  const spendByCurrency = useMemo(() => {
+    const totals = new Map<string, number>();
+    for (const log of logs) {
+      const code = (log.currency || "IDR").trim().toUpperCase() || "IDR";
+      const val = Number(log.cost);
+      if (Number.isFinite(val) && val > 0) {
+        totals.set(code, (totals.get(code) ?? 0) + val);
+      }
+    }
+    return Array.from(totals.entries());
+  }, [logs]);
+
+  const servicePresets = useMemo(() => {
+    const tx = (transmissionType || "").toLowerCase();
+    const base = [
+      { label: "Oil & Filter", months: "3", km: "3000" },
+      { label: "Brake Pads & Fluid", months: "6", km: "8000" },
+      { label: "Tire Swap", months: "12", km: "15000" },
+      { label: "Spark Plug & Filter", months: "6", km: "8000" },
+      { label: "Coolant Flush", months: "12", km: "12000" },
+      { label: "Battery & Electrical", months: "12", km: "" },
+    ];
+    if (tx === "matic") {
+      return [
+        ...base.slice(0, 1),
+        { label: "CVT & V-Belt", months: "6", km: "8000" },
+        { label: "Gear Oil", months: "4", km: "4000" },
+        ...base.slice(1),
+      ];
+    }
+    return [
+      ...base.slice(0, 1),
+      { label: "Chain & Sprocket", months: "6", km: "10000" },
+      { label: "Clutch Plates", months: "12", km: "15000" },
+      ...base.slice(1),
+    ];
+  }, [transmissionType]);
 
   return (
     <div className="mt-4 pt-4 border-t border-border/70 space-y-3">
+      {/* Mobile-parity Summary KPI Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div className="rounded-xl border border-border/70 bg-secondary/25 px-3 py-2">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            Parts Health
+          </div>
+          <div className="mt-0.5 text-xs font-bold text-foreground">
+            <span className="text-emerald-500">{healthyCount} Healthy</span>
+            {dueCount > 0 ? <span className="text-amber-500"> · {dueCount} Due</span> : null}
+          </div>
+        </div>
+        <div className="rounded-xl border border-border/70 bg-secondary/25 px-3 py-2">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            Total Spent
+          </div>
+          <div className="mt-0.5 text-xs font-bold text-foreground">
+            {spendByCurrency.length > 0
+              ? spendByCurrency
+                  .map(([code, amt]) => formatServiceCost(amt, code))
+                  .join(" · ")
+              : "—"}
+          </div>
+        </div>
+        <div className="rounded-xl border border-border/70 bg-secondary/25 px-3 py-2">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            Service Records
+          </div>
+          <div className="mt-0.5 text-xs font-bold text-foreground">
+            {logs.length} {logs.length === 1 ? "log" : "logs"}
+          </div>
+        </div>
+      </div>
+
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex rounded-full border border-border bg-secondary/30 p-0.5">
           <button
@@ -412,6 +484,25 @@ export function GarageMaintenancePanel({
           onSubmit={(e) => void handleSaveLog(e)}
           className="rounded-xl border border-border bg-secondary/20 p-3 space-y-2.5"
         >
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mr-1">
+              Quick-Fill:
+            </span>
+            {servicePresets.map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => {
+                  setServiceType(preset.label);
+                  if (preset.km) setLogIntervalKm(formatThousandsDot(preset.km));
+                  if (preset.months) setLogIntervalMonths(preset.months);
+                }}
+                className="rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-semibold text-foreground transition hover:border-primary/50 hover:text-primary"
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
             <input
               required

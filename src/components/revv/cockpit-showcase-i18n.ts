@@ -170,22 +170,22 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
     },
     heroSlides: [
       {
-        step: "01 / 03 · Ride Together",
+        step: "01 / 03 · TRACK & EXPLORE",
         title: "Every road has a story.",
         subtitle:
-          "Roll out with friends, talk clearly even past loud exhausts, share live routes in a tap, and keep your whole crew together from meetup to coffee stop.",
+          "Start rides, swap routes, and stay connected with crews near you.",
       },
       {
-        step: "02 / 03 · Clear Voice & Map",
-        title: "Stay connected on two wheels.",
+        step: "02 / 03 · RIDE TOGETHER",
+        title: "Ride with your crew.",
         subtitle:
-          "Easy-to-read navigation and crisp group voice made for wind, rain, and helmet headsets — just hop on and go.",
+          "Find local riders, roadside spotters, and community moments near you.",
       },
       {
-        step: "03 / 03 · Garage & Crew",
-        title: "One home for your bikes and crew.",
+        step: "03 / 03 · DIGITAL GARAGE",
+        title: "Make every ride count.",
         subtitle:
-          "Keep track of oil changes, replay your favorite weekend rides in 3D, and meet local motorcycle clubs near you.",
+          "Map out routes, track every ride, and keep your garage dialed in.",
       },
     ],
     heroCtaPrimary: "Open Your Cockpit",
@@ -489,22 +489,22 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
     },
     heroSlides: [
       {
-        step: "01 / 03 · Riding Bareng",
+        step: "01 / 03 · JELAJAH & REKAM",
         title: "Setiap jalan punya cerita.",
         subtitle:
-          "Berangkat bareng teman, ngobrol jelas meski knalpot ngebas, bagi rute sekali tap, dan jaga rombongan tetap rapi sampai tempat ngopi.",
+          "Mulai riding, berbagi rute, dan tetap terhubung dengan komunitas di sekitarmu.",
       },
       {
-        step: "02 / 03 · Peta & Suara Jernih",
-        title: "Tetap terhubung di atas motor.",
+        step: "02 / 03 · RIDING BARENG",
+        title: "Riding bareng squad.",
         subtitle:
-          "Navigasi yang enak dilihat dan obrolan grup yang jernih menembus angin dan suara knalpot — tinggal pakai tanpa ribet.",
+          "Temukan rider lokal, spot nongkrong, dan momen seru komunitas di dekatmu.",
       },
       {
-        step: "03 / 03 · Garasi & Komunitas",
-        title: "Satu rumah untuk motor & circle kamu.",
+        step: "03 / 03 · GARASI DIGITAL",
+        title: "Buat setiap ride berarti.",
         subtitle:
-          "Catat jadwal ganti oli, putar ulang riding favoritmu dalam 3D, dan gabung klub motor di sekitarmu.",
+          "Rencanakan rute, catat setiap perjalanan, dan jaga kondisi motormu tetap prima.",
       },
     ],
     heroCtaPrimary: "Buka Cockpit",
@@ -807,22 +807,22 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
     },
     heroSlides: [
       {
-        step: "01 / 03 · みんなで走る",
+        step: "01 / 03 · 記録して探す",
         title: "すべての道に、物語がある。",
         subtitle:
-          "仲間と走り出し、マフラー音を越えてクリアに会話。ワンタップでルートを共有し、集合からカフェ休憩までずっと一緒に。",
+          "ライドを始め、ルートを共有し、近くの仲間とつながり続けましょう。",
       },
       {
-        step: "02 / 03 · 見やすい地図と通話",
-        title: "走りに集中できるつながり。",
+        step: "02 / 03 · 仲間と走る",
+        title: "クルーと一緒に走ろう。",
         subtitle:
-          "風切り音や排気音に負けないグループ通話と、走行中でも見やすいナビ。難しい設定はいりません。",
+          "地元のライダーやスポット、コミュニティの瞬間をすぐに見つけられます。",
       },
       {
-        step: "03 / 03 · ガレージと仲間",
-        title: "愛車と仲間がひとつに。",
+        step: "03 / 03 · デジタルガレージ",
+        title: "すべてのライドを大切に。",
         subtitle:
-          "オイル交換の記録や週末ツーリングの3Dリプレイ、地元のバイククラブ探しまでこれひとつで。",
+          "ルート計画、走行記録、愛車のコンディション管理までこれひとつで。",
       },
     ],
     heroCtaPrimary: "コックピットを開く",
@@ -1115,22 +1115,22 @@ export const LANDING_COPY: Record<WebLocale, LandingCopy> = {
     },
     heroSlides: [
       {
-        step: "01 / 03 · Zusammen fahren",
+        step: "01 / 03 · TRACKEN & ENTDECKEN",
         title: "Jede Straße hat ihre Geschichte.",
         subtitle:
-          "Roll mit Freunden los, sprich klar trotz lautem Auspuff, teile Routen mit einem Tipp und haltet die ganze Gruppe bis zum Kaffeestopp zusammen.",
+          "Starte Touren, teile Routen und bleib mit Crews in deiner Nähe verbunden.",
       },
       {
-        step: "02 / 03 · Klare Karte & Sprache",
-        title: "Immer verbunden auf zwei Rädern.",
+        step: "02 / 03 · ZUSAMMEN FAHREN",
+        title: "Unterwegs mit deiner Crew.",
         subtitle:
-          "Leicht lesbare Navigation und klarer Gruppenfunk für Wind, Regen und Helm-Headsets — einfach aufsteigen und losfahren.",
+          "Finde lokale Fahrer, gute Treffpunkte und Community-Momente ganz in deiner Nähe.",
       },
       {
-        step: "03 / 03 · Garage & Crew",
-        title: "Ein Zuhause für deine Bikes und Crew.",
+        step: "03 / 03 · DIGITALE GARAGE",
+        title: "Jede Fahrt zählt.",
         subtitle:
-          "Behalte Ölwechsel im Blick, erlebe Wochenendtouren als 3D-Replay und finde Motorradclubs in deiner Nähe.",
+          "Plane Routen, zeichne jede Tour auf und halte deine Garage immer startklar.",
       },
     ],
     heroCtaPrimary: "Cockpit öffnen",

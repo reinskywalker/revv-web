@@ -78,6 +78,70 @@ export function resolveMediaUrl(path?: string | null): string | null {
   return `${origin}${normalized}`;
 }
 
+let cachedWebDeviceHeaders: Record<string, string> | null = null;
+
+export function getWebDeviceHeaders(): Record<string, string> {
+  if (typeof window === "undefined" || typeof navigator === "undefined") {
+    return { "X-Device-Platform": "web" };
+  }
+  if (cachedWebDeviceHeaders) {
+    return cachedWebDeviceHeaders;
+  }
+  const ua = navigator.userAgent || "";
+  const touchPoints = typeof navigator.maxTouchPoints === "number" ? navigator.maxTouchPoints : 0;
+
+  let osLabel = "Web";
+  let deviceBrand = "Web Browser";
+  let deviceModel = "Browser";
+
+  if (/iPhone/i.test(ua)) {
+    const m = ua.match(/OS (\d+[_\d]*)/i);
+    osLabel = m?.[1] ? `iOS ${m[1].replace(/_/g, ".")}` : "iOS";
+    deviceBrand = "Apple";
+    deviceModel = "iPhone (Web)";
+  } else if (/iPad/i.test(ua) || (/Macintosh/i.test(ua) && touchPoints > 1)) {
+    const m = ua.match(/OS (\d+[_\d]*)/i);
+    osLabel = m?.[1] ? `iPadOS ${m[1].replace(/_/g, ".")}` : "iPadOS";
+    deviceBrand = "Apple";
+    deviceModel = "iPad (Web)";
+  } else if (/Android/i.test(ua)) {
+    const m = ua.match(/Android\s([\d.]+)/i);
+    osLabel = m?.[1] ? `Android ${m[1]}` : "Android";
+    const modelMatch = ua.match(/Android[^;]+;\s*([^)]+)\)/i);
+    const cleanedModel = modelMatch?.[1]?.replace(/Build\/.*/i, "").trim();
+    deviceBrand = "Android Web";
+    deviceModel = cleanedModel ? cleanedModel.slice(0, 64) : "Android Device";
+  } else if (/Mac OS X/i.test(ua)) {
+    const m = ua.match(/Mac OS X\s([\d_]+)/i);
+    osLabel = m?.[1] ? `macOS ${m[1].replace(/_/g, ".")}` : "macOS";
+    deviceBrand = "Apple";
+    deviceModel = "Mac (Web)";
+  } else if (/Windows NT/i.test(ua)) {
+    osLabel = "Windows";
+    deviceBrand = "PC";
+    deviceModel = "Windows (Web)";
+  } else if (/Linux/i.test(ua)) {
+    osLabel = "Linux";
+    deviceBrand = "PC";
+    deviceModel = "Linux (Web)";
+  }
+
+  let browser = "Browser";
+  if (/Edg\//i.test(ua)) browser = "Edge";
+  else if (/Chrome\//i.test(ua) && !/Chromium/i.test(ua)) browser = "Chrome";
+  else if (/Safari\//i.test(ua) && !/Chrome/i.test(ua)) browser = "Safari";
+  else if (/Firefox\//i.test(ua)) browser = "Firefox";
+
+  cachedWebDeviceHeaders = {
+    "X-Device-Platform": "web",
+    "X-Device-Brand": deviceBrand,
+    "X-Device-Model": `${deviceModel} · ${browser}`.slice(0, 96),
+    "X-Device-OS": osLabel.slice(0, 96),
+    "X-App-Version": "web-1.0",
+  };
+  return cachedWebDeviceHeaders;
+}
+
 /**
  * Custom error for login & API operations
  */
@@ -231,6 +295,7 @@ export async function signInWithOtp(
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
+        ...getWebDeviceHeaders(),
       },
       credentials: "include",
       body: JSON.stringify(payload),
@@ -403,6 +468,7 @@ async function performRefreshSession(allowCookieFallback = false): Promise<strin
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
+        ...getWebDeviceHeaders(),
       },
       credentials: "include",
       body: JSON.stringify(refreshToken ? { refresh_token: refreshToken } : {}),

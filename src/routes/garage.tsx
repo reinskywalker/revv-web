@@ -517,8 +517,11 @@ function GaragePage() {
                   <option value="naked" className="bg-background">
                     Naked
                   </option>
+                  <option value="adventure" className="bg-background">
+                    Adventure
+                  </option>
                   <option value="touring" className="bg-background">
-                    Touring / Adventure
+                    Touring
                   </option>
                   <option value="cruiser" className="bg-background">
                     Cruiser
@@ -532,7 +535,7 @@ function GaragePage() {
 
             <div>
               <label className="text-xs uppercase text-muted-foreground block mb-1">
-                Plate Number (Optional)
+                Plate Number (Private — Only visible to you)
               </label>
               <input
                 type="text"
@@ -673,7 +676,41 @@ function GaragePage() {
                               {bike.transmission}
                             </strong>
                           </span>
+                          {bike.manufacture_year && (
+                            <>
+                              <span>·</span>
+                              <span>
+                                Year:{" "}
+                                <strong className="text-foreground">{bike.manufacture_year}</strong>
+                              </span>
+                            </>
+                          )}
                         </div>
+
+                        {(bike.engine_spec ||
+                          bike.front_tire ||
+                          bike.rear_tire ||
+                          bike.tire_pressure_front ||
+                          bike.tire_pressure_rear) && (
+                          <div className="flex flex-wrap gap-1.5 pt-1 text-[11px] text-muted-foreground">
+                            {bike.engine_spec && (
+                              <span className="rounded-full border border-border/60 bg-secondary/40 px-2 py-0.5">
+                                {bike.engine_spec}
+                              </span>
+                            )}
+                            {(bike.front_tire || bike.rear_tire) && (
+                              <span className="rounded-full border border-border/60 bg-secondary/40 px-2 py-0.5">
+                                Tires: {bike.front_tire || "—"} / {bike.rear_tire || "—"}
+                              </span>
+                            )}
+                            {(bike.tire_pressure_front || bike.tire_pressure_rear) && (
+                              <span className="rounded-full border border-border/60 bg-secondary/40 px-2 py-0.5">
+                                PSI: {bike.tire_pressure_front || "—"} /{" "}
+                                {bike.tire_pressure_rear || "—"}
+                              </span>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
 

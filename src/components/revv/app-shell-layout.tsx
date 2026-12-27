@@ -206,10 +206,13 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
     feed: true,
     community: true,
     garage: true,
+    account: false,
     partner: true,
-    editorial: true,
-    platform: false,
-    "admin-master": false,
+    "cms-insights": true,
+    "cms-content": true,
+    "cms-people": false,
+    "cms-trust": false,
+    "cms-master": false,
   });
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const location = useLocation();
@@ -628,9 +631,9 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
 
   const mobileBottomItems = [
     { id: "feed", label: "Feed", to: "/", icon: Home, exact: true },
-    { id: "clubs", label: "Clubs", to: "/clubs", icon: Users },
+    { id: "clubs", label: "Community", to: "/clubs", icon: Users },
     { id: "garage", label: "Garage", to: "/garage", icon: Wrench },
-    { id: "messages", label: "Chat", to: "/messages", icon: MessageSquare },
+    { id: "messages", label: "Social", to: "/messages", icon: MessageSquare },
     { id: "profile", label: "Profile", to: myProfilePath, icon: User },
   ];
 

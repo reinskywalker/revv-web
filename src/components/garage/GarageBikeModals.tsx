@@ -66,6 +66,20 @@ export function UpdateOdometerModal({ bike, onClose, onUpdated, onError }: Odome
             onChange={(e) => setMileage(e.target.value)}
             className="w-full min-h-[44px] rounded-xl border border-border bg-secondary/40 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary"
           />
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {[100, 500, 1000].map((delta) => (
+              <button
+                key={delta}
+                type="button"
+                onClick={() =>
+                  setMileage((prev) => String(Math.max(0, (Number(prev) || 0) + delta)))
+                }
+                className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold text-primary transition hover:bg-primary/20"
+              >
+                +{delta.toLocaleString()} km
+              </button>
+            ))}
+          </div>
         </div>
         <div className="flex justify-end gap-2">
           <button
@@ -186,7 +200,7 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
           </div>
           <div>
             <label className="text-[11px] uppercase text-muted-foreground block mb-1">
-              Plate Number
+              Plate Number (Private)
             </label>
             <input
               value={plateNumber}

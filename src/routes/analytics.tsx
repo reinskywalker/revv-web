@@ -298,7 +298,7 @@ function AdminAnalyticsPage() {
           {/* Charts Row 2: 24-Hour Riding Clock + Top Garage Brands */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <ChartCard
-              title="Hourly Riding Distribution (00:00 – 23:00 UTC)"
+              title="Hourly Riding Distribution (00:00 – 23:00 WIB / GMT+7)"
               description="Peak departure hours across all recorded rides"
               className="lg:col-span-2"
             >
@@ -366,6 +366,78 @@ function AdminAnalyticsPage() {
               </div>
             </div>
           </div>
+
+          {/* Platform & Device Distribution */}
+          {(data.platform_breakdown?.length || data.device_breakdown?.length) ? (
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
+                <div>
+                  <h2 className="font-display text-sm font-black uppercase tracking-wider">
+                    Platform Mix
+                  </h2>
+                  <p className="text-xs text-muted-foreground">
+                    Android, iOS &amp; Web active rider distribution
+                  </p>
+                </div>
+                <div className="space-y-3">
+                  {(() => {
+                    const items = data.platform_breakdown ?? [];
+                    const total = Math.max(
+                      1,
+                      items.reduce((sum, x) => sum + x.user_count, 0),
+                    );
+                    return items.map((p) => {
+                      const pct = Math.round((p.user_count / total) * 100);
+                      return (
+                        <div key={p.platform} className="space-y-1 text-xs">
+                          <div className="flex items-center justify-between font-bold">
+                            <span className="uppercase">{p.platform}</span>
+                            <span className="text-muted-foreground">
+                              {p.user_count} ({pct}%) · {p.login_count} logins
+                            </span>
+                          </div>
+                          <div className="h-2.5 w-full rounded-full bg-secondary overflow-hidden">
+                            <div
+                              style={{ width: `${Math.max(4, pct)}%` }}
+                              className="h-full rounded-full bg-primary"
+                            />
+                          </div>
+                        </div>
+                      );
+                    });
+                  })()}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-border bg-card p-5 space-y-4 lg:col-span-2">
+                <div>
+                  <h2 className="font-display text-sm font-black uppercase tracking-wider">
+                    Average Rider Devices &amp; OS
+                  </h2>
+                  <p className="text-xs text-muted-foreground">
+                    Top hardware models &amp; OS versions recorded on login &amp; telemetry sync
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {(data.device_breakdown ?? []).map((d) => (
+                    <div
+                      key={`${d.platform}-${d.device_brand}-${d.device_model}-${d.device_os}`}
+                      className="flex items-center justify-between rounded-xl border border-border/60 bg-secondary/30 px-3.5 py-2.5 text-xs"
+                    >
+                      <div className="min-w-0 pr-3">
+                        <div className="font-bold text-foreground truncate">{d.device_model}</div>
+                        <div className="text-[11px] text-muted-foreground truncate">
+                          <span className="uppercase">{d.platform}</span> · {d.device_brand} ·{" "}
+                          {d.device_os}
+                        </div>
+                      </div>
+                      <span className="shrink-0 font-black text-primary">{d.user_count} users</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : null}
 
           {/* User Activity & Login Telemetry Table */}
           <div className="rounded-2xl border border-border bg-card overflow-hidden">
@@ -450,14 +522,26 @@ function AdminAnalyticsPage() {
                         <span className="text-muted-foreground"> / {u.session_count}</span>
                       </td>
                       <td className="py-3 px-4 text-[11px] text-muted-foreground">
-                        {u.last_platform || u.last_device_model ? (
-                          <span className="inline-flex items-center gap-1">
-                            <Smartphone className="size-3 text-primary" />
-                            <span>
-                              {u.last_device_model || u.last_platform}{" "}
-                              {u.last_app_version ? `v${u.last_app_version}` : ""}
+                        {u.last_platform || u.last_device_model || u.last_device_brand ? (
+                          <div className="space-y-0.5">
+                            <span className="inline-flex items-center gap-1 font-semibold text-foreground">
+                              <Smartphone className="size-3 text-primary" />
+                              <span>
+                                {u.last_device_model || u.last_platform}{" "}
+                                {u.last_app_version ? `v${u.last_app_version}` : ""}
+                              </span>
                             </span>
-                          </span>
+                            <div className="text-[10px] text-muted-foreground">
+                              {[
+                                u.last_platform?.toUpperCase(),
+                                u.last_device_brand,
+                                u.last_device_os,
+                                u.last_auth_method ? `via ${u.last_auth_method}` : null,
+                              ]
+                                .filter(Boolean)
+                                .join(" · ")}
+                            </div>
+                          </div>
                         ) : (
                           "—"
                         )}
@@ -475,6 +559,69 @@ function AdminAnalyticsPage() {
               </table>
             </div>
           </div>
+
+          {/* Recent Login Device Audit Log */}
+          {data.recent_login_logs && data.recent_login_logs.length > 0 && (
+            <div className="rounded-2xl border border-border bg-card overflow-hidden">
+              <div className="p-5 border-b border-border">
+                <h2 className="font-display text-base font-black uppercase tracking-wider">
+                  Recent Login Audit Log ({data.recent_login_logs.length})
+                </h2>
+                <p className="text-xs text-muted-foreground">
+                  Every real sign-in across Android, iOS &amp; Web with device hardware &amp; OS
+                  metadata
+                </p>
+              </div>
+              <div className="max-h-[420px] overflow-auto overscroll-contain">
+                <table className="w-full text-left border-collapse">
+                  <thead className="sticky top-0 z-10 bg-card/95 backdrop-blur">
+                    <tr className="border-b border-border text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      <th className="py-3 px-4">Time</th>
+                      <th className="py-3 px-4">Rider</th>
+                      <th className="py-3 px-4">Platform</th>
+                      <th className="py-3 px-4">Device / Model</th>
+                      <th className="py-3 px-4">OS / Build</th>
+                      <th className="py-3 px-4">Method</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border/60 text-xs">
+                    {data.recent_login_logs.map((log) => (
+                      <tr key={log.id} className="hover:bg-secondary/25">
+                        <td className="py-2.5 px-4 whitespace-nowrap text-muted-foreground">
+                          {formatShortDate(log.created_at)}
+                        </td>
+                        <td className="py-2.5 px-4">
+                          <div className="font-bold text-foreground">{log.display_name}</div>
+                          <div className="text-[11px] text-muted-foreground">@{log.username}</div>
+                        </td>
+                        <td className="py-2.5 px-4 uppercase font-semibold text-foreground">
+                          {log.platform}
+                        </td>
+                        <td className="py-2.5 px-4">
+                          <div className="text-foreground">
+                            {log.device_model || log.device_brand || "—"}
+                          </div>
+                          {log.device_brand && (
+                            <div className="text-[10px] text-muted-foreground">
+                              {log.device_brand}
+                              {log.device_series ? ` · ${log.device_series}` : ""}
+                            </div>
+                          )}
+                        </td>
+                        <td className="py-2.5 px-4 text-muted-foreground">
+                          {log.device_os || "—"}
+                          {log.app_version ? ` · v${log.app_version}` : ""}
+                        </td>
+                        <td className="py-2.5 px-4 font-mono text-[11px] text-muted-foreground">
+                          {log.auth_method}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
         </>
       )}
     </div>

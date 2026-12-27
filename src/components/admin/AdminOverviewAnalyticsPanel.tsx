@@ -332,6 +332,80 @@ export function AdminOverviewAnalyticsPanel({
             </div>
           </div>
 
+          {/* Platform & Device Distribution */}
+          {(analytics.platform_breakdown?.length || analytics.device_breakdown?.length) ? (
+            <div className="grid gap-6 lg:grid-cols-3">
+              <div className="hud-card p-5 space-y-3">
+                <div>
+                  <h3 className="font-display text-sm font-bold uppercase tracking-wider">
+                    Platform Mix
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Active riders by OS (Android, iOS &amp; Web ready)
+                  </p>
+                </div>
+                <div className="space-y-2.5">
+                  {(() => {
+                    const items = analytics.platform_breakdown ?? [];
+                    const total = Math.max(
+                      1,
+                      items.reduce((sum, x) => sum + x.user_count, 0),
+                    );
+                    return items.map((p) => {
+                      const pct = Math.round((p.user_count / total) * 100);
+                      return (
+                        <div key={p.platform} className="space-y-1 text-xs">
+                          <div className="flex items-center justify-between font-semibold">
+                            <span className="uppercase">{p.platform}</span>
+                            <span className="text-muted-foreground">
+                              {p.user_count} riders ({pct}%) · {p.login_count} logins
+                            </span>
+                          </div>
+                          <div className="h-2 rounded-full bg-secondary/60 overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-primary"
+                              style={{ width: `${Math.max(4, pct)}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    });
+                  })()}
+                </div>
+              </div>
+
+              <div className="hud-card p-5 space-y-3 lg:col-span-2">
+                <div>
+                  <h3 className="font-display text-sm font-bold uppercase tracking-wider">
+                    Top Rider Devices
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Average device models &amp; OS versions for optimization &amp; QA targeting
+                  </p>
+                </div>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {(analytics.device_breakdown ?? []).slice(0, 8).map((d) => (
+                    <div
+                      key={`${d.platform}-${d.device_brand}-${d.device_model}-${d.device_os}`}
+                      className="flex items-center justify-between rounded-xl border border-border/60 bg-secondary/30 px-3 py-2 text-xs"
+                    >
+                      <div className="min-w-0 pr-2">
+                        <div className="font-bold text-foreground truncate">
+                          {d.device_model}
+                        </div>
+                        <div className="text-[11px] text-muted-foreground truncate">
+                          <span className="uppercase">{d.platform}</span> · {d.device_brand} ·{" "}
+                          {d.device_os}
+                        </div>
+                      </div>
+                      <span className="shrink-0 font-black text-primary">{d.user_count}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : null}
+
           {/* User Login & Activity Telemetry (Collapsed by default to keep dashboard clean) */}
           <div className="hud-card p-5 space-y-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -428,9 +502,22 @@ export function AdminOverviewAnalyticsPanel({
                             {u.session_count}
                           </td>
                           <td className="py-2.5 px-3 text-sm">
-                            <span className="uppercase">{u.last_platform || "—"}</span>
-                            {u.last_app_version ? ` v${u.last_app_version}` : ""}
-                            {u.last_device_model ? ` · ${u.last_device_model}` : ""}
+                            <div className="font-medium text-foreground">
+                              <span className="uppercase">{u.last_platform || "—"}</span>
+                              {u.last_app_version ? ` v${u.last_app_version}` : ""}
+                              {u.last_device_model ? ` · ${u.last_device_model}` : ""}
+                            </div>
+                            {(u.last_device_brand || u.last_device_os || u.last_auth_method) && (
+                              <div className="text-[11px] text-muted-foreground">
+                                {[
+                                  u.last_device_brand,
+                                  u.last_device_os,
+                                  u.last_auth_method ? `via ${u.last_auth_method}` : null,
+                                ]
+                                  .filter(Boolean)
+                                  .join(" · ")}
+                              </div>
+                            )}
                           </td>
                           <td className="py-2.5 pl-3 text-right">
                             {u.total_trips} · {u.total_distance_km.toFixed(1)} km

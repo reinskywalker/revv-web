@@ -24,6 +24,7 @@ import {
   Settings,
   ShieldCheck,
   Sliders,
+  Smartphone,
   Sparkles,
   Trophy,
   User,
@@ -92,7 +93,7 @@ export function buildEnterpriseNavGroups({
     },
     {
       id: "community",
-      label: "Community & Rides",
+      label: "Community & Social",
       items: [
         {
           id: "clubs",
@@ -103,7 +104,7 @@ export function buildEnterpriseNavGroups({
         },
         {
           id: "rides",
-          label: "Routes & Radar",
+          label: "Events & Rides",
           to: "/rides",
           icon: Compass,
           keywords: ["events", "trips", "support", "help"],
@@ -113,55 +114,61 @@ export function buildEnterpriseNavGroups({
           label: "Trip Planner",
           to: "/trip-planner",
           icon: MapPin,
-          keywords: ["route", "itinerary", "checkpoints"],
+          keywords: ["route", "itinerary", "checkpoints", "navigate"],
         },
         {
           id: "messages",
-          label: "Messages",
+          label: "Social & Chats",
           to: "/messages",
           icon: MessageSquare,
-          keywords: ["chat", "dm", "inbox"],
+          keywords: ["chat", "dm", "inbox", "connections", "discover"],
         },
       ],
     },
     {
       id: "garage",
-      label: "Garage & Account",
+      label: "Digital Garage & Profile",
       items: [
         {
           id: "garage",
           label: "Digital Garage",
           to: "/garage",
           icon: Wrench,
-          keywords: ["bikes", "motorcycles", "maintenance", "service"],
+          keywords: ["bikes", "motorcycles", "maintenance", "service", "odometer"],
         },
         {
           id: "profile",
           label: "My Profile",
           to: myProfilePath,
           icon: User,
-          keywords: ["account", "stats", "achievements"],
+          keywords: ["account", "stats", "achievements", "backpack"],
         },
         {
           id: "plans",
-          label: "Plans & Perks",
+          label: "REVV.SHOP & Plans",
           to: "/plans",
           icon: Crown,
-          keywords: ["subscription", "tiers", "billing"],
+          keywords: ["subscription", "tiers", "billing", "cosmetics", "perks"],
         },
+      ],
+    },
+    {
+      id: "account",
+      label: "Trust & Settings",
+      items: [
         {
           id: "security",
           label: "Security",
           to: "/security",
           icon: ShieldCheck,
-          keywords: ["safety", "encryption", "privacy"],
+          keywords: ["safety", "encryption", "iso27001"],
         },
         {
           id: "privacy",
           label: "Privacy & Legal",
           to: "/privacy",
           icon: Lock,
-          keywords: ["terms", "gdpr", "compliance"],
+          keywords: ["terms", "gdpr", "compliance", "policy"],
         },
       ],
     },
@@ -192,33 +199,78 @@ export function buildEnterpriseNavGroups({
 
   if (canModerate) {
     groups.push({
-      id: "editorial",
-      label: "Editorial & Moderation",
+      id: "cms-insights",
+      label: "CMS · Insights & Ops",
       items: [
         {
           id: "admin-overview",
-          label: "Console Overview",
+          label: "Overview Dashboard",
           to: "/admin",
           search: { tab: "overview" },
           icon: LayoutDashboard,
           keywords: ["dashboard", "kpi", "metrics"],
         },
+        ...(isAdmin
+          ? [
+              {
+                id: "admin-analytics",
+                label: "Telemetry & Devices",
+                to: "/analytics",
+                icon: BarChart3,
+                keywords: ["dau", "wau", "mau", "cohorts", "devices", "ios", "android", "login"],
+              },
+              {
+                id: "admin-trips",
+                label: "Trip Records",
+                to: "/trip-records",
+                icon: MapPin,
+                keywords: ["rides", "logs", "telemetry"],
+              },
+              {
+                id: "admin-health",
+                label: "System Health",
+                to: "/admin",
+                search: { tab: "maintenance" },
+                icon: Activity,
+                keywords: ["maintenance", "status", "downtime"],
+              },
+            ]
+          : []),
+      ],
+    });
+
+    groups.push({
+      id: "cms-content",
+      label: "CMS · Content & Editorial",
+      items: [
         {
           id: "admin-news",
           label: "News CMS",
           to: "/admin",
           search: { tab: "news" },
           icon: Newspaper,
-          keywords: ["publish", "editorial"],
+          keywords: ["publish", "editorial", "articles"],
         },
-        {
-          id: "admin-partners",
-          label: "Partner Moderation",
-          to: "/admin",
-          search: { tab: "partners" },
-          icon: Handshake,
-          keywords: ["approve", "boost", "programs"],
-        },
+        ...(isAdmin
+          ? [
+              {
+                id: "admin-events",
+                label: "Global Events",
+                to: "/admin",
+                search: { tab: "events" },
+                icon: Calendar,
+                keywords: ["rally", "beta", "season"],
+              },
+              {
+                id: "admin-banners",
+                label: "Top Banners",
+                to: "/admin",
+                search: { tab: "banners" },
+                icon: ImageIcon,
+                keywords: ["hero", "promo", "wysiwyg"],
+              },
+            ]
+          : []),
         {
           id: "mod-event-queue",
           label: "Event Review Queue",
@@ -227,14 +279,26 @@ export function buildEnterpriseNavGroups({
           icon: Compass,
           keywords: ["submitted events", "approve"],
         },
+        ...(isAdmin
+          ? [
+              {
+                id: "admin-broadcast",
+                label: "Push Broadcast",
+                to: "/admin",
+                search: { tab: "broadcast" },
+                icon: Megaphone,
+                keywords: ["notification", "push", "fcm"],
+              },
+            ]
+          : []),
       ],
     });
   }
 
   if (isAdmin) {
     groups.push({
-      id: "platform",
-      label: "Platform Administration",
+      id: "cms-people",
+      label: "CMS · Users & Monetization",
       items: [
         {
           id: "admin-users",
@@ -242,7 +306,7 @@ export function buildEnterpriseNavGroups({
           to: "/admin",
           search: { tab: "users" },
           icon: Users,
-          keywords: ["roles", "permissions", "accounts"],
+          keywords: ["roles", "permissions", "accounts", "devices"],
         },
         {
           id: "admin-subscriptions",
@@ -258,123 +322,117 @@ export function buildEnterpriseNavGroups({
           to: "/admin",
           search: { tab: "cosmetics" },
           icon: Sparkles,
-          keywords: ["frames", "badges", "shop"],
+          keywords: ["frames", "badges", "shop", "speedometer"],
         },
+      ],
+    });
+  }
+
+  if (canModerate) {
+    groups.push({
+      id: "cms-trust",
+      label: "CMS · Trust & Support",
+      items: [
         {
-          id: "admin-events",
-          label: "Global Events",
+          id: "admin-partners",
+          label: "Partner Moderation",
           to: "/admin",
-          search: { tab: "events" },
-          icon: Calendar,
+          search: { tab: "partners" },
+          icon: Handshake,
+          keywords: ["approve", "boost", "programs"],
         },
+        ...(isAdmin
+          ? [
+              {
+                id: "admin-reports",
+                label: "Reports & Safety",
+                to: "/admin",
+                search: { tab: "reports" },
+                icon: Flag,
+                keywords: ["abuse", "moderation", "flagged"],
+              },
+              {
+                id: "admin-support",
+                label: "Support Inbox",
+                to: "/admin",
+                search: { tab: "support" },
+                icon: LifeBuoy,
+                keywords: ["tickets", "helpdesk"],
+              },
+              {
+                id: "admin-legal",
+                label: "Privacy & Legal CMS",
+                to: "/admin",
+                search: { tab: "legal" },
+                icon: Scale,
+                keywords: ["policy", "terms", "compliance"],
+              },
+            ]
+          : []),
+      ],
+    });
+  }
+
+  if (isAdmin) {
+    groups.push({
+      id: "cms-master",
+      label: "CMS · Master Data & Config",
+      items: [
         {
-          id: "admin-banners",
-          label: "Top Banners",
+          id: "master-brands",
+          label: "Brands & Models",
           to: "/admin",
-          search: { tab: "banners" },
-          icon: ImageIcon,
-          keywords: ["hero", "promo", "wysiwyg"],
+          search: { tab: "master", sub: "brands" },
+          icon: Wrench,
+          keywords: ["motorcycles", "catalog", "garage"],
         },
         {
-          id: "admin-broadcast",
-          label: "Push Broadcast",
+          id: "master-components",
+          label: "Maintenance Components",
           to: "/admin",
-          search: { tab: "broadcast" },
-          icon: Megaphone,
+          search: { tab: "master", sub: "components" },
+          icon: Sliders,
+          keywords: ["wear", "intervals", "parts"],
         },
         {
-          id: "admin-trips",
-          label: "Trip Records",
-          to: "/trip-records",
-          icon: MapPin,
-          keywords: ["rides", "logs", "telemetry"],
-        },
-        {
-          id: "admin-analytics",
-          label: "Telemetry Analytics",
-          to: "/analytics",
-          icon: BarChart3,
-          keywords: ["dau", "wau", "mau", "cohorts"],
-        },
-        {
-          id: "admin-reports",
-          label: "Reports & Safety",
+          id: "master-menus",
+          label: "App Menus (Mobile)",
           to: "/admin",
-          search: { tab: "reports" },
-          icon: Flag,
-          keywords: ["abuse", "moderation", "flagged"],
+          search: { tab: "master", sub: "menus" },
+          icon: Smartphone,
+          keywords: ["quick actions", "shortcuts", "mobile"],
         },
         {
-          id: "admin-support",
-          label: "Support Inbox",
+          id: "master-notifications",
+          label: "Notification Templates",
           to: "/admin",
-          search: { tab: "support" },
-          icon: LifeBuoy,
+          search: { tab: "master", sub: "notifications" },
+          icon: Bell,
+          keywords: ["templates", "push"],
         },
         {
-          id: "admin-legal",
-          label: "Privacy & Legal CMS",
+          id: "master-emails",
+          label: "Email Templates",
           to: "/admin",
-          search: { tab: "legal" },
-          icon: Scale,
+          search: { tab: "master", sub: "emails" },
+          icon: Mail,
+          keywords: ["templates", "otp", "html"],
         },
         {
-          id: "admin-health",
-          label: "System Health",
+          id: "master-settings",
+          label: "General Settings",
           to: "/admin",
-          search: { tab: "maintenance" },
-          icon: Activity,
+          search: { tab: "master", sub: "settings" },
+          icon: Settings,
+          keywords: ["config", "quotas", "system"],
         },
         {
-          id: "admin-master",
-          label: "Master Data",
+          id: "admin-master-hub",
+          label: "All Master Data",
           to: "/admin",
           search: { tab: "master", sub: "brands" },
           icon: Database,
-          children: [
-            {
-              id: "master-brands",
-              label: "Brands & Models",
-              to: "/admin",
-              search: { tab: "master", sub: "brands" },
-              icon: Wrench,
-            },
-            {
-              id: "master-components",
-              label: "Components",
-              to: "/admin",
-              search: { tab: "master", sub: "components" },
-              icon: Sliders,
-            },
-            {
-              id: "master-notifications",
-              label: "Notification Templates",
-              to: "/admin",
-              search: { tab: "master", sub: "notifications" },
-              icon: Bell,
-            },
-            {
-              id: "master-emails",
-              label: "Email Templates",
-              to: "/admin",
-              search: { tab: "master", sub: "emails" },
-              icon: Mail,
-            },
-            {
-              id: "master-settings",
-              label: "General Settings",
-              to: "/admin",
-              search: { tab: "master", sub: "settings" },
-              icon: Settings,
-            },
-            {
-              id: "master-menus",
-              label: "App Menus",
-              to: "/admin",
-              search: { tab: "master", sub: "menus" },
-              icon: Settings,
-            },
-          ],
+          keywords: ["database", "master"],
         },
       ],
     });

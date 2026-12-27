@@ -1146,6 +1146,35 @@ export interface HourlyActivityItem {
   trips_count: number;
 }
 
+export interface PlatformBreakdownItem {
+  platform: string;
+  user_count: number;
+  login_count: number;
+}
+
+export interface DeviceBreakdownItem {
+  platform: string;
+  device_brand: string;
+  device_model: string;
+  device_os: string;
+  user_count: number;
+}
+
+export interface RecentLoginLogItem {
+  id: string;
+  user_id: string;
+  username: string;
+  display_name: string;
+  auth_method: string;
+  platform: string;
+  device_brand?: string | null;
+  device_model?: string | null;
+  device_series?: string | null;
+  device_os?: string | null;
+  app_version?: string | null;
+  created_at: string;
+}
+
 export interface UserTelemetryMetricItem {
   id: string;
   username: string;
@@ -1160,6 +1189,10 @@ export interface UserTelemetryMetricItem {
   last_platform?: string | null;
   last_app_version?: string | null;
   last_device_model?: string | null;
+  last_device_brand?: string | null;
+  last_device_series?: string | null;
+  last_device_os?: string | null;
+  last_auth_method?: string | null;
   total_trips: number;
   total_distance_km: number;
   max_speed_kmh: number;
@@ -1189,6 +1222,9 @@ export interface AdminAnalyticsResponse {
   distance_buckets: AnalyticsBucketItem[];
   hourly_distribution: HourlyActivityItem[];
   top_brands: Array<{ brand: string; count: number }>;
+  platform_breakdown?: PlatformBreakdownItem[];
+  device_breakdown?: DeviceBreakdownItem[];
+  recent_login_logs?: RecentLoginLogItem[];
   user_metrics: UserTelemetryMetricItem[];
 }
 
