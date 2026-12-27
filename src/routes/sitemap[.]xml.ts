@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SEED_NEWS_ARTICLES, fetchNewsArticles } from "@/lib/api";
+import { fetchNewsArticles, getPublicSiteUrl } from "@/lib/api";
 import { buildNewsArticlePath } from "@/lib/news-seo";
 
 function escapeXml(value: string): string {
@@ -15,8 +15,8 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
+        const siteUrl = getPublicSiteUrl();
         const { articles } = await fetchNewsArticles({ page: 1, limit: 100 });
-        const sourceArticles = articles.length > 0 ? articles : SEED_NEWS_ARTICLES;
 
         type SitemapEntry = {
           loc: string;
@@ -26,16 +26,16 @@ export const Route = createFileRoute("/sitemap.xml")({
         };
 
         const staticUrls: SitemapEntry[] = [
-          { loc: "https://revv.one/", changefreq: "daily", priority: "1.0" },
-          { loc: "https://revv.one/news", changefreq: "daily", priority: "0.9" },
-          { loc: "https://revv.one/leaderboard", changefreq: "daily", priority: "0.8" },
-          { loc: "https://revv.one/clubs", changefreq: "daily", priority: "0.8" },
-          { loc: "https://revv.one/security", changefreq: "weekly", priority: "0.8" },
-          { loc: "https://revv.one/privacy", changefreq: "monthly", priority: "0.6" },
+          { loc: `${siteUrl}/`, changefreq: "daily", priority: "1.0" },
+          { loc: `${siteUrl}/news`, changefreq: "daily", priority: "0.9" },
+          { loc: `${siteUrl}/leaderboard`, changefreq: "daily", priority: "0.8" },
+          { loc: `${siteUrl}/clubs`, changefreq: "daily", priority: "0.8" },
+          { loc: `${siteUrl}/security`, changefreq: "weekly", priority: "0.8" },
+          { loc: `${siteUrl}/privacy`, changefreq: "monthly", priority: "0.6" },
         ];
 
-        const newsUrls: SitemapEntry[] = sourceArticles.map((art) => ({
-          loc: `https://revv.one${buildNewsArticlePath(art)}`,
+        const newsUrls: SitemapEntry[] = articles.map((art) => ({
+          loc: `${siteUrl}${buildNewsArticlePath(art)}`,
           lastmod: art.published_at ? art.published_at.slice(0, 10) : undefined,
           changefreq: "weekly",
           priority: "0.8",

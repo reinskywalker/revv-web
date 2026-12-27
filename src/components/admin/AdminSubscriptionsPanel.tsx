@@ -22,56 +22,7 @@ import {
   type SubscriptionTierCatalogItem,
 } from "@/lib/api";
 
-const FALLBACK_TIERS: SubscriptionTierCatalogItem[] = [
-  {
-    tier_code: "rookie",
-    name: "REVV Rookie",
-    is_paid: false,
-    idr_weekly: 0,
-    idr_monthly: 0,
-    idr_yearly: 0,
-    usd_weekly_cents: 0,
-    usd_monthly_cents: 0,
-    usd_yearly_cents: 0,
-    includes_verified_frame: false,
-  },
-  {
-    tier_code: "street",
-    name: "REVV Street",
-    is_paid: true,
-    idr_weekly: 14900,
-    idr_monthly: 29900,
-    idr_yearly: 299000,
-    usd_weekly_cents: 99,
-    usd_monthly_cents: 199,
-    usd_yearly_cents: 1999,
-    includes_verified_frame: true,
-  },
-  {
-    tier_code: "apex",
-    name: "REVV Apex",
-    is_paid: true,
-    idr_weekly: 29900,
-    idr_monthly: 59900,
-    idr_yearly: 599000,
-    usd_weekly_cents: 199,
-    usd_monthly_cents: 399,
-    usd_yearly_cents: 3999,
-    includes_verified_frame: true,
-  },
-  {
-    tier_code: "grand_tourer",
-    name: "REVV Grand Tourer",
-    is_paid: true,
-    idr_weekly: 49900,
-    idr_monthly: 99900,
-    idr_yearly: 999000,
-    usd_weekly_cents: 299,
-    usd_monthly_cents: 699,
-    usd_yearly_cents: 6999,
-    includes_verified_frame: true,
-  },
-];
+const FALLBACK_TIERS: SubscriptionTierCatalogItem[] = [];
 
 function formatTierName(code: string): string {
   switch (code) {

@@ -27,7 +27,7 @@ function NotFoundComponent() {
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist on REVV- Web.
+          The page you're looking for doesn't exist on REVV Web.
         </p>
         <div className="mt-6">
           <Link
@@ -115,24 +115,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, maximum-scale=5" },
-      { title: "REVV- Web — Friendly Neighborhood Riding Companion" },
+      { title: "REVV Web — Friendly Neighborhood Riding Companion" },
       {
         name: "description",
         content:
-          "REVV- Web is the official web portal for REVV – Riding Companion: motorcycle news, maintenance dispatches, turn-by-turn HUD, digital garage, and community feeds.",
+          "REVV Web is the official web portal for REVV – Riding Companion: motorcycle news, maintenance dispatches, turn-by-turn HUD, digital garage, and community feeds.",
       },
-      { name: "application-name", content: "REVV- Web" },
-      { name: "apple-mobile-web-app-title", content: "REVV- Web" },
+      { name: "application-name", content: "REVV Web" },
+      { name: "apple-mobile-web-app-title", content: "REVV Web" },
       { name: "theme-color", content: "#0A0D10" },
       { name: "author", content: "REVV Team" },
       { name: "publisher", content: "Astera Labs Digital" },
       {
         name: "keywords",
         content:
-          "REVV- Web, REVV, riding companion, motorcycle news, bike maintenance, motorcycle routes, rider feed, digital garage, asteralabs digital",
+          "REVV Web, REVV, riding companion, motorcycle news, bike maintenance, motorcycle routes, rider feed, digital garage, asteralabs digital",
       },
-      { property: "og:site_name", content: "REVV- Web" },
-      { property: "og:title", content: "REVV- Web — Friendly Neighborhood Riding Companion" },
+      { property: "og:site_name", content: "REVV Web" },
+      { property: "og:title", content: "REVV Web — Friendly Neighborhood Riding Companion" },
       {
         property: "og:description",
         content:
@@ -141,7 +141,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:url", content: PUBLIC_SITE_URL },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "REVV- Web — Friendly Neighborhood Riding Companion" },
+      { name: "twitter:title", content: "REVV Web — Friendly Neighborhood Riding Companion" },
       {
         name: "twitter:description",
         content:

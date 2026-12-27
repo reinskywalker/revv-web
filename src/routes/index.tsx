@@ -76,14 +76,14 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "REVV- Web — Friendly Neighborhood Riding Companion" },
+      { title: "REVV Web — Friendly Neighborhood Riding Companion" },
       {
         name: "description",
         content:
-          "REVV- Web is the motorcycle portal for neighborhood crews: turn-by-turn HUD navigation, rider feed, clubs, group voice intercom, and digital garage telemetry.",
+          "REVV Web is the motorcycle portal for neighborhood crews: turn-by-turn HUD navigation, rider feed, clubs, group voice intercom, and digital garage telemetry.",
       },
-      { property: "og:site_name", content: "REVV- Web" },
-      { property: "og:title", content: "REVV- Web — Friendly Neighborhood Riding Companion" },
+      { property: "og:site_name", content: "REVV Web" },
+      { property: "og:title", content: "REVV Web — Friendly Neighborhood Riding Companion" },
       {
         property: "og:description",
         content:
