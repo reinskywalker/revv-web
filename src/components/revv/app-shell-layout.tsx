@@ -214,7 +214,7 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
     "cms-trust": false,
     "cms-master": false,
   });
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [subNavOpen, setSubNavOpen] = useState(true);
   const location = useLocation();
   const navigate = useNavigate();
   const { user, isAuthenticated, logout } = useAuth();
@@ -222,16 +222,16 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (localStorage.getItem("revv_sidebar_collapsed") === "true") {
-      setSidebarCollapsed(true);
+    if (localStorage.getItem("revv_subnav_open") === "false") {
+      setSubNavOpen(false);
     }
   }, []);
 
-  const toggleSidebarCollapsed = () => {
-    setSidebarCollapsed((prev) => {
+  const toggleSubNav = () => {
+    setSubNavOpen((prev) => {
       const next = !prev;
       if (typeof window !== "undefined") {
-        localStorage.setItem("revv_sidebar_collapsed", next ? "true" : "false");
+        localStorage.setItem("revv_subnav_open", next ? "true" : "false");
       }
       return next;
     });
@@ -459,6 +459,110 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
     });
     return match?.label ?? "Workspace";
   }, [navGroups, currentPath, currentTab, currentSub, isModerator, isAdministrator]);
+
+  // Map enterprise nav groups into Zapier/Nimble-style top-level icon rail sections
+  const railSections = useMemo(() => {
+    const byId = new Map(navGroups.map((g) => [g.id, g]));
+    const sections: Array<{
+      id: string;
+      label: string;
+      icon: typeof Home;
+      groups: typeof navGroups;
+      defaultTo: string;
+      defaultSearch?: Record<string, string> | undefined;
+    }> = [];
+
+    const feedGroup = byId.get("feed");
+    if (feedGroup?.items[0]) {
+      sections.push({
+        id: "feed",
+        label: "Feed",
+        icon: Home,
+        groups: [feedGroup],
+        defaultTo: feedGroup.items[0].to,
+        defaultSearch: feedGroup.items[0].search,
+      });
+    }
+
+    const commGroup = byId.get("community");
+    if (commGroup?.items[0]) {
+      sections.push({
+        id: "community",
+        label: "Crew",
+        icon: Users,
+        groups: [commGroup],
+        defaultTo: commGroup.items[0].to,
+        defaultSearch: commGroup.items[0].search,
+      });
+    }
+
+    const garageGroup = byId.get("garage");
+    const accountGroup = byId.get("account");
+    if (garageGroup?.items[0]) {
+      sections.push({
+        id: "garage",
+        label: "Garage",
+        icon: Wrench,
+        groups: [garageGroup, ...(accountGroup ? [accountGroup] : [])],
+        defaultTo: garageGroup.items[0].to,
+        defaultSearch: garageGroup.items[0].search,
+      });
+    }
+
+    const partnerGroup = byId.get("partner");
+    if (partnerGroup?.items[0]) {
+      sections.push({
+        id: "partner",
+        label: "Partner",
+        icon: ShieldCheck,
+        groups: [partnerGroup],
+        defaultTo: partnerGroup.items[0].to,
+        defaultSearch: partnerGroup.items[0].search,
+      });
+    }
+
+    const cmsGroups = [
+      byId.get("cms-insights"),
+      byId.get("cms-content"),
+      byId.get("cms-people"),
+      byId.get("cms-trust"),
+      byId.get("cms-master"),
+    ].filter((g): g is NonNullable<typeof g> => Boolean(g));
+    if (cmsGroups.length > 0 && cmsGroups[0]?.items[0]) {
+      sections.push({
+        id: "cms",
+        label: "CMS",
+        icon: ShieldCheck,
+        groups: cmsGroups,
+        defaultTo: cmsGroups[0].items[0].to,
+        defaultSearch: cmsGroups[0].items[0].search,
+      });
+    }
+
+    return sections;
+  }, [navGroups]);
+
+  const activeRailId = useMemo(() => {
+    for (const sec of railSections) {
+      const items = flattenNavItems(sec.groups);
+      if (items.some((item) => isLeafActive(item))) {
+        return sec.id;
+      }
+    }
+    if (currentPath === "/admin" || currentPath === "/analytics" || currentPath === "/trip-records") {
+      return "cms";
+    }
+    if (currentPath.startsWith("/partner/")) return "partner";
+    if (currentPath === "/garage" || currentPath.startsWith("/id") || currentPath === "/plans" || currentPath === "/security" || currentPath === "/privacy") {
+      return "garage";
+    }
+    if (currentPath.startsWith("/clubs") || currentPath === "/rides" || currentPath === "/trip-planner" || currentPath === "/messages") {
+      return "community";
+    }
+    return railSections[0]?.id ?? "feed";
+  }, [railSections, currentPath, currentTab, currentSub, isModerator, isAdministrator]);
+
+  const activeRailSection = railSections.find((s) => s.id === activeRailId) ?? railSections[0];
 
   if (!isAuthenticated || currentPath === "/") {
     return <div className="min-h-screen bg-background text-foreground antialiased">{children}</div>;
@@ -718,6 +822,20 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
               <Wordmark className="text-2xl" />
             </Link>
             <LanguageSwitcher compact />
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
+              aria-label="Toggle theme"
+              className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              {resolvedTheme === "dark" ? (
+                <Sun className="size-4" />
+              ) : (
+                <Moon className="size-4" />
+              )}
+            </button>
           </div>
           <nav className="flex-1 overflow-y-auto pr-1">
             {renderNavTree(() => setMobileOpen(false))}
@@ -755,99 +873,127 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
         </SheetContent>
       </Sheet>
 
-      {/* Desktop Left Sidebar Rail */}
-      <aside
-        className={cn(
-          "sticky top-0 z-30 hidden h-screen shrink-0 flex-col border-r border-border bg-card/95 backdrop-blur-xl transition-[width] duration-200 md:flex",
-          sidebarCollapsed ? "w-[68px]" : "w-64",
-        )}
-      >
-        <div
-          className={cn(
-            "flex h-14 items-center border-b border-border px-3",
-            sidebarCollapsed ? "justify-center" : "justify-between px-4",
-          )}
-        >
-          {!sidebarCollapsed ? (
-            <Link to="/" className="inline-flex items-center transition-opacity hover:opacity-85">
-              <Wordmark className="text-2xl" />
-            </Link>
-          ) : (
-            <Link
-              to="/"
-              title="REVV Home"
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-sm font-black text-primary"
-            >
-              R
-            </Link>
-          )}
-          {!sidebarCollapsed && (
-            <button
-              type="button"
-              onClick={toggleSidebarCollapsed}
-              title="Collapse sidebar"
-              aria-label="Collapse sidebar"
-              className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-            >
-              <PanelLeftClose className="size-4" />
-            </button>
-          )}
-        </div>
+      {/* Desktop Two-Rail Workspace Sidebar (Zapier / Nimble inspired) */}
+      <aside className="sticky top-0 z-30 hidden h-screen shrink-0 md:flex">
+        {/* Rail 1: Slim Primary Icon Rail */}
+        <div className="flex w-[68px] flex-col items-center border-r border-border bg-card py-3">
+          <Link
+            to="/"
+            title="REVV Home"
+            className="mb-4 flex size-10 items-center justify-center rounded-xl bg-primary/15 text-base font-black text-primary transition hover:bg-primary/25"
+          >
+            R<span className="text-foreground">.</span>
+          </Link>
 
-        {sidebarCollapsed && (
-          <div className="flex justify-center border-b border-border/70 py-2">
+          <nav aria-label="Primary sections" className="flex flex-1 flex-col items-center gap-1.5">
+            {railSections.map((sec) => {
+              const Icon = sec.icon;
+              const isActive = sec.id === activeRailId;
+              return (
+                <Link
+                  key={sec.id}
+                  to={sec.defaultTo}
+                  search={sec.defaultSearch as never}
+                  onClick={() => {
+                    if (!subNavOpen) setSubNavOpen(true);
+                  }}
+                  title={sec.label}
+                  className={cn(
+                    "flex w-[52px] flex-col items-center justify-center gap-1 rounded-xl py-2 text-[10px] font-semibold transition-colors",
+                    isActive
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                  )}
+                >
+                  <Icon className="size-[18px] shrink-0" />
+                  <span className="leading-none">{sec.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex flex-col items-center gap-2 pt-3 border-t border-border/60 w-full">
+            {user && (
+              <Link to={myProfilePath} title={`@${user.username}`}>
+                <RevvAvatar
+                  src={user.avatar_url}
+                  name={user.username ?? "Rider"}
+                  frameCode={user.equipped_frame_code}
+                  showVerifiedBadge={user.is_verified_profile}
+                  size={34}
+                />
+              </Link>
+            )}
             <button
               type="button"
-              onClick={toggleSidebarCollapsed}
-              title="Expand sidebar"
-              aria-label="Expand sidebar"
-              className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              onClick={logout}
+              title="Sign Out"
+              aria-label="Sign Out"
+              className="flex size-9 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-destructive/15 hover:text-destructive"
             >
-              <PanelLeftOpen className="size-4" />
+              <LogOut className="size-4" />
             </button>
           </div>
-        )}
+        </div>
 
-        <nav className="flex-1 overflow-y-auto px-2.5 py-4">
-          {renderNavTree(undefined, sidebarCollapsed)}
-        </nav>
-
-        <div className="border-t border-border bg-secondary/20 p-2.5">
-          {user &&
-            (sidebarCollapsed ? (
-              <div className="flex flex-col items-center gap-2">
-                <Link to={myProfilePath} title={`@${user.username}`}>
-                  <RevvAvatar
-                    src={user.avatar_url}
-                    name={user.username ?? "Rider"}
-                    frameCode={user.equipped_frame_code}
-                    showVerifiedBadge={user.is_verified_profile}
-                    size={34}
-                  />
+        {/* Rail 2: Contextual Sub-Navigation Panel */}
+        {subNavOpen && activeRailSection && (
+          <div className="flex w-[228px] flex-col border-r border-border bg-card/85 backdrop-blur-xl">
+            <div className="flex h-14 items-center justify-between border-b border-border px-4">
+              <div className="min-w-0">
+                <Link to="/" className="inline-flex items-center transition-opacity hover:opacity-85">
+                  <Wordmark className="text-xl" />
                 </Link>
-                <button
-                  type="button"
-                  onClick={logout}
-                  title="Sign Out"
-                  aria-label="Sign Out"
-                  className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-destructive/15 hover:text-destructive"
-                >
-                  <LogOut className="size-4" />
-                </button>
               </div>
-            ) : (
-              <div className="space-y-2">
+              <button
+                type="button"
+                onClick={toggleSubNav}
+                title="Collapse menu panel"
+                aria-label="Collapse menu panel"
+                className="inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              >
+                <PanelLeftClose className="size-4" />
+              </button>
+            </div>
+
+            <nav className="flex-1 overflow-y-auto px-2.5 py-4 space-y-5">
+              {activeRailSection.groups.map((group) => (
+                <div key={group.id} className="space-y-1">
+                  <div className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
+                    {group.label.replace(/^CMS · /, "")}
+                  </div>
+                  <div className="space-y-0.5">
+                    {group.items.map((item) => {
+                      const Icon = item.icon;
+                      const active = isLeafActive(item);
+                      return (
+                        <Link
+                          key={item.id}
+                          to={item.to}
+                          search={item.search as never}
+                          className={cn(
+                            "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] transition-colors",
+                            active
+                              ? "bg-primary/14 font-semibold text-primary"
+                              : "font-medium text-foreground/80 hover:bg-secondary/80 hover:text-foreground",
+                          )}
+                        >
+                          <Icon className="size-4 shrink-0" />
+                          <span className="truncate">{item.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </nav>
+
+            {user && (
+              <div className="border-t border-border bg-secondary/20 px-3 py-2.5">
                 <Link
                   to={myProfilePath}
-                  className="group flex items-center gap-2.5 rounded-lg p-1.5 transition hover:bg-secondary/70"
+                  className="group flex items-center gap-2.5 rounded-lg p-1 transition hover:bg-secondary/70"
                 >
-                  <RevvAvatar
-                    src={user.avatar_url}
-                    name={user.first_name || user.username || "Rider"}
-                    frameCode={user.equipped_frame_code}
-                    showVerifiedBadge={user.is_verified_profile}
-                    size={34}
-                  />
                   <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 items-center gap-1 text-xs font-bold text-foreground group-hover:text-primary">
                       <span className="truncate">{user.first_name || user.username}</span>
@@ -861,26 +1007,32 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
                     </div>
                   </div>
                 </Link>
-                <button
-                  type="button"
-                  onClick={logout}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-background/80 px-3 py-1.5 text-xs font-semibold text-muted-foreground transition hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
-                >
-                  <LogOut className="size-3.5" />
-                  Sign Out
-                </button>
               </div>
-            ))}
-        </div>
+            )}
+          </div>
+        )}
       </aside>
 
       {/* Main Content Area + Desktop Sticky Utility Bar */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 hidden h-14 items-center justify-between gap-4 border-b border-border bg-background/85 px-6 backdrop-blur-md md:flex">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="font-semibold text-foreground">{activeNavLabel}</span>
-            <span className="text-border">·</span>
-            <span className="text-[11px]">{currentPath}</span>
+        <header className="sticky top-0 z-20 hidden h-14 items-center justify-between gap-4 border-b border-border bg-background/90 px-5 backdrop-blur-md md:flex">
+          <div className="flex items-center gap-2.5 text-xs text-muted-foreground">
+            {!subNavOpen && (
+              <button
+                type="button"
+                onClick={toggleSubNav}
+                title="Expand menu panel"
+                aria-label="Expand menu panel"
+                className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-secondary/40 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              >
+                <PanelLeftOpen className="size-4" />
+              </button>
+            )}
+            <span className="font-semibold text-muted-foreground">
+              {activeRailSection?.label ?? "Workspace"}
+            </span>
+            <ChevronRight className="size-3.5 text-border" />
+            <span className="font-bold text-foreground">{activeNavLabel}</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -897,6 +1049,20 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
             </button>
 
             <LanguageSwitcher compact />
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
+              aria-label="Toggle theme"
+              className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              {resolvedTheme === "dark" ? (
+                <Sun className="size-4" />
+              ) : (
+                <Moon className="size-4" />
+              )}
+            </button>
 
             <NotificationsPopover
               open={desktopNotifOpen}

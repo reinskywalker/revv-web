@@ -16,6 +16,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { ConfirmDialog } from "@/components/revv/ConfirmDialog";
+import { ModalShell } from "@/components/revv/ModalShell";
 import { EditBikeModal, UpdateOdometerModal } from "@/components/garage/GarageBikeModals";
 import { GarageMaintenancePanel } from "@/components/garage/GarageMaintenancePanel";
 import {
@@ -73,6 +74,7 @@ function GaragePage() {
 
   const [editingBike, setEditingBike] = useState<GarageMotorcycle | null>(null);
   const [odometerBike, setOdometerBike] = useState<GarageMotorcycle | null>(null);
+  const [showAddModal, setShowAddModal] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<GarageMotorcycle | null>(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [expandedMaintId, setExpandedMaintId] = useState<string | null>(null);
@@ -194,6 +196,7 @@ function GaragePage() {
 
       const refreshed = await fetchMyGarage();
       setGarage(refreshed);
+      setShowAddModal(false);
       setNotice({ type: "success", message: "Motorcycle added to your Digital Garage." });
     } catch (err) {
       setNotice({
@@ -315,309 +318,94 @@ function GaragePage() {
           </p>
         </div>
 
-        {/* Quick Fleet Stats */}
-        <div className="flex items-center gap-3">
-          <div className="rounded-xl border border-border bg-card/70 px-4 py-2.5 text-right backdrop-blur">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">
+        {/* Quick Fleet Stats + Primary Action */}
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="rounded-xl border border-border bg-card/70 px-4 py-2 text-right backdrop-blur">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground block">
               Fleet Size
             </span>
-            <span className="tabular-nums text-xl font-bold text-foreground">
+            <span className="tabular-nums text-lg font-bold text-foreground">
               {garage.length} {garage.length === 1 ? "Unit" : "Units"}
             </span>
           </div>
-          <div className="rounded-xl border border-border bg-card/70 px-4 py-2.5 text-right backdrop-blur">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">
+          <div className="rounded-xl border border-border bg-card/70 px-4 py-2 text-right backdrop-blur">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground block">
               Total Logged
             </span>
-            <span className="tabular-nums text-xl font-bold text-primary">
+            <span className="tabular-nums text-lg font-bold text-primary">
               {totalKm.toLocaleString()} km
             </span>
           </div>
+          <button
+            type="button"
+            onClick={() => setShowAddModal(true)}
+            className="btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 text-sm font-bold"
+          >
+            <Plus className="size-4" />
+            Add Machine
+          </button>
         </div>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-3">
-        {/* ADD MOTORCYCLE FORM */}
-        <div className="lg:col-span-1">
-          <form onSubmit={handleAddMotorcycle} className="hud-card sticky top-24 space-y-4 p-6">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-black uppercase tracking-tight flex items-center gap-2">
-                <Plus className="size-4 text-primary" />
-                Add Machine
-              </h2>
-              <span className="text-[10px] uppercase text-muted-foreground">Fleet Intake</span>
-            </div>
-
-            <div className="space-y-3">
-              <div>
-                <label className="text-xs uppercase text-muted-foreground block mb-1">
-                  1. Select Brand (Catalog or Custom)
-                </label>
-                <select
-                  value={selectedBrandId}
-                  onChange={(e) => void handleSelectCatalogBrand(e.target.value)}
-                  className="w-full rounded-lg border border-input bg-secondary/40 px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
-                >
-                  <option value="manual" className="bg-background">
-                    -- Custom / Manual Entry --
-                  </option>
-                  {masterBrands.map((b) => (
-                    <option key={b.id} value={String(b.id)} className="bg-background">
-                      {b.name} ({b.motorcycle_count})
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {selectedBrandId && selectedBrandId !== "manual" && (
-                <div>
-                  <label className="text-xs uppercase text-muted-foreground block mb-1">
-                    2. Select Model {loadingModels ? "(Loading…)" : ""}
-                  </label>
-                  <select
-                    value={selectedMasterBikeId}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setSelectedMasterBikeId(val);
-                      const chosen = masterCatalog.find((m) => String(m.id) === val);
-                      if (chosen) {
-                        setBikeTransmission(chosen.transmission);
-                        setBikeCategory(chosen.category);
-                      }
-                    }}
-                    className="w-full rounded-lg border border-input bg-secondary/40 px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
-                  >
-                    <option value="" className="bg-background">
-                      -- Choose Motorcycle Model --
-                    </option>
-                    {masterCatalog.map((m) => (
-                      <option key={m.id} value={String(m.id)} className="bg-background">
-                        {m.series_name} ({m.engine_cc ?? "-"}cc · {m.transmission})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-            </div>
-
-            {(!selectedMasterBikeId || selectedBrandId === "manual") && (
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="text-xs uppercase text-muted-foreground block mb-1">
-                    Brand *
-                  </label>
-                  <input
-                    type="text"
-                    required={!selectedMasterBikeId}
-                    value={bikeBrandManual}
-                    onChange={(e) => setBikeBrandManual(e.target.value)}
-                    placeholder="e.g. Honda"
-                    className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs uppercase text-muted-foreground block mb-1">
-                    Series / Model *
-                  </label>
-                  <input
-                    type="text"
-                    required={!selectedMasterBikeId}
-                    value={bikeSeriesManual}
-                    onChange={(e) => setBikeSeriesManual(e.target.value)}
-                    placeholder="e.g. CBR 250RR"
-                    className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
-                  />
-                </div>
-              </div>
-            )}
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div>
-                <label className="text-xs uppercase text-muted-foreground block mb-1">
-                  Machine Nickname
-                </label>
-                <input
-                  type="text"
-                  value={bikeNickname}
-                  onChange={(e) => setBikeNickname(e.target.value)}
-                  placeholder="e.g. Silver Arrow"
-                  className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="text-xs uppercase text-muted-foreground block mb-1">
-                  Model Year
-                </label>
-                <select
-                  value={bikeYear}
-                  onChange={(e) => setBikeYear(e.target.value)}
-                  className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
-                >
-                  <option value="" className="bg-background">
-                    Select Year
-                  </option>
-                  {yearOptions.map((y) => (
-                    <option key={y} value={String(y)} className="bg-background">
-                      {y}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="text-xs uppercase text-muted-foreground block mb-1">
-                  Odometer (km)
-                </label>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  value={bikeMileage}
-                  onChange={(e) => setBikeMileage(formatThousandsDot(e.target.value))}
-                  placeholder="3.000"
-                  className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="text-xs uppercase text-muted-foreground block mb-1">
-                  Transmission
-                </label>
-                <select
-                  value={bikeTransmission}
-                  onChange={(e) => setBikeTransmission(e.target.value)}
-                  className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
-                >
-                  <option value="matic" className="bg-background">
-                    Matic / CVT
-                  </option>
-                  <option value="manual" className="bg-background">
-                    Manual / Clutch
-                  </option>
-                  <option value="semi_auto" className="bg-background">
-                    Semi-Auto
-                  </option>
-                  <option value="dct" className="bg-background">
-                    DCT
-                  </option>
-                </select>
-              </div>
-              <div className="sm:col-span-2">
-                <label className="text-xs uppercase text-muted-foreground block mb-1">
-                  Category
-                </label>
-                <select
-                  value={bikeCategory}
-                  onChange={(e) => setBikeCategory(e.target.value)}
-                  className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
-                >
-                  <option value="scooter" className="bg-background">
-                    Scooter
-                  </option>
-                  <option value="sport" className="bg-background">
-                    Sport
-                  </option>
-                  <option value="naked" className="bg-background">
-                    Naked
-                  </option>
-                  <option value="adventure" className="bg-background">
-                    Adventure
-                  </option>
-                  <option value="touring" className="bg-background">
-                    Touring
-                  </option>
-                  <option value="cruiser" className="bg-background">
-                    Cruiser
-                  </option>
-                  <option value="classic" className="bg-background">
-                    Classic
-                  </option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label className="text-xs uppercase text-muted-foreground block mb-1">
-                Plate Number (Private — Only visible to you)
-              </label>
-              <input
-                type="text"
-                value={bikePlate}
-                onChange={(e) => setBikePlate(e.target.value)}
-                placeholder="e.g. B 1234 REV"
-                className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none uppercase"
-              />
-            </div>
-
-            <label className="flex items-center gap-2.5 text-xs text-muted-foreground cursor-pointer pt-1">
-              <input
-                type="checkbox"
-                checked={bikePrimary}
-                onChange={(e) => setBikePrimary(e.target.checked)}
-                className="size-4 rounded border-border bg-secondary text-primary accent-primary"
-              />
-              <span>Set as primary machine for rides and profile</span>
-            </label>
-
+      {/* FULL-WIDTH MOTORCYCLES WORKSPACE */}
+      <div className="space-y-4">
+        <input
+          ref={photoInputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          className="hidden"
+          onChange={(e) => void handleBikePhotoChange(e)}
+        />
+        {loading ? (
+          <div className="hud-card flex items-center justify-center py-16">
+            <Loader2 className="size-8 animate-spin text-primary" />
+          </div>
+        ) : loadError && garage.length === 0 ? (
+          <div className="hud-card p-8 text-center space-y-3 border-destructive/40 bg-destructive/10">
+            <p className="text-sm text-destructive">{loadError}</p>
             <button
-              type="submit"
-              disabled={submitting}
-              className="btn-primary flex w-full items-center justify-center gap-2 mt-4"
+              type="button"
+              onClick={() => void loadGarageData()}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-destructive/40 px-5 py-2 text-xs font-semibold text-destructive hover:bg-destructive/10"
             >
-              {submitting ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <Plus className="size-4" />
-              )}
-              Add to Digital Garage
+              <RefreshCw className="size-3.5" /> Retry
             </button>
-          </form>
-        </div>
-
-        {/* MOTORCYCLES LIST */}
-        <div className="space-y-4 lg:col-span-2">
-          <input
-            ref={photoInputRef}
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            className="hidden"
-            onChange={(e) => void handleBikePhotoChange(e)}
-          />
-          {loading ? (
-            <div className="hud-card flex items-center justify-center py-16">
-              <Loader2 className="size-8 animate-spin text-primary" />
-            </div>
-          ) : loadError && garage.length === 0 ? (
-            <div className="hud-card p-8 text-center space-y-3 border-destructive/40 bg-destructive/10">
-              <p className="text-sm text-destructive">{loadError}</p>
-              <button
-                type="button"
-                onClick={() => void loadGarageData()}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-destructive/40 px-5 py-2 text-xs font-semibold text-destructive hover:bg-destructive/10"
-              >
-                <RefreshCw className="size-3.5" /> Retry
-              </button>
-            </div>
-          ) : garage.length === 0 ? (
-            <div className="hud-card p-12 text-center">
-              <Bike className="mx-auto size-12 text-muted-foreground/40 mb-3" />
+          </div>
+        ) : garage.length === 0 ? (
+          <div className="hud-card p-12 text-center space-y-4">
+            <Bike className="mx-auto size-12 text-muted-foreground/40" />
+            <div>
               <h3 className="font-display text-lg font-bold uppercase tracking-tight text-foreground">
                 No Machines Registered Yet
               </h3>
               <p className="mt-1 text-sm text-muted-foreground max-w-md mx-auto">
-                Your Digital Garage is empty. Use the form on the left to add your motorcycle from
-                the catalog or via manual entry.
+                Add your first motorcycle to start tracking odometer mileage, wear intervals, and
+                service logs.
               </p>
             </div>
-          ) : (
-            garage.map((bike) => {
+            <button
+              type="button"
+              onClick={() => setShowAddModal(true)}
+              className="btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold"
+            >
+              <Plus className="size-4" />
+              Add Your First Machine
+            </button>
+          </div>
+        ) : (
+          <div className="grid gap-4 xl:grid-cols-2">
+            {garage.map((bike) => {
               const displayName = bike.nickname || bike.series_name || bike.name || "Motorcycle";
               const isPrimary = bike.is_primary;
               const imgUrl = resolveMediaUrl(bike.image_path);
+              const isMaintOpen = expandedMaintId === bike.id;
 
               return (
                 <div
                   key={bike.id}
-                  className={`hud-card group relative p-6 transition-all duration-200 ${
-                    isPrimary ? "border-primary/50 bg-gradient-to-br from-card to-primary/5" : ""
-                  }`}
+                  className={`hud-card group relative p-5 transition-all duration-200 ${
+                    isMaintOpen ? "xl:col-span-2" : ""
+                  } ${isPrimary ? "border-primary/50 bg-gradient-to-br from-card to-primary/5" : ""}`}
                 >
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                     <div className="flex flex-col sm:flex-row gap-4">
@@ -805,10 +593,246 @@ function GaragePage() {
                   </div>
                 </div>
               );
-            })
-          )}
-        </div>
+            })}
+          </div>
+        )}
       </div>
+
+      {/* Add Machine Modal (Nimble/Zapier clean intake dialog) */}
+      <ModalShell
+        open={showAddModal}
+        onClose={() => setShowAddModal(false)}
+        title="Add Machine"
+        subtitle="Select from the REVV catalog or enter a custom motorcycle."
+        maxWidthClass="max-w-lg"
+      >
+        <form onSubmit={handleAddMotorcycle} className="space-y-4">
+          <div className="space-y-3">
+            <div>
+              <label className="text-xs uppercase text-muted-foreground block mb-1">
+                1. Select Brand (Catalog or Custom)
+              </label>
+              <select
+                value={selectedBrandId}
+                onChange={(e) => void handleSelectCatalogBrand(e.target.value)}
+                className="w-full rounded-lg border border-input bg-secondary/40 px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
+              >
+                <option value="manual" className="bg-background">
+                  -- Custom / Manual Entry --
+                </option>
+                {masterBrands.map((b) => (
+                  <option key={b.id} value={String(b.id)} className="bg-background">
+                    {b.name} ({b.motorcycle_count})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {selectedBrandId && selectedBrandId !== "manual" && (
+              <div>
+                <label className="text-xs uppercase text-muted-foreground block mb-1">
+                  2. Select Model {loadingModels ? "(Loading…)" : ""}
+                </label>
+                <select
+                  value={selectedMasterBikeId}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setSelectedMasterBikeId(val);
+                    const chosen = masterCatalog.find((m) => String(m.id) === val);
+                    if (chosen) {
+                      setBikeTransmission(chosen.transmission);
+                      setBikeCategory(chosen.category);
+                    }
+                  }}
+                  className="w-full rounded-lg border border-input bg-secondary/40 px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
+                >
+                  <option value="" className="bg-background">
+                    -- Choose Motorcycle Model --
+                  </option>
+                  {masterCatalog.map((m) => (
+                    <option key={m.id} value={String(m.id)} className="bg-background">
+                      {m.series_name} ({m.engine_cc ?? "-"}cc · {m.transmission})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
+
+          {(!selectedMasterBikeId || selectedBrandId === "manual") && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="text-xs uppercase text-muted-foreground block mb-1">
+                  Brand *
+                </label>
+                <input
+                  type="text"
+                  required={!selectedMasterBikeId}
+                  value={bikeBrandManual}
+                  onChange={(e) => setBikeBrandManual(e.target.value)}
+                  placeholder="e.g. Honda"
+                  className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="text-xs uppercase text-muted-foreground block mb-1">
+                  Series / Model *
+                </label>
+                <input
+                  type="text"
+                  required={!selectedMasterBikeId}
+                  value={bikeSeriesManual}
+                  onChange={(e) => setBikeSeriesManual(e.target.value)}
+                  placeholder="e.g. CBR 250RR"
+                  className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
+                />
+              </div>
+            </div>
+          )}
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label className="text-xs uppercase text-muted-foreground block mb-1">
+                Machine Nickname
+              </label>
+              <input
+                type="text"
+                value={bikeNickname}
+                onChange={(e) => setBikeNickname(e.target.value)}
+                placeholder="e.g. Silver Arrow"
+                className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="text-xs uppercase text-muted-foreground block mb-1">
+                Model Year
+              </label>
+              <select
+                value={bikeYear}
+                onChange={(e) => setBikeYear(e.target.value)}
+                className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
+              >
+                <option value="" className="bg-background">
+                  Select Year
+                </option>
+                {yearOptions.map((y) => (
+                  <option key={y} value={String(y)} className="bg-background">
+                    {y}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="text-xs uppercase text-muted-foreground block mb-1">
+                Odometer (km)
+              </label>
+              <input
+                type="text"
+                inputMode="numeric"
+                value={bikeMileage}
+                onChange={(e) => setBikeMileage(formatThousandsDot(e.target.value))}
+                placeholder="3.000"
+                className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="text-xs uppercase text-muted-foreground block mb-1">
+                Transmission
+              </label>
+              <select
+                value={bikeTransmission}
+                onChange={(e) => setBikeTransmission(e.target.value)}
+                className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
+              >
+                <option value="matic" className="bg-background">
+                  Matic / CVT
+                </option>
+                <option value="manual" className="bg-background">
+                  Manual / Clutch
+                </option>
+                <option value="semi_auto" className="bg-background">
+                  Semi-Auto
+                </option>
+                <option value="dct" className="bg-background">
+                  DCT
+                </option>
+              </select>
+            </div>
+            <div>
+              <label className="text-xs uppercase text-muted-foreground block mb-1">
+                Category
+              </label>
+              <select
+                value={bikeCategory}
+                onChange={(e) => setBikeCategory(e.target.value)}
+                className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
+              >
+                <option value="scooter" className="bg-background">
+                  Scooter
+                </option>
+                <option value="sport" className="bg-background">
+                  Sport
+                </option>
+                <option value="naked" className="bg-background">
+                  Naked
+                </option>
+                <option value="adventure" className="bg-background">
+                  Adventure
+                </option>
+                <option value="touring" className="bg-background">
+                  Touring
+                </option>
+                <option value="cruiser" className="bg-background">
+                  Cruiser
+                </option>
+                <option value="classic" className="bg-background">
+                  Classic
+                </option>
+              </select>
+            </div>
+            <div>
+              <label className="text-xs uppercase text-muted-foreground block mb-1">
+                Plate (Private)
+              </label>
+              <input
+                type="text"
+                value={bikePlate}
+                onChange={(e) => setBikePlate(e.target.value)}
+                placeholder="B 1234 REV"
+                className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none uppercase"
+              />
+            </div>
+          </div>
+
+          <label className="flex items-center gap-2.5 text-xs text-muted-foreground cursor-pointer">
+            <input
+              type="checkbox"
+              checked={bikePrimary}
+              onChange={(e) => setBikePrimary(e.target.checked)}
+              className="size-4 rounded border-border bg-secondary text-primary accent-primary"
+            />
+            <span>Set as primary machine for rides and profile</span>
+          </label>
+
+          <div className="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => setShowAddModal(false)}
+              className="min-h-[42px] rounded-xl border border-border px-4 text-xs font-semibold text-foreground hover:bg-secondary"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="btn-primary inline-flex min-h-[42px] items-center gap-2 rounded-xl px-5 text-xs font-bold"
+            >
+              {submitting ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />}
+              Add to Digital Garage
+            </button>
+          </div>
+        </form>
+      </ModalShell>
 
       <UpdateOdometerModal
         bike={odometerBike}
