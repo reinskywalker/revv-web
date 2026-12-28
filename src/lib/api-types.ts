@@ -103,6 +103,9 @@ export interface GarageMotorcycle {
   plate_number?: string | null;
   avg_daily_mileage: number;
   is_primary: boolean;
+  vehicle_type?: "motorbike" | "car" | string;
+  tax_due_date?: string | null;
+  tax_reminder_enabled?: boolean;
   image_path?: string | null;
   engine_spec?: string | null;
   front_tire?: string | null;
@@ -120,6 +123,7 @@ export interface MasterMotorcycleItem {
   transmission: string;
   category: string;
   engine_cc?: number | null;
+  vehicle_type?: "motorbike" | "car" | string;
   is_active?: boolean;
 }
 
@@ -127,6 +131,7 @@ export interface MasterBrandItem {
   id: number;
   name: string;
   is_active: boolean;
+  supported_vehicle_types?: string[];
 }
 
 export interface MasterComponentItem {
@@ -138,6 +143,7 @@ export interface MasterComponentItem {
   default_interval_km?: number | null;
   default_interval_months?: number | null;
   applicable_transmission: string[];
+  applicable_vehicle_types?: string[];
   is_active: boolean;
 }
 
@@ -145,6 +151,7 @@ export interface PublicMasterBrandItem {
   id: number;
   name: string;
   motorcycle_count: number;
+  supported_vehicle_types?: string[];
 }
 
 export interface MasterNotificationTemplateItem {
@@ -195,6 +202,7 @@ export interface FeedPostItem {
   image_urls?: string[] | null;
   motorcycle_label?: string | null;
   bike_label?: string | null;
+  vehicle_type?: "motorbike" | "car" | string;
   metadata?: Record<string, unknown>;
   visibility: string;
   like_count: number;
@@ -258,6 +266,7 @@ export interface PublicProfileGarageItem {
   engine_capacity_cc: number | null;
   current_mileage: number;
   is_primary: boolean;
+  vehicle_type?: "motorbike" | "car" | string;
 }
 
 export interface PublicProfileResponse {

@@ -154,6 +154,7 @@ export async function fetchMyGarage(): Promise<GarageMotorcycle[]> {
 }
 
 export async function addGarageMotorcycle(payload: {
+  vehicle_type?: "motorbike" | "car";
   master_motorcycle_id?: number | null;
   brand_manual?: string;
   series_manual?: string;
@@ -164,6 +165,8 @@ export async function addGarageMotorcycle(payload: {
   transmission?: string;
   category?: string;
   plate_number?: string;
+  tax_due_date?: string | null;
+  tax_reminder_enabled?: boolean;
   avg_daily_mileage?: number;
   is_primary?: boolean;
 }): Promise<GarageMotorcycle> {
@@ -176,6 +179,7 @@ export async function addGarageMotorcycle(payload: {
 export async function updateGarageMotorcycle(
   garageId: string,
   payload: Partial<{
+    vehicle_type: "motorbike" | "car";
     master_motorcycle_id: number | null;
     brand_manual: string;
     series_manual: string;
@@ -186,6 +190,9 @@ export async function updateGarageMotorcycle(
     transmission: string;
     category: string;
     plate_number: string;
+    tax_due_date: string | null;
+    clear_tax_due_date: boolean;
+    tax_reminder_enabled: boolean;
     avg_daily_mileage: number;
     is_primary: boolean;
     engine_spec: string;
@@ -1109,17 +1116,23 @@ export interface LeaderboardEntry {
 
 export interface LeaderboardResponse {
   snapshot_date: string;
+  vehicle_type?: "motorbike" | "car" | string;
   refreshed_at: string;
   next_refresh_wib: string;
   entries: LeaderboardEntry[];
 }
 
 export type LeaderboardPeriod = "daily" | "weekly" | "monthly" | "all_time";
+export type LeaderboardVehicleType = "motorbike" | "car";
 
 export async function fetchPublicLeaderboard(
   period: LeaderboardPeriod = "all_time",
+  vehicleType: LeaderboardVehicleType = "motorbike",
 ): Promise<LeaderboardResponse> {
-  const qs = period && period !== "all_time" ? `?period=${encodeURIComponent(period)}` : "";
+  const params = new URLSearchParams();
+  if (period && period !== "all_time") params.set("period", period);
+  if (vehicleType && vehicleType !== "motorbike") params.set("vehicle_type", vehicleType);
+  const qs = params.toString() ? `?${params.toString()}` : "";
   const res = await fetch(`${getApiBaseUrl()}/leaderboard${qs}`, {
     headers: { Accept: "application/json" },
   });
@@ -1273,6 +1286,9 @@ export interface AdminTripRecordItem {
   title: string;
   status: string;
   visibility: string;
+  vehicle_type?: "motorbike" | "car" | string;
+  vehicle_type_suspect?: boolean;
+  suspect_reason?: string | null;
   start_time: string;
   end_time?: string | null;
   total_distance_km: number;
@@ -1325,6 +1341,9 @@ export interface AdminTripDetailRecord {
   title: string;
   status: string;
   visibility: string;
+  vehicle_type?: "motorbike" | "car" | string;
+  vehicle_type_suspect?: boolean;
+  suspect_reason?: string | null;
   start_time: string;
   end_time?: string | null;
   total_distance_km: number;

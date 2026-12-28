@@ -2,7 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Award,
+  Bike,
   Camera,
+  Car,
   Check,
   Edit3,
   Gauge,
@@ -1231,8 +1233,13 @@ function ProfilePage() {
                         </div>
                       )}
                       <div>
-                        <div className="text-xs uppercase text-muted-foreground">
-                          {bike.brand_name}
+                        <div className="flex items-center gap-1.5 text-xs uppercase text-muted-foreground">
+                          {bike.vehicle_type === "car" ? (
+                            <Car className="size-3.5 text-primary" />
+                          ) : (
+                            <Bike className="size-3.5 text-primary" />
+                          )}
+                          <span>{bike.brand_name}</span>
                         </div>
                         <h4 className="font-display text-xl font-bold text-foreground">
                           {bike.series_name}
@@ -1293,7 +1300,12 @@ function ProfilePage() {
                           {new Date(post.created_at).toLocaleDateString()}
                         </span>
                         {(post.motorcycle_label || post.bike_label) && (
-                          <span className="rounded bg-secondary/80 px-2 py-0.5 text-[10px] text-primary border border-border">
+                          <span className="inline-flex items-center gap-1 rounded bg-secondary/80 px-2 py-0.5 text-[10px] text-primary border border-border">
+                            {post.vehicle_type === "car" ? (
+                              <Car className="size-3" />
+                            ) : (
+                              <Bike className="size-3" />
+                            )}
                             {post.motorcycle_label || post.bike_label}
                           </span>
                         )}

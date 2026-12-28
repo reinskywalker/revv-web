@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Award, Compass, Crown, Flame, MapPin, RefreshCw, Search, Trophy } from "lucide-react";
+import { Award, Bike, Car, Compass, Crown, Flame, MapPin, RefreshCw, Search, Trophy } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { RevvAvatar, VerifiedCheckBadge } from "@/components/revv/RevvAvatar";
 import {
@@ -10,6 +10,7 @@ import {
   type LeaderboardEntry,
   type LeaderboardPeriod,
   type LeaderboardResponse,
+  type LeaderboardVehicleType,
   updateMyPreferences,
 } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
@@ -55,6 +56,7 @@ function LeaderboardPage() {
   const [error, setError] = useState<string | null>(null);
   const [metric, setMetric] = useState<SortMetric>("distance");
   const [period, setPeriod] = useState<LeaderboardPeriod>("all_time");
+  const [vehicleType, setVehicleType] = useState<LeaderboardVehicleType>("motorbike");
   const [search, setSearch] = useState("");
   const [optIn, setOptIn] = useState(true);
   const [changesRemaining, setChangesRemaining] = useState(2);
@@ -136,14 +138,14 @@ function LeaderboardPage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetchPublicLeaderboard(period);
+      const res = await fetchPublicLeaderboard(period, vehicleType);
       setData(res);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load leaderboard.");
     } finally {
       setLoading(false);
     }
-  }, [period]);
+  }, [period, vehicleType]);
 
   useEffect(() => {
     void loadLeaderboard();
@@ -196,6 +198,34 @@ function LeaderboardPage() {
       >
         {/* Header Banner */}
         <div className="rounded-2xl border border-border bg-card/80 p-6 sm:p-8 shadow-xl">
+          <div className="mb-4 inline-flex items-center gap-1 rounded-xl border border-border bg-secondary/50 p-1">
+            <button
+              type="button"
+              onClick={() => setVehicleType("motorbike")}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-bold transition",
+                vehicleType === "motorbike"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <Bike className="size-3.5" />
+              Motorbikes
+            </button>
+            <button
+              type="button"
+              onClick={() => setVehicleType("car")}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-bold transition",
+                vehicleType === "car"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <Car className="size-3.5" />
+              Cars
+            </button>
+          </div>
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">

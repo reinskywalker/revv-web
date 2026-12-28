@@ -852,14 +852,29 @@ export function AdminMasterDataPanel({
                     )}
                   </div>
                   <div className="flex items-center gap-2">
-                    <input
-                      type="text"
-                      value={draft}
-                      onChange={(e) =>
-                        setSettingDrafts((prev) => ({ ...prev, [gs.id]: e.target.value }))
-                      }
-                      className="w-28 rounded-lg border border-input bg-card px-3 py-2 text-sm font-bold text-center"
-                    />
+                    {gs.setting_key === "achievement_milestone_vehicle_scope" ||
+                    gs.setting_key === "achievement_leaderboard_vehicle_scope" ? (
+                      <select
+                        value={draft}
+                        onChange={(e) =>
+                          setSettingDrafts((prev) => ({ ...prev, [gs.id]: e.target.value }))
+                        }
+                        className="w-36 rounded-lg border border-input bg-card px-3 py-2 text-sm font-bold"
+                      >
+                        <option value="all">all</option>
+                        <option value="motorbike">motorbike</option>
+                        <option value="car">car</option>
+                      </select>
+                    ) : (
+                      <input
+                        type="text"
+                        value={draft}
+                        onChange={(e) =>
+                          setSettingDrafts((prev) => ({ ...prev, [gs.id]: e.target.value }))
+                        }
+                        className="w-28 rounded-lg border border-input bg-card px-3 py-2 text-sm font-bold text-center"
+                      />
+                    )}
                     <button
                       type="button"
                       onClick={async () => {

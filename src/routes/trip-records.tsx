@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
+  AlertTriangle,
+  Bike,
+  Car,
   ChevronDown,
   ChevronRight,
   Clock,
@@ -302,8 +305,34 @@ function AdminTripRecordsPage() {
                             </div>
                           </td>
                           <td className="py-3.5 px-4 max-w-xs">
-                            <div className="font-display font-bold text-foreground truncate">
-                              {trip.title}
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-display font-bold text-foreground truncate">
+                                {trip.title}
+                              </span>
+                              <span
+                                className={cn(
+                                  "inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase shrink-0",
+                                  trip.vehicle_type === "car"
+                                    ? "bg-sky-500/15 text-sky-400 border border-sky-500/30"
+                                    : "bg-secondary text-muted-foreground border border-border",
+                                )}
+                              >
+                                {trip.vehicle_type === "car" ? (
+                                  <Car className="size-3" />
+                                ) : (
+                                  <Bike className="size-3" />
+                                )}
+                                {trip.vehicle_type === "car" ? "Car" : "Bike"}
+                              </span>
+                              {trip.vehicle_type_suspect && (
+                                <span
+                                  title={trip.suspect_reason || "Flagged as possible car trip"}
+                                  className="inline-flex items-center gap-1 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-400 border border-amber-500/30 shrink-0"
+                                >
+                                  <AlertTriangle className="size-3" />
+                                  Suspect
+                                </span>
+                              )}
                             </div>
                             <div className="text-[11px] text-muted-foreground truncate">
                               {trip.origin_name || "Start"} &rarr;{" "}
@@ -476,9 +505,39 @@ function AdminTripRecordsPage() {
                             >
                               <div className="space-y-1.5">
                                 <div className="flex items-start justify-between gap-2">
-                                  <h4 className="font-display text-sm font-black text-foreground line-clamp-1">
-                                    {trip.title}
-                                  </h4>
+                                  <div className="min-w-0">
+                                    <h4 className="font-display text-sm font-black text-foreground line-clamp-1">
+                                      {trip.title}
+                                    </h4>
+                                    <div className="mt-1 flex flex-wrap items-center gap-1">
+                                      <span
+                                        className={cn(
+                                          "inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase",
+                                          trip.vehicle_type === "car"
+                                            ? "bg-sky-500/15 text-sky-400 border border-sky-500/30"
+                                            : "bg-secondary text-muted-foreground border border-border",
+                                        )}
+                                      >
+                                        {trip.vehicle_type === "car" ? (
+                                          <Car className="size-3" />
+                                        ) : (
+                                          <Bike className="size-3" />
+                                        )}
+                                        {trip.vehicle_type === "car" ? "Car" : "Bike"}
+                                      </span>
+                                      {trip.vehicle_type_suspect && (
+                                        <span
+                                          title={
+                                            trip.suspect_reason || "Flagged as possible car trip"
+                                          }
+                                          className="inline-flex items-center gap-1 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-400 border border-amber-500/30"
+                                        >
+                                          <AlertTriangle className="size-3" />
+                                          Suspect
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
                                   <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary shrink-0">
                                     {trip.total_distance_km.toFixed(2)} km
                                   </span>
