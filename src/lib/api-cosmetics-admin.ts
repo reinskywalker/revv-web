@@ -56,6 +56,7 @@ export interface AdminUpsertCosmeticPayload {
   required_consecutive_months?: number;
   price_idr?: number | null;
   price_usd_cents?: number | null;
+  google_play_sku?: string | null;
   is_verified_badge?: boolean;
   is_animated?: boolean;
   is_active?: boolean;
@@ -178,6 +179,7 @@ export async function updateAdminPlanPrice(
     label?: string | undefined;
     tagline?: string | undefined;
     limits_json?: Record<string, unknown> | undefined;
+    google_play_sku?: string | null | undefined;
     is_active?: boolean | undefined;
   },
 ): Promise<void> {

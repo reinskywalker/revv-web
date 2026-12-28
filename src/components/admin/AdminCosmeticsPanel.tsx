@@ -61,6 +61,7 @@ export function AdminCosmeticsPanel() {
   const [conditionTargetCode, setConditionTargetCode] = useState("");
   const [priceIdr, setPriceIdr] = useState("");
   const [priceUsdCents, setPriceUsdCents] = useState("");
+  const [googlePlaySku, setGooglePlaySku] = useState("");
   const [lottieRaw, setLottieRaw] = useState("");
   const [lottiePreview, setLottiePreview] = useState<Record<string, unknown> | null>(null);
   const [saving, setSaving] = useState(false);
@@ -89,6 +90,7 @@ export function AdminCosmeticsPanel() {
   const [planTagline, setPlanTagline] = useState("");
   const [planUsdCents, setPlanUsdCents] = useState("0");
   const [planIdrOverride, setPlanIdrOverride] = useState("");
+  const [planGooglePlaySku, setPlanGooglePlaySku] = useState("");
   const [planIsActive, setPlanIsActive] = useState(true);
   const [planLimits, setPlanLimits] = useState<Record<string, unknown>>({});
   const [savingPlanModal, setSavingPlanModal] = useState(false);
@@ -101,6 +103,7 @@ export function AdminCosmeticsPanel() {
     setPlanTagline(p.tagline);
     setPlanUsdCents(String(p.base_price_usd_cents));
     setPlanIdrOverride(p.idr_override_amount != null ? String(p.idr_override_amount) : "");
+    setPlanGooglePlaySku(p.google_play_sku ?? "");
     setPlanIsActive(p.is_active);
     setPlanLimits({ ...(p.limits_json ?? {}) });
   };
@@ -121,6 +124,7 @@ export function AdminCosmeticsPanel() {
         idr_override_amount: planIdrOverride.trim()
           ? Math.max(0, Number(planIdrOverride) || 0)
           : null,
+        google_play_sku: planGooglePlaySku.trim() || null,
         is_active: planIsActive,
         limits_json: planLimits,
       });
@@ -200,6 +204,7 @@ export function AdminCosmeticsPanel() {
     setConditionTargetCode("");
     setPriceIdr("");
     setPriceUsdCents("");
+    setGooglePlaySku("");
     setLottieRaw("");
     setLottiePreview(null);
   };
@@ -252,6 +257,7 @@ export function AdminCosmeticsPanel() {
         condition_target_code: conditionTargetCode.trim() || null,
         price_idr: priceIdr.trim() ? Number(priceIdr) : null,
         price_usd_cents: priceUsdCents.trim() ? Number(priceUsdCents) : null,
+        google_play_sku: googlePlaySku.trim() || null,
         is_animated: true,
         is_active: true,
         lottie_json: parsedLottie,
@@ -477,6 +483,9 @@ export function AdminCosmeticsPanel() {
                           setPriceUsdCents(
                             item.price_usd_cents != null ? String(item.price_usd_cents) : "",
                           );
+                          setGooglePlaySku(
+                            (item as { google_play_sku?: string | null }).google_play_sku ?? "",
+                          );
                           setLottieRaw("");
                           setLottiePreview(null);
                         }}
@@ -639,6 +648,22 @@ export function AdminCosmeticsPanel() {
                   className="mt-1 w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-sm"
                 />
               </div>
+            </div>
+
+            <div>
+              <label className="text-xs uppercase text-muted-foreground">
+                Google Play SKU (Optional Override)
+              </label>
+              <input
+                value={googlePlaySku}
+                onChange={(e) => setGooglePlaySku(e.target.value)}
+                placeholder={
+                  editingKind === "frame"
+                    ? "revv_frame_example"
+                    : "revv_badge_example"
+                }
+                className="mt-1 w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-sm font-mono"
+              />
             </div>
 
             <div>
@@ -880,6 +905,18 @@ export function AdminCosmeticsPanel() {
                 />
               </div>
             </div>
+          </div>
+
+          <div>
+            <label className="mb-1 block text-[11px] font-semibold uppercase text-muted-foreground">
+              Google Play SKU
+            </label>
+            <input
+              value={planGooglePlaySku}
+              onChange={(e) => setPlanGooglePlaySku(e.target.value)}
+              placeholder="e.g. revv_throttle_monthly"
+              className="w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 font-mono text-xs"
+            />
           </div>
 
           <div>

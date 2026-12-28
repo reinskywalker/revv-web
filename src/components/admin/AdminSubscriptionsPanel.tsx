@@ -27,13 +27,13 @@ const FALLBACK_TIERS: SubscriptionTierCatalogItem[] = [];
 function formatTierName(code: string): string {
   switch (code) {
     case "street":
-      return "REVV Street";
+      return "REVV Throttle";
     case "apex":
       return "REVV Apex";
     case "grand_tourer":
       return "REVV Grand Tourer";
     default:
-      return "REVV Rookie";
+      return "REVV Ignition";
   }
 }
 
@@ -286,7 +286,7 @@ export function AdminSubscriptionsPanel({
             {data?.total_count ?? 0}
           </p>
           <p className="mt-1 text-[11px] text-muted-foreground">
-            Feature limits deferred to billing launch
+            Live Google Play &amp; manual ledger
           </p>
         </div>
       </div>
@@ -322,7 +322,7 @@ export function AdminSubscriptionsPanel({
             className="rounded-lg border border-border bg-secondary/40 px-2.5 py-1.5 text-xs uppercase text-foreground"
           >
             <option value="all">All Tiers</option>
-            <option value="street">REVV Street</option>
+            <option value="street">REVV Throttle</option>
             <option value="apex">REVV Apex</option>
             <option value="grand_tourer">REVV Grand Tourer</option>
           </select>
