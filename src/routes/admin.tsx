@@ -282,7 +282,7 @@ function AdminPage() {
   const [adminNews, setAdminNews] = useState<NewsArticle[]>([]);
   const [adminBroadcasts, setAdminBroadcasts] = useState<BroadcastNotificationItem[]>([]);
 
-  // Maintenance & System Health state
+  // Maintenance & System Health + App Force Update state
   const [systemStatus, setSystemStatus] = useState<AdminSystemStatusRecord | null>(null);
   const [isMaintenance, setIsMaintenance] = useState(false);
   const [statusTitle, setStatusTitle] = useState("Under Scheduled Maintenance");
@@ -290,6 +290,13 @@ function AdminPage() {
     "We are performing scheduled maintenance and performance upgrades on REVV servers. Please wait a few moments.",
   );
   const [statusIcon, setStatusIcon] = useState("wrench");
+  const [minAppVersionAndroid, setMinAppVersionAndroid] = useState("1.0.0");
+  const [minAppVersionIos, setMinAppVersionIos] = useState("1.0.0");
+  const [storeUrlAndroid, setStoreUrlAndroid] = useState(
+    "https://play.google.com/store/apps/details?id=com.asteradigilabs.revv",
+  );
+  const [storeUrlIos, setStoreUrlIos] = useState("https://apps.apple.com");
+  const [updateNotes, setUpdateNotes] = useState("");
   const [isSavingStatus, setIsSavingStatus] = useState(false);
 
   // Broadcast push form inputs
@@ -451,6 +458,14 @@ function AdminPage() {
             setStatusTitle(sysStatus.title);
             setStatusMessage(sysStatus.message);
             setStatusIcon(sysStatus.icon);
+            setMinAppVersionAndroid(sysStatus.min_app_version_android || "1.0.0");
+            setMinAppVersionIos(sysStatus.min_app_version_ios || "1.0.0");
+            setStoreUrlAndroid(
+              sysStatus.store_url_android ||
+                "https://play.google.com/store/apps/details?id=com.asteradigilabs.revv",
+            );
+            setStoreUrlIos(sysStatus.store_url_ios || "https://apps.apple.com");
+            setUpdateNotes(sysStatus.update_notes || "");
           }
           cache.add("maintenance");
         }
@@ -485,12 +500,25 @@ function AdminPage() {
         title: statusTitle.trim(),
         message: statusMessage.trim(),
         icon: statusIcon.trim(),
+        min_app_version_android: minAppVersionAndroid.trim() || "1.0.0",
+        min_app_version_ios: minAppVersionIos.trim() || "1.0.0",
+        store_url_android: storeUrlAndroid.trim(),
+        store_url_ios: storeUrlIos.trim(),
+        update_notes: updateNotes.trim(),
       });
       setSystemStatus(updated);
       setIsMaintenance(updated.is_maintenance);
       setStatusTitle(updated.title);
       setStatusMessage(updated.message);
       setStatusIcon(updated.icon);
+      setMinAppVersionAndroid(updated.min_app_version_android || "1.0.0");
+      setMinAppVersionIos(updated.min_app_version_ios || "1.0.0");
+      setStoreUrlAndroid(
+        updated.store_url_android ||
+          "https://play.google.com/store/apps/details?id=com.asteradigilabs.revv",
+      );
+      setStoreUrlIos(updated.store_url_ios || "https://apps.apple.com");
+      setUpdateNotes(updated.update_notes || "");
       setNotice(
         updated.is_maintenance
           ? "System status updated: MAINTENANCE MODE ACTIVE. Non-administrators are blocked from signing in."
@@ -1188,6 +1216,105 @@ function AdminPage() {
                     Status endpoint: <code className="text-primary font-bold">GET /health</code> &{" "}
                     <code className="text-primary font-bold">GET /api/v1/health</code>
                   </p>
+                </div>
+              </div>
+
+              {/* App Version & Force Update Control */}
+              <div className="hud-card space-y-5 p-6">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <h4 className="font-display text-lg font-bold tracking-tight text-foreground">
+                      Mobile App Force Update &amp; Minimum Version
+                    </h4>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      Normal Play Store releases automatically prompt riders with a Soft Update via
+                      Google Play In-App Updates — zero backend edits needed. Only raise these
+                      minimum versions when an older build must be blocked.
+                    </p>
+                  </div>
+                  <span className="shrink-0 self-start rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-400">
+                    Auto Play Core Active
+                  </span>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      Min Android Version (SemVer)
+                    </label>
+                    <input
+                      type="text"
+                      value={minAppVersionAndroid}
+                      onChange={(e) => setMinAppVersionAndroid(e.target.value)}
+                      placeholder="1.0.0"
+                      className="w-full rounded-lg border border-input bg-secondary/40 px-3.5 py-2.5 font-mono text-sm text-foreground focus:border-primary focus:outline-none"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      Min iOS Version (SemVer)
+                    </label>
+                    <input
+                      type="text"
+                      value={minAppVersionIos}
+                      onChange={(e) => setMinAppVersionIos(e.target.value)}
+                      placeholder="1.0.0"
+                      className="w-full rounded-lg border border-input bg-secondary/40 px-3.5 py-2.5 font-mono text-sm text-foreground focus:border-primary focus:outline-none"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      Google Play Store URL
+                    </label>
+                    <input
+                      type="url"
+                      value={storeUrlAndroid}
+                      onChange={(e) => setStoreUrlAndroid(e.target.value)}
+                      placeholder="https://play.google.com/store/apps/details?id=com.asteradigilabs.revv"
+                      className="w-full rounded-lg border border-input bg-secondary/40 px-3.5 py-2.5 font-mono text-xs text-foreground focus:border-primary focus:outline-none"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      Apple App Store URL
+                    </label>
+                    <input
+                      type="url"
+                      value={storeUrlIos}
+                      onChange={(e) => setStoreUrlIos(e.target.value)}
+                      placeholder="https://apps.apple.com"
+                      className="w-full rounded-lg border border-input bg-secondary/40 px-3.5 py-2.5 font-mono text-xs text-foreground focus:border-primary focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Optional Release / Force Update Notes
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={updateNotes}
+                    onChange={(e) => setUpdateNotes(e.target.value)}
+                    placeholder="Optional message shown inside the Force Update modal (leave empty for default safety message)."
+                    className="w-full rounded-lg border border-input bg-secondary/40 px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
+                  />
+                </div>
+
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    disabled={isSavingStatus}
+                    onClick={() => void handleSaveSystemStatus()}
+                    className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 disabled:opacity-60"
+                  >
+                    {isSavingStatus ? (
+                      <Loader2 className="size-4 animate-spin" />
+                    ) : (
+                      <Send className="size-4" />
+                    )}
+                    <span>{isSavingStatus ? "Saving Policy…" : "Save Version Policy"}</span>
+                  </button>
                 </div>
               </div>
             </div>

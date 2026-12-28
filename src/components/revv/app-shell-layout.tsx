@@ -956,10 +956,10 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
               </button>
             </div>
 
-            <nav className="flex-1 overflow-y-auto px-2.5 py-4 space-y-5">
+            <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
               {activeRailSection.groups.map((group) => (
-                <div key={group.id} className="space-y-1">
-                  <div className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
+                <div key={group.id} className="space-y-1.5">
+                  <div className="px-2.5 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground/75">
                     {group.label.replace(/^CMS · /, "")}
                   </div>
                   <div className="space-y-0.5">
@@ -972,13 +972,18 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
                           to={item.to}
                           search={item.search as never}
                           className={cn(
-                            "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] transition-colors",
+                            "flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13.5px] leading-snug transition-colors",
                             active
-                              ? "bg-primary/14 font-semibold text-primary"
+                              ? "bg-primary/14 font-semibold text-primary shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_22%,transparent)]"
                               : "font-medium text-foreground/80 hover:bg-secondary/80 hover:text-foreground",
                           )}
                         >
-                          <Icon className="size-4 shrink-0" />
+                          <Icon
+                            className={cn(
+                              "size-4 shrink-0",
+                              active ? "text-primary" : "text-muted-foreground",
+                            )}
+                          />
                           <span className="truncate">{item.label}</span>
                         </Link>
                       );
@@ -1028,11 +1033,13 @@ export function AppShellLayout({ children }: AppShellLayoutProps) {
                 <PanelLeftOpen className="size-4" />
               </button>
             )}
-            <span className="font-semibold text-muted-foreground">
+            <span className="text-[13px] font-medium text-muted-foreground">
               {activeRailSection?.label ?? "Workspace"}
             </span>
-            <ChevronRight className="size-3.5 text-border" />
-            <span className="font-bold text-foreground">{activeNavLabel}</span>
+            <ChevronRight className="size-3.5 text-muted-foreground/50" />
+            <span className="font-display text-[13.5px] font-bold text-foreground">
+              {activeNavLabel}
+            </span>
           </div>
 
           <div className="flex items-center gap-2">

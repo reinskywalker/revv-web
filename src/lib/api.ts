@@ -839,6 +839,11 @@ export interface SystemStatusConfig {
   title: string;
   message: string;
   icon: string;
+  min_app_version_android?: string;
+  min_app_version_ios?: string;
+  store_url_android?: string;
+  store_url_ios?: string;
+  update_notes?: string | null;
   updated_by?: string | null;
   updated_at?: string;
 }
@@ -906,6 +911,11 @@ export async function updateAdminSystemStatus(payload: {
   title?: string;
   message?: string;
   icon?: string;
+  min_app_version_android?: string;
+  min_app_version_ios?: string;
+  store_url_android?: string;
+  store_url_ios?: string;
+  update_notes?: string;
 }): Promise<SystemStatusConfig> {
   return authRequest<SystemStatusConfig>("/admin/system/status", {
     method: "PUT",
@@ -1160,6 +1170,17 @@ export interface DeviceBreakdownItem {
   user_count: number;
 }
 
+export interface CityBreakdownItem {
+  city: string;
+  country: string;
+  user_count: number;
+}
+
+export interface LabelCountItem {
+  label: string;
+  count: number;
+}
+
 export interface RecentLoginLogItem {
   id: string;
   user_id: string;
@@ -1172,6 +1193,9 @@ export interface RecentLoginLogItem {
   device_series?: string | null;
   device_os?: string | null;
   app_version?: string | null;
+  login_city?: string | null;
+  login_country?: string | null;
+  locale?: string | null;
   created_at: string;
 }
 
@@ -1193,6 +1217,11 @@ export interface UserTelemetryMetricItem {
   last_device_series?: string | null;
   last_device_os?: string | null;
   last_auth_method?: string | null;
+  last_login_city?: string | null;
+  last_login_country?: string | null;
+  last_locale?: string | null;
+  last_theme_mode?: string | null;
+  last_screen_res?: string | null;
   total_trips: number;
   total_distance_km: number;
   max_speed_kmh: number;
@@ -1224,6 +1253,9 @@ export interface AdminAnalyticsResponse {
   top_brands: Array<{ brand: string; count: number }>;
   platform_breakdown?: PlatformBreakdownItem[];
   device_breakdown?: DeviceBreakdownItem[];
+  city_breakdown?: CityBreakdownItem[];
+  app_version_breakdown?: LabelCountItem[];
+  locale_breakdown?: LabelCountItem[];
   recent_login_logs?: RecentLoginLogItem[];
   user_metrics: UserTelemetryMetricItem[];
 }
