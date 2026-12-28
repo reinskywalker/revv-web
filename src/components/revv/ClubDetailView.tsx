@@ -181,7 +181,7 @@ export function ClubDetailView({ communityId }: ClubDetailViewProps) {
         Boolean(user?.id && data.community.owner_id === user.id);
 
       if (!isPrivate || approved) {
-        const clubPosts = await fetchCommunityPosts(communityId).catch(() => []);
+        const clubPosts = await fetchCommunityPosts(data.community.id).catch(() => []);
         setPosts(clubPosts);
       } else {
         setPosts([]);
@@ -192,7 +192,12 @@ export function ClubDetailView({ communityId }: ClubDetailViewProps) {
         // Fetch summary from list so user sees club name, avatar & join request status
         try {
           const all = await fetchCommunities();
-          const found = all.find((c) => c.id === communityId) || null;
+          const found =
+            all.find(
+              (c) =>
+                c.id === communityId ||
+                (c.slug && c.slug.toLowerCase() === communityId.toLowerCase()),
+            ) || null;
           setFallbackSummary(found);
         } catch {
           // keep minimal private gate
@@ -210,6 +215,7 @@ export function ClubDetailView({ communityId }: ClubDetailViewProps) {
   }, [loadClub]);
 
   const community = detail?.community ?? fallbackSummary;
+  const resolvedClubId = community?.id ?? communityId;
   const isOwner = Boolean(user?.id && community && community.owner_id === user.id);
   const isApproved = Boolean(community && (isOwner || isApprovedMemberStatus(community.my_status)));
   const isPending = Boolean(community && isPendingMemberStatus(community.my_status));
@@ -236,14 +242,14 @@ export function ClubDetailView({ communityId }: ClubDetailViewProps) {
 
   // Auto-load club event queue when opened via notification (?tab=events&queue=1)
   useEffect(() => {
-    if (activeTab === "events" && showEventQueue && isApproved) {
+    if (activeTab === "events" && showEventQueue && isApproved && community?.id) {
       setLoadingQueue(true);
-      void fetchClubEventQueue(communityId)
+      void fetchClubEventQueue(resolvedClubId)
         .then(setQueuedEvents)
         .catch(() => setQueuedEvents([]))
         .finally(() => setLoadingQueue(false));
     }
-  }, [activeTab, showEventQueue, isApproved, communityId]);
+  }, [activeTab, showEventQueue, isApproved, resolvedClubId, community?.id]);
 
   // Auto-select first channel when entering channels tab
   useEffect(() => {
@@ -258,10 +264,10 @@ export function ClubDetailView({ communityId }: ClubDetailViewProps) {
   }, [activeTab, sortedChannels, selectedChannelId]);
 
   useEffect(() => {
-    if (activeTab !== "channels" || !selectedChannelId || !isApproved) return;
+    if (activeTab !== "channels" || !selectedChannelId || !isApproved || !community?.id) return;
     let active = true;
     setMessagesLoading(true);
-    fetchChannelMessages(communityId, selectedChannelId)
+    fetchChannelMessages(resolvedClubId, selectedChannelId)
       .then((list) => {
         if (active) setMessages(list);
       })
@@ -274,11 +280,12 @@ export function ClubDetailView({ communityId }: ClubDetailViewProps) {
     return () => {
       active = false;
     };
-  }, [activeTab, selectedChannelId, communityId, isApproved]);
+  }, [activeTab, selectedChannelId, resolvedClubId, isApproved, community?.id]);
 
   const handleCopyClubLink = async () => {
     if (typeof window === "undefined") return;
-    const shareUrl = `${window.location.origin}/clubs/${communityId}`;
+    const shareSegment = community?.slug?.trim() || resolvedClubId;
+    const shareUrl = `${window.location.origin}/clubs/${encodeURIComponent(shareSegment)}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopiedUrl(true);

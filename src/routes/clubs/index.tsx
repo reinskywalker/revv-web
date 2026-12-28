@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildPageSeo } from "@/lib/seo";
-import { Globe, Loader2, Lock, MapPin, Search, Users } from "lucide-react";
+import { Crown, Globe, Loader2, Lock, MapPin, Search, Sparkles, Users } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
+import { VerifiedCheckBadge } from "@/components/revv/RevvAvatar";
 import { resolveMediaUrl } from "@/lib/api";
 import { fetchCommunities, type CommunitySummary } from "@/lib/api-rider";
 import { useAuth } from "@/lib/auth-context";
@@ -50,14 +51,24 @@ function ClubMediaBanner({
 function ClubMediaAvatar({
   name,
   avatarUrl,
+  frameCode,
 }: {
   name: string;
   avatarUrl?: string | null | undefined;
+  frameCode?: string | null | undefined;
 }) {
   const [imgErr, setImgErr] = useState(false);
   const resolved = avatarUrl ? resolveMediaUrl(avatarUrl) : null;
+  const hasFlame = Boolean(frameCode && frameCode.trim().length > 0);
   return (
-    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-4 border-card bg-secondary shadow-md">
+    <div
+      className={cn(
+        "h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-4 bg-secondary shadow-md",
+        hasFlame
+          ? "border-amber-400 ring-2 ring-orange-500/70 shadow-orange-500/30"
+          : "border-card",
+      )}
+    >
       {resolved && !imgErr ? (
         <img
           src={resolved}
@@ -274,8 +285,13 @@ function ClubsDirectoryPage() {
                   <Link
                     key={club.id}
                     to="/clubs/$id"
-                    params={{ id: club.id }}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:border-primary/45 hover:shadow-md"
+                    params={{ id: club.slug?.trim() || club.id }}
+                    className={cn(
+                      "group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:border-primary/45 hover:shadow-md",
+                      club.has_gold_crest
+                        ? "border-amber-500/45"
+                        : "border-border",
+                    )}
                   >
                     <ClubMediaBanner
                       name={club.name}
@@ -286,25 +302,51 @@ function ClubsDirectoryPage() {
                     {/* Card Body (relative z-10 keeps avatar cleanly above banner) */}
                     <div className="relative z-10 flex flex-1 flex-col px-5 pb-5">
                       <div className="-mt-8 flex items-end justify-between gap-2">
-                        <ClubMediaAvatar name={club.name} avatarUrl={club.avatar_url} />
+                        <ClubMediaAvatar
+                          name={club.name}
+                          avatarUrl={club.avatar_url}
+                          frameCode={club.club_frame_code}
+                        />
 
-                        {(isMember || isPending) && (
-                          <span
-                            className={cn(
-                              "mb-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold",
-                              isMember
-                                ? "border-primary/40 bg-primary/15 text-primary"
-                                : "border-amber-500/40 bg-amber-500/15 text-amber-600 dark:text-amber-300",
-                            )}
-                          >
-                            {isMember ? "Member" : "Pending"}
+                        <div className="mb-1 flex flex-wrap items-center justify-end gap-1.5">
+                          {club.is_featured && (
+                            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/45 bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-300">
+                              <Sparkles className="h-3 w-3" />
+                              Featured
+                            </span>
+                          )}
+                          {club.has_gold_crest && (
+                            <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-400/15 px-2 py-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-300">
+                              <Crown className="h-3 w-3" />
+                              Gold
+                            </span>
+                          )}
+                          {(isMember || isPending) && (
+                            <span
+                              className={cn(
+                                "rounded-full border px-2.5 py-0.5 text-xs font-semibold",
+                                isMember
+                                  ? "border-primary/40 bg-primary/15 text-primary"
+                                  : "border-amber-500/40 bg-amber-500/15 text-amber-600 dark:text-amber-300",
+                              )}
+                            >
+                              {isMember ? "Member" : "Pending"}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                        <h2 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
+                          {club.name}
+                        </h2>
+                        {club.is_verified_club && <VerifiedCheckBadge size={16} />}
+                        {club.custom_tag && (
+                          <span className="rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">
+                            {club.custom_tag}
                           </span>
                         )}
                       </div>
-
-                      <h2 className="mt-3 text-lg font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
-                        {club.name}
-                      </h2>
 
                       <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted-foreground line-clamp-2">
                         {club.description?.trim() || "Motorcycle club on REVV."}
