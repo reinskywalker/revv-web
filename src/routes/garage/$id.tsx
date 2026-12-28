@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { buildPageSeo } from "@/lib/seo";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -49,9 +50,13 @@ import {
 import { useAuth } from "@/lib/auth-context";
 
 export const Route = createFileRoute("/garage/$id")({
-  head: () => ({
-    meta: [{ title: "Garage Log — REVV" }],
-  }),
+  head: ({ params }) =>
+    buildPageSeo({
+      title: "Garage Log — REVV",
+      description: "Motorcycle maintenance log, service schedule, and telemetry on REVV.",
+      path: `/garage/${encodeURIComponent(params.id)}`,
+      noIndex: true,
+    }),
   component: GarageDetailPage,
 });
 

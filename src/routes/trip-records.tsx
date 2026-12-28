@@ -28,18 +28,17 @@ import {
 } from "@/lib/api";
 import { formatDateTime, formatDuration } from "@/lib/date";
 import { cn, getErrorMessage, isAdminRole } from "@/lib/utils";
+import { buildPageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/trip-records")({
-  head: () => ({
-    meta: [
-      { title: "Rider Trip Records & Telemetry Inspector — REVV Admin" },
-      {
-        name: "description",
-        content:
-          "Administrator trip logbook inspector with recent rides, per-rider expandable trip cards, and interactive GPS map & telemetry modal.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "Rider Trip Records & Telemetry Inspector — REVV Admin",
+      description:
+        "Administrator trip logbook inspector with recent rides, per-rider expandable trip cards, and interactive GPS map & telemetry modal.",
+      path: "/trip-records",
+      noIndex: true,
+    }),
   component: AdminTripRecordsPageGuard,
 });
 

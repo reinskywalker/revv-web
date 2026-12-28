@@ -33,11 +33,21 @@ import {
 import { useAuth } from "@/lib/auth-context";
 import { formatRelativeTime } from "@/lib/date";
 import { getErrorMessage } from "@/lib/utils";
+import { buildBreadcrumbJsonLd, buildPageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/rides")({
-  head: () => ({
-    meta: [{ title: "Rides, Clubs & Support — REVV" }],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "Motorcycle Rides, Clubs & Events Hub — REVV",
+      description:
+        "Browse motorcycle clubs, weekend ride events, group ride schedules, and trip logs on REVV.",
+      path: "/rides",
+      keywords: "motorcycle rides, group ride events, sunmori schedule, motorcycle clubs, REVV rides",
+      jsonLd: buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Rides", path: "/rides" },
+      ]),
+    }),
   component: RidesHubPage,
 });
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { buildPageSeo } from "@/lib/seo";
 import { CalendarClock, Globe, Loader2, Save } from "lucide-react";
 import { RequireRole } from "@/components/revv/RequireRole";
 import { WysiwygBannerEditor } from "@/components/shared/WysiwygBannerEditor";
@@ -14,9 +15,13 @@ import {
 import { canAccessPartnerPortal } from "@/lib/utils";
 
 export const Route = createFileRoute("/partner/programs/create")({
-  head: () => ({
-    meta: [{ title: "Create Booking Pass Program — REVV Partner Portal" }],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "Create Booking Pass Program — REVV Partner Portal",
+      description: "Create a partner booking pass program on REVV.",
+      path: "/partner/programs/create",
+      noIndex: true,
+    }),
   component: CreatePartnerProgramGuard,
 });
 

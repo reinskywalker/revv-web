@@ -58,9 +58,37 @@ import {
 } from "@/lib/cosmetics-cache";
 import { compressImageToTarget } from "@/lib/image-compress";
 import { useAuth } from "@/lib/auth-context";
+import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildPageSeo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/id/$username")({
+  head: ({ params }) => {
+    const cleanHandle = params.username.replace(/^@+/, "");
+    const path = `/id/${encodeURIComponent(cleanHandle)}`;
+    return buildPageSeo({
+      title: `@${cleanHandle} — Rider Profile & Digital Garage | REVV`,
+      description: `View @${cleanHandle}'s motorcycle profile, verified ride telemetry, badges, and Digital Garage on REVV.`,
+      path,
+      ogType: "profile",
+      jsonLd: [
+        buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: `@${cleanHandle}`, path },
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          name: `@${cleanHandle} on REVV`,
+          url: buildCanonicalUrl(path),
+          mainEntity: {
+            "@type": "Person",
+            alternateName: `@${cleanHandle}`,
+            url: buildCanonicalUrl(path),
+          },
+        },
+      ],
+    });
+  },
   component: ProfilePage,
 });
 

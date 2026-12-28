@@ -71,42 +71,61 @@ import {
 } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { useI18n } from "@/lib/i18n";
+import { buildBreadcrumbJsonLd, buildPageSeo } from "@/lib/seo";
 import { formatRelativeTime } from "@/lib/date";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "REVV Web — Friendly Neighborhood Riding Companion" },
-      {
-        name: "description",
-        content:
-          "REVV Web is the motorcycle portal for neighborhood crews: turn-by-turn HUD navigation, rider feed, clubs, group voice intercom, and digital garage telemetry.",
-      },
-      { property: "og:site_name", content: "REVV Web" },
-      { property: "og:title", content: "REVV Web — Friendly Neighborhood Riding Companion" },
-      {
-        property: "og:description",
-        content:
-          "The riding companion for neighborhood crews: turn-by-turn navigation, rider feed, communities, group voice, and a digital garage. Start rides, share routes, and stay connected.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://revv.one" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "REVV — Friendly Neighborhood Riding Companion" },
-      {
-        name: "twitter:description",
-        content:
-          "Turn-by-turn navigation, crew feeds, communities, group voice, and a digital garage. Every road has a story.",
-      },
-      {
-        name: "keywords",
-        content:
-          "REVV, revv.one, riding companion, motorcycle navigation, turn by turn HUD, motorcycle garage, rider community, intercom",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://revv.one" }],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "REVV — Motorcycle GPS Navigation, Group Voice Intercom & Digital Garage",
+      description:
+        "REVV is the Friendly Neighborhood Riding Companion for motorcycle riders: turn-by-turn HUD navigation, low-latency group voice intercom, riding clubs, 3D ride replays, and Digital Garage telemetry.",
+      path: "/",
+      keywords:
+        "REVV, revv.one, motorcycle GPS navigation, motorcycle riding app, group voice intercom motorcycle, digital garage motorcycle, riding clubs Indonesia, sunmori app, turn by turn HUD, rider community",
+      jsonLd: [
+        buildBreadcrumbJsonLd([{ name: "Home", path: "/" }]),
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "What is REVV Riding Companion?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "REVV is an all-in-one motorcycle riding companion app combining turn-by-turn HUD navigation, low-latency group voice intercom with noise suppression, live pack tracking, riding clubs, and a Digital Garage for bike maintenance.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Does REVV group voice intercom work with Bluetooth helmet headsets?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes. REVV group voice intercom works with standard Bluetooth helmet headsets and phones, with adaptive noise suppression built to filter wind and loud exhaust rumble.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Can I track motorcycle maintenance and odometer mileage in REVV?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes. REVV Digital Garage automatically syncs verified GPS ride distance to your bike odometer and helps you track oil changes, tires, brake pads, and service logs.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Is REVV free to use?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes. Core riding features including GPS navigation, ride logging, Digital Garage, rider feeds, and motorcycle clubs are free, with optional rider plans available inside the mobile app.",
+              },
+            },
+          ],
+        },
+      ],
+    }),
   component: HomePage,
 });
 

@@ -7,17 +7,28 @@ import { fetchLegalDocuments, type LegalDocumentItem } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { useI18n, type WebLocale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { buildBreadcrumbJsonLd, buildPageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/legal/$slug")({
-  head: () => ({
-    meta: [
-      { title: "Legal Document — REVV" },
-      {
-        name: "description",
-        content: "Official REVV privacy, compliance, and rider legal documentation.",
-      },
-    ],
-  }),
+  head: ({ params }) => {
+    const slug = params.slug;
+    const readable = slug
+      .split("-")
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+    const path = `/legal/${encodeURIComponent(slug)}`;
+    return buildPageSeo({
+      title: `${readable || "Legal Document"} — REVV`,
+      description: `Official REVV ${readable || "legal"} policy, rider terms, and compliance documentation.`,
+      path,
+      jsonLd: buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Privacy & Legal", path: "/privacy" },
+        { name: readable || "Legal Document", path },
+      ]),
+    });
+  },
   component: LegalDocumentDetailPage,
 });
 

@@ -20,18 +20,17 @@ import {
   type VerifyPartnerPassResponse,
 } from "@/lib/api-partners";
 import { canAccessPartnerPortal } from "@/lib/utils";
+import { buildPageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/partner/dashboard")({
-  head: () => ({
-    meta: [
-      { title: "Partner Portal — REVV Web" },
-      {
-        name: "description",
-        content:
-          "Manage REVV Partner Booking Pass programs, telemetry impressions, and pass verification.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "Partner Portal — REVV Web",
+      description:
+        "Manage REVV Partner Booking Pass programs, telemetry impressions, and pass verification.",
+      path: "/partner/dashboard",
+      noIndex: true,
+    }),
   component: PartnerDashboardGuard,
 });
 

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildPageSeo } from "@/lib/seo";
 import { Globe, Loader2, Lock, MapPin, Search, Users } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { resolveMediaUrl } from "@/lib/api";
@@ -74,15 +75,28 @@ function ClubMediaAvatar({
 }
 
 export const Route = createFileRoute("/clubs/")({
-  head: () => ({
-    meta: [
-      { title: "Clubs Directory — REVV" },
-      {
-        name: "description",
-        content: "Discover motorcycle clubs, public riding groups, and private crews on REVV.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "Motorcycle Clubs & Riding Communities Directory — REVV",
+      description:
+        "Discover verified motorcycle clubs, Sunday ride crews, and local touring communities on REVV.",
+      path: "/clubs",
+      keywords:
+        "motorcycle clubs, riding communities, sunmori club, touring community, biker groups, REVV clubs",
+      jsonLd: [
+        buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Clubs", path: "/clubs" },
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "REVV Motorcycle Clubs Directory",
+          url: buildCanonicalUrl("/clubs"),
+          description: "Directory of motorcycle clubs and riding communities on REVV.",
+        },
+      ],
+    }),
   component: ClubsDirectoryPage,
 });
 

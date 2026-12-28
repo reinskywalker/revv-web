@@ -3,18 +3,21 @@ import { ArrowLeft, Smartphone } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { useAuth } from "@/lib/auth-context";
 import { useI18n, type WebLocale } from "@/lib/i18n";
+import { buildBreadcrumbJsonLd, buildPageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/plans")({
-  head: () => ({
-    meta: [
-      { title: "REVV — Available in the Mobile App" },
-      {
-        name: "description",
-        content:
-          "REVV rider memberships and profile cosmetics are available exclusively inside the REVV mobile app.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "REVV Rider Plans & Cosmetics — Available in the Mobile App",
+      description:
+        "Learn about REVV rider memberships, Club Boosts, and animated profile cosmetics managed inside the REVV Android & iOS app.",
+      path: "/plans",
+      keywords: "REVV plans, REVV Throttle, REVV Apex, REVV Grand Tourer, motorcycle app plans",
+      jsonLd: buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Plans", path: "/plans" },
+      ]),
+    }),
   component: MobileOnlyPlansNotice,
 });
 

@@ -1,12 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { buildBreadcrumbJsonLd, buildPageSeo } from "@/lib/seo";
 import { ClubDetailView } from "@/components/revv/ClubDetailView";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { useAuth } from "@/lib/auth-context";
 
 export const Route = createFileRoute("/clubs/$id")({
-  head: () => ({
-    meta: [{ title: "Club Detail — REVV" }],
-  }),
+  head: ({ params }) =>
+    buildPageSeo({
+      title: "Motorcycle Club Profile & Events — REVV",
+      description:
+        "Explore club rides, members, announcements, and upcoming touring events on REVV.",
+      path: `/clubs/${encodeURIComponent(params.id)}`,
+      jsonLd: buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Clubs", path: "/clubs" },
+        { name: "Club Detail", path: `/clubs/${encodeURIComponent(params.id)}` },
+      ]),
+    }),
   component: ClubDetailRoutePage,
 });
 

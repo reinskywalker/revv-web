@@ -1,18 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Compass, ShieldCheck, Smartphone, Wrench } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
+import { buildPageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/register")({
-  head: () => ({
-    meta: [
-      { title: "Join REVV — Digital Cockpit & Community" },
-      {
-        name: "description",
-        content:
-          "Sign in with your rider account or download the REVV companion app to access turn-by-turn navigation, Digital Garage, and rider clubs.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "Join REVV — Digital Cockpit & Community",
+      description:
+        "Sign in with your rider account or download the REVV companion app to access turn-by-turn navigation, Digital Garage, and rider clubs.",
+      path: "/register",
+      noIndex: true,
+    }),
   component: RegisterPage,
 });
 

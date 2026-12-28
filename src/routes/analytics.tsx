@@ -33,18 +33,17 @@ import {
 } from "@/lib/api";
 import { formatDateTime as formatShortDate, formatRelativeTime } from "@/lib/date";
 import { cn, isAdminRole } from "@/lib/utils";
+import { buildPageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/analytics")({
-  head: () => ({
-    meta: [
-      { title: "Data Science & Telemetry Analytics — REVV Admin" },
-      {
-        name: "description",
-        content:
-          "Administrator analytics, DAU/WAU/MAU cohorts, ride distance distributions, and user login telemetry.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "Data Science & Telemetry Analytics — REVV Admin",
+      description:
+        "Administrator analytics, DAU/WAU/MAU cohorts, ride distance distributions, and user login telemetry.",
+      path: "/analytics",
+      noIndex: true,
+    }),
   component: AdminAnalyticsPageGuard,
 });
 

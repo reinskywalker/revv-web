@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
+import { buildPageSeo } from "@/lib/seo";
 import { toast } from "sonner";
 import {
   AlertTriangle,
@@ -89,16 +90,14 @@ import { useAuth } from "@/lib/auth-context";
 import { canAccessAdmin, cn, isAdminRole, isModeratorRole } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({
-    meta: [
-      { title: "Administrator Command Console — REVV Web" },
-      {
-        name: "description",
-        content:
-          "REVV Superuser Command Center for overview analytics, users & RBAC, master data, news CMS, and push broadcast.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "Administrator Command Console — REVV Web",
+      description:
+        "REVV Superuser Command Center for overview analytics, users & RBAC, master data, news CMS, and push broadcast.",
+      path: "/admin",
+      noIndex: true,
+    }),
   component: AdminPageGuard,
 });
 

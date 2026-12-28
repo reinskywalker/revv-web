@@ -20,7 +20,11 @@ REVV is designed for two-wheel riders and neighborhood motorcycle crews. It comb
 ## Key Links
 - Home: https://revv.one/
 - Motorcycle News: https://revv.one/news
+- Clubs Directory: https://revv.one/clubs
+- Rider Leaderboard: https://revv.one/leaderboard
+- Rides & Events: https://revv.one/rides
+- Rider Plans: https://revv.one/plans
 - Security & Compliance: https://revv.one/security
-- Leaderboard: https://revv.one/leaderboard
-- Rider Sign-In: https://revv.one/login
+- Privacy Policy: https://revv.one/privacy
+- Sitemap: https://revv.one/sitemap.xml
 - Full Context: https://revv.one/llms-full.txt

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { buildPageSeo } from "@/lib/seo";
 import {
   Check,
   MessageSquare,
@@ -36,9 +37,13 @@ import { formatRelativeTime } from "@/lib/date";
 import { getErrorMessage } from "@/lib/utils";
 
 export const Route = createFileRoute("/messages")({
-  head: () => ({
-    meta: [{ title: "Messages & Friends — REVV" }],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "Messages & Friends — REVV",
+      description: "Direct rider messages and crew chat on REVV.",
+      path: "/messages",
+      noIndex: true,
+    }),
   component: MessagesPage,
 });
 

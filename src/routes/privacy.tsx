@@ -16,18 +16,21 @@ import { fetchLegalDocuments, type LegalDocumentItem } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { useI18n, type WebLocale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { buildBreadcrumbJsonLd, buildPageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: [
-      { title: "Privacy Policy & Compliance — REVV" },
-      {
-        name: "description",
-        content:
-          "REVV Privacy Policy, data controls, account deletion, GDPR, CCPA/CPRA, and Indonesian UU PDP compliance.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "Privacy Policy & Data Protection Compliance — REVV",
+      description:
+        "REVV Privacy Policy, rider location controls, Stealth Mode, account deletion, GDPR, CCPA/CPRA, and Indonesian UU PDP compliance.",
+      path: "/privacy",
+      keywords: "REVV privacy policy, UU PDP, GDPR, CCPA, rider data privacy, account deletion",
+      jsonLd: buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Privacy", path: "/privacy" },
+      ]),
+    }),
   component: PrivacyCompliancePage,
 });
 

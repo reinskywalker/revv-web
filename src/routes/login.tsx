@@ -29,18 +29,17 @@ import {
 } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { canAccessAdmin, cn, isAdminRole, isModeratorRole } from "@/lib/utils";
+import { buildPageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({
-    meta: [
-      { title: "Rider Sign In — REVV Web" },
-      {
-        name: "description",
-        content:
-          "Sign in with OTP or OAuth to access your REVV Digital Garage, Community Feed, and rider telemetry.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "Rider Sign In — REVV Web",
+      description:
+        "Sign in with OTP or OAuth to access your REVV Digital Garage, Community Feed, and rider telemetry.",
+      path: "/login",
+      noIndex: true,
+    }),
   component: LoginPage,
 });
 

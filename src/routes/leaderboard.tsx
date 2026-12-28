@@ -15,17 +15,31 @@ import {
 import { useAuth } from "@/lib/auth-context";
 import { formatDuration as formatDurationHours } from "@/lib/date";
 import { cn, isAdminRole } from "@/lib/utils";
+import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildPageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/leaderboard")({
-  head: () => ({
-    meta: [
-      { title: "Daily Rider Leaderboard — REVV" },
-      {
-        name: "description",
-        content: "Top REVV riders ranked by verified GPS distance and total rides.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "Global & Country Motorcycle Rider Leaderboard — REVV",
+      description:
+        "Top REVV motorcycle riders ranked by verified GPS ride distance, total trips, and active riding streaks across countries and globally.",
+      path: "/leaderboard",
+      keywords:
+        "motorcycle leaderboard, rider distance ranking, GPS ride tracker leaderboard, REVV leaderboard, top riders",
+      jsonLd: [
+        buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Leaderboard", path: "/leaderboard" },
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "REVV Rider Leaderboard",
+          url: buildCanonicalUrl("/leaderboard"),
+          description: "Verified GPS distance and ride count rankings for REVV riders.",
+        },
+      ],
+    }),
   component: LeaderboardPage,
 });
 

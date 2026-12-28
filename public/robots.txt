@@ -1,45 +1,32 @@
-# REVV- Web Robots Directives
+# REVV Web Robots Directives
 # Host: https://revv.one
 # App: REVV (Friendly Neighborhood Riding Companion)
+#
+# Policy:
+# - Allow crawling of all site routes so Google Search Console never flags
+#   linked routes as "Blocked by robots.txt".
+# - Private/authenticated pages (/login, /admin, /garage, /messages, etc.)
+#   emit explicit `<meta name="robots" content="noindex, nofollow">` headers
+#   so search engines exclude them cleanly.
 
-# ----------------------------------------------------
-# Global Directives
-# ----------------------------------------------------
 User-agent: *
 Allow: /
-Allow: /news
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /sitemap.xml
-Disallow: /login
 Disallow: /api/
 
-# ----------------------------------------------------
 # Search Engine Crawlers
-# ----------------------------------------------------
 User-agent: Googlebot
 Allow: /
-Disallow: /login
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
-Disallow: /login
+Disallow: /api/
 
 User-agent: DuckDuckBot
 Allow: /
-Disallow: /login
+Disallow: /api/
 
-User-agent: Baiduspider
-Allow: /
-Disallow: /login
-
-User-agent: YandexBot
-Allow: /
-Disallow: /login
-
-# ----------------------------------------------------
 # Social Media Preview Bots
-# ----------------------------------------------------
 User-agent: Twitterbot
 Allow: /
 
@@ -55,66 +42,30 @@ Allow: /
 User-agent: TelegramBot
 Allow: /
 
-# ----------------------------------------------------
-# AI Search & Retrieval Crawlers (Explicitly Welcomed)
-# ----------------------------------------------------
+# AI Search & Retrieval Crawlers
 User-agent: GPTBot
 Allow: /
-Allow: /news
-Allow: /llms.txt
-Disallow: /login
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /login
+Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
-Allow: /news
-Allow: /llms.txt
-Disallow: /login
-
-User-agent: anthropic-ai
-Allow: /
-Disallow: /login
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
-Allow: /news
-Allow: /llms.txt
-Disallow: /login
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
-Allow: /news
-Allow: /llms.txt
-Disallow: /login
-
-User-agent: GoogleOther
-Allow: /
-Disallow: /login
+Disallow: /api/
 
 User-agent: Applebot
 Allow: /
-Disallow: /login
+Disallow: /api/
 
-User-agent: Applebot-Extended
-Allow: /
-Disallow: /login
-
-User-agent: Bytespider
-Allow: /
-Disallow: /login
-
-User-agent: cohere-ai
-Allow: /
-Disallow: /login
-
-User-agent: Omgilibot
-Allow: /
-Disallow: /login
-
-# ----------------------------------------------------
 # Sitemap Reference
-# ----------------------------------------------------
 Sitemap: https://revv.one/sitemap.xml

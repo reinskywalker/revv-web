@@ -17,8 +17,10 @@ import { ThemeProvider } from "../lib/theme-context";
 import { AppShellLayout } from "../components/revv/app-shell-layout";
 import { Toaster } from "../components/ui/toaster";
 import { getPublicSiteUrl } from "../lib/api-core";
+import { DEFAULT_OG_IMAGE_PATH } from "../lib/seo";
 
-const PUBLIC_SITE_URL = getPublicSiteUrl();
+const PUBLIC_SITE_URL = getPublicSiteUrl().replace(/\/+$/, "");
+const DEFAULT_OG_IMAGE = `${PUBLIC_SITE_URL}${DEFAULT_OG_IMAGE_PATH}`;
 
 function NotFoundComponent() {
   return (
@@ -81,31 +83,57 @@ const jsonLdWebsite = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": `${PUBLIC_SITE_URL}/#organization`,
+      name: "REVV",
+      legalName: "Astera Labs Digital",
+      url: PUBLIC_SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: DEFAULT_OG_IMAGE,
+      },
+      description:
+        "REVV is the Friendly Neighborhood Riding Companion for motorcycle riders: turn-by-turn HUD navigation, live group voice intercom, digital garage telemetry, and riding clubs.",
+    },
+    {
       "@type": "WebSite",
       "@id": `${PUBLIC_SITE_URL}/#website`,
       url: PUBLIC_SITE_URL,
       name: "REVV",
+      alternateName: "REVV Riding Companion",
+      inLanguage: ["en", "id"],
       description:
-        "Friendly Neighborhood Riding Companion: turn-by-turn navigation, rider feed, communities, group voice intercom, and digital garage.",
+        "Friendly Neighborhood Riding Companion: turn-by-turn navigation, rider feed, motorcycle clubs, group voice intercom, and digital garage.",
       publisher: {
-        "@type": "Organization",
-        name: "REVV",
-        url: PUBLIC_SITE_URL,
+        "@id": `${PUBLIC_SITE_URL}/#organization`,
       },
     },
     {
-      "@type": "SoftwareApplication",
+      "@type": "MobileApplication",
       "@id": `${PUBLIC_SITE_URL}/#app`,
-      name: "REVV",
-      operatingSystem: "Web, iOS, Android",
-      applicationCategory: "NavigationApplication, SocialNetworkingApplication",
+      name: "REVV — Riding Companion",
+      operatingSystem: "Android, iOS, Web",
+      applicationCategory: "NavigationApplication",
+      url: PUBLIC_SITE_URL,
+      image: DEFAULT_OG_IMAGE,
+      publisher: {
+        "@id": `${PUBLIC_SITE_URL}/#organization`,
+      },
       offers: {
         "@type": "Offer",
         price: "0",
         priceCurrency: "USD",
       },
+      featureList: [
+        "Turn-by-turn motorcycle HUD navigation with traffic awareness",
+        "Low-latency group voice intercom with noise suppression",
+        "Live pack ride GPS tracking with Road Captain & Sweeper roles",
+        "Digital Garage odometer & motorcycle maintenance reminders",
+        "3D ride replay & shareable REVV Studio story cards",
+        "Motorcycle clubs, Sunday ride events, and verified GPS leaderboard",
+      ],
       description:
-        "REVV connects motorcycle riders with turn-by-turn HUD navigation, real-time group intercom, rider feeds, club coordination, and digital garage telemetry.",
+        "REVV connects motorcycle riders with turn-by-turn HUD navigation, real-time group voice intercom, rider feeds, club coordination, and digital garage telemetry.",
     },
   ],
 };
@@ -131,29 +159,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "REVV Web, REVV, riding companion, motorcycle news, bike maintenance, motorcycle routes, rider feed, digital garage, asteralabs digital",
       },
-      { property: "og:site_name", content: "REVV Web" },
-      { property: "og:title", content: "REVV Web — Friendly Neighborhood Riding Companion" },
+      { property: "og:site_name", content: "REVV" },
+      { property: "og:title", content: "REVV — Friendly Neighborhood Riding Companion" },
       {
         property: "og:description",
         content:
-          "Start rides, share routes, and stay connected with your crews. Every road has a story.",
+          "Start rides, share routes, and stay connected with your crews. Motorcycle GPS navigation, group voice intercom, clubs, and digital garage.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: PUBLIC_SITE_URL },
+      { property: "og:url", content: `${PUBLIC_SITE_URL}/` },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
+      { property: "og:image:alt", content: "REVV — Friendly Neighborhood Riding Companion" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "REVV Web — Friendly Neighborhood Riding Companion" },
+      { name: "twitter:title", content: "REVV — Friendly Neighborhood Riding Companion" },
       {
         name: "twitter:description",
         content:
-          "Motorcycle riding companion and news hub: turn-by-turn HUD, crew feeds, and digital garage.",
+          "Motorcycle riding companion and news hub: turn-by-turn HUD, group voice intercom, crew feeds, and digital garage.",
       },
+      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
       {
         name: "robots",
         content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
       },
     ],
     links: [
-      { rel: "canonical", href: PUBLIC_SITE_URL },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",

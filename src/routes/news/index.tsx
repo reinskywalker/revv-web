@@ -16,35 +16,34 @@ import {
 import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { fetchNewsArticles, resolveMediaUrl, type NewsArticle } from "@/lib/api";
 import { buildNewsArticlePath, buildNewsSlugParam, getNewsDateParts } from "@/lib/news-seo";
+import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildPageSeo } from "@/lib/seo";
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/news/")({
-  head: () => ({
-    meta: [
-      { title: "Motorcycle News & Tech Hub — REVV- Web" },
-      {
-        name: "description",
-        content:
-          "Fresh motorcycle stories, maintenance checklists, safety tips, and riding guides from the REVV Garage Desk.",
-      },
-      { property: "og:title", content: "Motorcycle News & Tech Hub — REVV- Web" },
-      {
-        property: "og:description",
-        content:
-          "Motorcycle maintenance checklists, group ride comms, and riding craft written for two-wheel riders.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://revv.one/news" },
-      { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "keywords",
-        content:
-          "motorcycle news, bike maintenance, motorcycle touring checklist, rider intercom etiquette, REVV riding companion, revv.one",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://revv.one/news" }],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "Motorcycle News, Maintenance Guides & Touring Dispatches — REVV",
+      description:
+        "Fresh motorcycle stories, touring checklists, maintenance guides, safety tips, and riding craft from the REVV Garage Desk.",
+      path: "/news",
+      keywords:
+        "motorcycle news, bike maintenance guide, motorcycle touring checklist, rider intercom etiquette, REVV news, revv.one",
+      jsonLd: [
+        buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "News", path: "/news" },
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "REVV Motorcycle News & Garage Desk",
+          url: buildCanonicalUrl("/news"),
+          description:
+            "Motorcycle news, maintenance checklists, safety guides, and touring stories.",
+        },
+      ],
+    }),
   component: NewsPage,
 });
 

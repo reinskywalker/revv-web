@@ -35,18 +35,17 @@ import { uploadGarageBikeImage } from "@/lib/api-rider";
 import { useAuth } from "@/lib/auth-context";
 import { getErrorMessage } from "@/lib/utils";
 import { toast } from "sonner";
+import { buildPageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/garage/")({
-  head: () => ({
-    meta: [
-      { title: "Digital Garage — REVV Motorsport Web" },
-      {
-        name: "description",
-        content:
-          "Manage your motorcycle fleet, odometer, maintenance specs and machine telemetry on REVV.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "Digital Garage — REVV",
+      description:
+        "Manage your motorcycle fleet, odometer, maintenance specs and machine telemetry on REVV.",
+      path: "/garage",
+      noIndex: true,
+    }),
   component: GaragePage,
 });
 

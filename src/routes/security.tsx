@@ -16,18 +16,22 @@ import { SiteFooter, SiteHeader } from "@/components/revv/chrome";
 import { useAuth } from "@/lib/auth-context";
 import { useI18n, type WebLocale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { buildBreadcrumbJsonLd, buildPageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/security")({
-  head: () => ({
-    meta: [
-      { title: "REVV — Security, Encryption & ISO/IEC 27001 Readiness" },
-      {
-        name: "description",
-        content:
-          "How REVV protects every rider with end-to-end encryption, AES-128-GCM voice intercom security, Komdigi UU PDP & GDPR compliance, and ISO/IEC 27001 aligned controls.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageSeo({
+      title: "REVV Security, Encryption & ISO/IEC 27001 Readiness",
+      description:
+        "How REVV protects every rider with end-to-end encryption, AES-128-GCM voice intercom security, Komdigi UU PDP & GDPR compliance, and ISO/IEC 27001 aligned controls.",
+      path: "/security",
+      keywords:
+        "REVV security, motorcycle app privacy, AES-128-GCM voice intercom, UU PDP compliance, GDPR, ISO 27001",
+      jsonLd: buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Security", path: "/security" },
+      ]),
+    }),
   component: SecurityPage,
 });
 
