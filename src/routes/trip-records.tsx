@@ -875,8 +875,29 @@ function TripDetailModal({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-xl border border-border bg-secondary/30 p-4 text-xs">
             <div className="space-y-1">
               <span className="text-[10px] text-muted-foreground block">RIDER</span>
-              <div className="font-display text-sm font-black text-foreground">
-                {detail.display_name} (@{detail.username})
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-display text-sm font-black text-foreground">
+                  {detail.display_name} (@{detail.username})
+                </span>
+                {detail.vehicle_type && (
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                      detail.vehicle_type === "car"
+                        ? "bg-sky-500/15 text-sky-400 border border-sky-500/30"
+                        : "bg-primary/15 text-primary border border-primary/30"
+                    }`}
+                  >
+                    {detail.vehicle_type === "car" ? "Car" : "Motorbike"}
+                  </span>
+                )}
+                {detail.vehicle_type_suspect && (
+                  <span
+                    title={detail.suspect_reason || "Telemetry velocity/lean mismatch"}
+                    className="rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-400"
+                  >
+                    Suspect Vehicle Type
+                  </span>
+                )}
               </div>
               <div className="text-muted-foreground">
                 Started: {formatDateTime(detail.start_time)}

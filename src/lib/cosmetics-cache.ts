@@ -8,7 +8,7 @@
  * - Deduplicates concurrent fetches across all mounted `<RevvAvatar />` & `<RevvBadge />` nodes.
  */
 import { useEffect, useState } from "react";
-import { getApiBaseUrl, getSavedSession } from "./api";
+import { getApiBaseUrl, getSavedSession, tryRefreshSession } from "./api";
 
 export interface CosmeticFrameItem {
   code: string;
@@ -198,26 +198,44 @@ export async function fetchCosmeticsCatalogCached(
   }
 
   const reqEpoch = forceRefresh ? ++catalogEpoch : catalogEpoch;
-  const startToken = getSavedSession().token ?? "";
+  const startRiderId = getSavedSession().riderId ?? "";
   let myPromise: Promise<CosmeticsCatalogResponse | null> | null = null;
   myPromise = (async () => {
     const stored = readStoredCatalog();
     const baseUrl = getApiBaseUrl();
-    const session = getSavedSession();
-    const headers: Record<string, string> = { Accept: "application/json" };
-    if (session?.token) {
-      headers["Authorization"] = `Bearer ${session.token}`;
-    }
-    if (!forceRefresh && stored.etag && stored.catalog) {
-      headers["If-None-Match"] = stored.etag;
-    }
 
-    const isStale = () =>
-      reqEpoch !== catalogEpoch || (getSavedSession().token ?? "") !== startToken;
+    const doCatalogFetch = (bearer?: string | null) => {
+      const headers: Record<string, string> = { Accept: "application/json" };
+      if (bearer) {
+        headers["Authorization"] = `Bearer ${bearer}`;
+      }
+      if (!forceRefresh && stored.etag && stored.catalog) {
+        headers["If-None-Match"] = stored.etag;
+      }
+      return fetch(`${baseUrl}/cosmetics/catalog`, { headers });
+    };
+
+    const isStale = () => {
+      if (reqEpoch !== catalogEpoch) return true;
+      const curRider = getSavedSession().riderId ?? "";
+      return Boolean(startRiderId && curRider && curRider !== startRiderId);
+    };
 
     try {
-      const res = await fetch(`${baseUrl}/cosmetics/catalog`, { headers });
-      if (isStale()) return null;
+      const session = getSavedSession();
+      let res = await doCatalogFetch(session?.token);
+      if (res.status === 401 && session?.token) {
+        const refreshed = await tryRefreshSession();
+        if (refreshed) {
+          res = await doCatalogFetch(refreshed);
+        }
+      }
+      if (isStale()) {
+        if (inflightCatalogPromise && inflightCatalogPromise !== myPromise) {
+          return inflightCatalogPromise;
+        }
+        return null;
+      }
       if (res.status === 304 && stored.catalog) {
         memoryCatalog = stored.catalog;
         memoryCatalogFetchedAt = Date.now();
@@ -233,7 +251,12 @@ export async function fetchCosmeticsCatalogCached(
         return stored.catalog ?? memoryCatalog;
       }
       const json = (await res.json()) as { data?: CosmeticsCatalogResponse };
-      if (isStale()) return null;
+      if (isStale()) {
+        if (inflightCatalogPromise && inflightCatalogPromise !== myPromise) {
+          return inflightCatalogPromise;
+        }
+        return null;
+      }
       const catalog = json.data ?? null;
       if (catalog) {
         const etag = res.headers.get("ETag") || catalog.catalog_etag || null;

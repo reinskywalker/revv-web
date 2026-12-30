@@ -154,9 +154,11 @@ export function EditBikeModal({ bike, onClose, onSaved, onError }: EditBikeModal
     setSaving(true);
     try {
       await updateGarageMotorcycle(bike.id, {
-        ...(nickname.trim() ? { nickname: nickname.trim() } : {}),
-        ...(plateNumber.trim() ? { plate_number: plateNumber.trim() } : {}),
-        ...(manufactureYear ? { manufacture_year: Number(manufactureYear) } : {}),
+        ...(nickname.trim() ? { nickname: nickname.trim() } : { clear_nickname: true }),
+        plate_number: plateNumber.trim(),
+        ...(manufactureYear
+          ? { manufacture_year: Number(manufactureYear) }
+          : { clear_manufacture_year: true }),
         transmission,
         category,
         current_mileage: Math.round(parsedKm),

@@ -129,16 +129,17 @@ function GarageDetailPage() {
     setLoading(true);
     setError(null);
     try {
-      const [fleet, comps, logList, masters] = await Promise.all([
-        fetchMyGarage(),
+      const fleet = await fetchMyGarage();
+      const found = fleet.find((b) => b.id === id) ?? null;
+      const vType = found?.vehicle_type === "car" ? "car" : "motorbike";
+      const [comps, logList, masters] = await Promise.all([
         fetchGarageComponents(id).catch(() => []),
         fetchMaintenanceLogs(id).catch(() => []),
-        fetchMasterComponentsPublic().catch(() => []),
+        fetchMasterComponentsPublic(vType).catch(() => []),
       ]);
-      const found = fleet.find((b) => b.id === id) ?? null;
       if (!found) {
         setBike(null);
-        setError("Motorcycle not found in your Digital Garage.");
+        setError("Vehicle not found in your Digital Garage.");
       } else {
         setBike(found);
       }
@@ -788,11 +789,11 @@ function GarageDetailPage() {
               currentMileage={bike.current_mileage}
               transmissionType={bike.transmission}
               masterComponents={masterComponents}
+              initialComponents={components}
+              initialLogs={logs}
+              onRefreshParent={loadAll}
               onError={(msg) => toast.error(msg)}
-              onNotice={(msg) => {
-                toast.success(msg);
-                void loadAll();
-              }}
+              onNotice={(msg) => toast.success(msg)}
             />
           </div>
         </div>

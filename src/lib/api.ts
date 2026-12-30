@@ -38,9 +38,12 @@ export * from "./api-profile";
 /**
  * Public master motorcycle brands catalog (`GET /api/v1/master/brands`)
  */
-export async function fetchPublicMasterBrands(): Promise<PublicMasterBrandItem[]> {
+export async function fetchPublicMasterBrands(
+  vehicleType?: "motorbike" | "car",
+): Promise<PublicMasterBrandItem[]> {
   try {
-    const res = await fetch(`${getApiBaseUrl()}/master/brands`, {
+    const qs = vehicleType ? `?vehicle_type=${encodeURIComponent(vehicleType)}` : "";
+    const res = await fetch(`${getApiBaseUrl()}/master/brands${qs}`, {
       headers: { Accept: "application/json" },
     });
     if (!res.ok) return [];
@@ -52,11 +55,17 @@ export async function fetchPublicMasterBrands(): Promise<PublicMasterBrandItem[]
 }
 
 /**
- * Public master motorcycle catalog (`GET /api/v1/master/motorcycles?brand_id=...`)
+ * Public master vehicle catalog (`GET /api/v1/master/motorcycles?brand_id=...`)
  */
-export async function fetchMasterMotorcycles(brandId?: number): Promise<MasterMotorcycleItem[]> {
+export async function fetchMasterMotorcycles(
+  brandId?: number,
+  vehicleType?: "motorbike" | "car",
+): Promise<MasterMotorcycleItem[]> {
   try {
-    const qs = brandId ? `?brand_id=${brandId}` : "";
+    const params = new URLSearchParams();
+    if (brandId) params.set("brand_id", String(brandId));
+    if (vehicleType) params.set("vehicle_type", vehicleType);
+    const qs = params.toString() ? `?${params.toString()}` : "";
     const res = await fetch(`${getApiBaseUrl()}/master/motorcycles${qs}`, {
       headers: { Accept: "application/json" },
     });
@@ -192,6 +201,9 @@ export async function updateGarageMotorcycle(
     plate_number: string;
     tax_due_date: string | null;
     clear_tax_due_date: boolean;
+    clear_manufacture_year: boolean;
+    clear_nickname: boolean;
+    clear_engine_capacity_cc: boolean;
     tax_reminder_enabled: boolean;
     avg_daily_mileage: number;
     is_primary: boolean;
@@ -1194,6 +1206,25 @@ export interface LabelCountItem {
   count: number;
 }
 
+interface RawBreakdownRow {
+  label?: string;
+  version?: string;
+  locale?: string;
+  count?: number;
+  user_count?: number;
+}
+
+function normalizeLabelBreakdown(rows?: Array<LabelCountItem | RawBreakdownRow>): LabelCountItem[] {
+  if (!Array.isArray(rows)) return [];
+  return rows.map((row) => {
+    const r = row as RawBreakdownRow;
+    return {
+      label: String(r.label ?? r.version ?? r.locale ?? "unknown"),
+      count: Number(r.count ?? r.user_count ?? 0),
+    };
+  });
+}
+
 export interface RecentLoginLogItem {
   id: string;
   user_id: string;
@@ -1274,7 +1305,12 @@ export interface AdminAnalyticsResponse {
 }
 
 export async function fetchAdminAnalytics(): Promise<AdminAnalyticsResponse> {
-  return authRequest<AdminAnalyticsResponse>("/admin/analytics");
+  const raw = await authRequest<AdminAnalyticsResponse>("/admin/analytics");
+  return {
+    ...raw,
+    app_version_breakdown: normalizeLabelBreakdown(raw.app_version_breakdown),
+    locale_breakdown: normalizeLabelBreakdown(raw.locale_breakdown),
+  };
 }
 
 export interface AdminTripRecordItem {

@@ -99,7 +99,7 @@ export function buildPageSeo(options: PageSeoOptions) {
     for (const payload of payloads) {
       scripts.push({
         type: "application/ld+json",
-        children: JSON.stringify(payload),
+        children: JSON.stringify(payload).replace(/</g, "\\u003c"),
       });
     }
   }

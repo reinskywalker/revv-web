@@ -255,8 +255,11 @@ export async function deleteMyTrip(tripId: string): Promise<void> {
 }
 
 // Garage Extensions (Wear Components, Maintenance Logs & Image Upload)
-export async function fetchMasterComponentsPublic(): Promise<MasterComponentItemPublic[]> {
-  return authRequest<MasterComponentItemPublic[]>("/master/components");
+export async function fetchMasterComponentsPublic(
+  vehicleType?: "motorbike" | "car",
+): Promise<MasterComponentItemPublic[]> {
+  const qs = vehicleType ? `?vehicle_type=${encodeURIComponent(vehicleType)}` : "";
+  return authRequest<MasterComponentItemPublic[]>(`/master/components${qs}`);
 }
 
 export async function fetchGarageComponents(garageId: string): Promise<GarageComponentItem[]> {
@@ -496,11 +499,15 @@ export async function fetchCommunities(params?: {
   search?: string | undefined;
   visibility?: "public" | "private" | undefined;
   joined_only?: boolean | undefined;
+  page?: number | undefined;
+  limit?: number | undefined;
 }): Promise<CommunitySummary[]> {
   const qs = new URLSearchParams();
   if (params?.search?.trim()) qs.set("search", params.search.trim());
   if (params?.visibility) qs.set("visibility", params.visibility);
   if (params?.joined_only) qs.set("joined_only", "true");
+  if (params?.page) qs.set("page", String(params.page));
+  if (params?.limit) qs.set("limit", String(params.limit));
   const suffix = qs.toString() ? `?${qs.toString()}` : "";
   const data = await optionalAuthRequest<CommunitySummary[]>(`/communities${suffix}`);
   return Array.isArray(data) ? data : [];

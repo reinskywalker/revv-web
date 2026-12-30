@@ -67,6 +67,15 @@ function LeaderboardPage() {
 
   useEffect(() => {
     if (!isAuthenticated) return;
+    if (typeof user?.leaderboard_opt_in === "boolean") {
+      setOptIn(user.leaderboard_opt_in);
+      if (typeof user.leaderboard_opt_changes_remaining === "number") {
+        setChangesRemaining(user.leaderboard_opt_changes_remaining);
+      } else {
+        setChangesRemaining(user.leaderboard_opt_in === false ? 1 : 2);
+      }
+      return;
+    }
     let active = true;
     void fetchMyProfile()
       .then((profile) => {
@@ -84,7 +93,11 @@ function LeaderboardPage() {
     return () => {
       active = false;
     };
-  }, [isAuthenticated]);
+  }, [
+    isAuthenticated,
+    user?.leaderboard_opt_in,
+    user?.leaderboard_opt_changes_remaining,
+  ]);
 
   const executeToggleOptIn = async (nextValue: boolean) => {
     if (!isAuthenticated || togglingOptIn || optInCooldown || changesRemaining <= 0) return;
@@ -156,7 +169,8 @@ function LeaderboardPage() {
     setRefreshing(true);
     setError(null);
     try {
-      const fresh = await adminRefreshLeaderboard();
+      await adminRefreshLeaderboard();
+      const fresh = await fetchPublicLeaderboard(period, vehicleType);
       setData(fresh);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to refresh leaderboard cache.");

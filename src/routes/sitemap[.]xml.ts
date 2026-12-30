@@ -32,7 +32,24 @@ export const Route = createFileRoute("/sitemap.xml")({
             articles: [],
             fromFallback: true,
           }),
-          withTimeout(fetchCommunities({ visibility: "public" }), 4000, []),
+          withTimeout(
+            (async () => {
+              const collected: Awaited<ReturnType<typeof fetchCommunities>> = [];
+              for (let page = 1; page <= 5; page += 1) {
+                const batch = await fetchCommunities({
+                  visibility: "public",
+                  page,
+                  limit: 100,
+                });
+                if (!batch.length) break;
+                collected.push(...batch);
+                if (batch.length < 100) break;
+              }
+              return collected;
+            })(),
+            4000,
+            [],
+          ),
         ]);
 
         const articles = newsResult.status === "fulfilled" ? newsResult.value.articles : [];
@@ -81,8 +98,9 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const clubUrls: SitemapEntry[] = clubs.map((club) => {
           const cover = club.avatar_url ? resolveMediaUrl(club.avatar_url) : "";
+          const canonicalId = club.slug?.trim() || club.id;
           return {
-            loc: `${siteUrl}/clubs/${encodeURIComponent(club.id)}`,
+            loc: `${siteUrl}/clubs/${encodeURIComponent(canonicalId)}`,
             changefreq: "weekly",
             priority: "0.7",
             imageLoc: cover || undefined,

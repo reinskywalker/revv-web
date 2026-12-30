@@ -203,13 +203,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
-        async: true,
-        src: "https://www.googletagmanager.com/gtm.js?id=GTM-MJBB6BBB",
-      },
-      {
         type: "text/javascript",
         children:
-          "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-MJBB6BBB');",
+          "window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});",
+      },
+      {
+        async: true,
+        src: "https://www.googletagmanager.com/gtm.js?id=GTM-MJBB6BBB",
       },
       {
         type: "text/javascript",
@@ -218,7 +218,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         type: "application/ld+json",
-        children: JSON.stringify(jsonLdWebsite),
+        children: JSON.stringify(jsonLdWebsite).replace(/</g, "\\u003c"),
       },
     ],
   }),

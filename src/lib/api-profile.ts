@@ -54,9 +54,13 @@ export function mapRiderProfileToPublicProfile(myProf: RiderProfile): PublicProf
  */
 export async function fetchMyProfile(): Promise<RiderProfile> {
   const profile = await authRequest<RiderProfile>("/me");
-  if (typeof window !== "undefined" && profile.username) {
-    localStorage.setItem("revv_username", profile.username);
-    localStorage.setItem("revv_rider_id", profile.username);
+  if (typeof window !== "undefined") {
+    if (profile.username) {
+      localStorage.setItem("revv_username", profile.username);
+    }
+    if (profile.id) {
+      localStorage.setItem("revv_rider_id", profile.id);
+    }
   }
   return profile;
 }

@@ -77,6 +77,8 @@ function GaragePage() {
   // Form state
   const [selectedMasterBikeId, setSelectedMasterBikeId] = useState<string>("");
   const [bikeBrandManual, setBikeBrandManual] = useState("");
+  const [vehicleType, setVehicleType] = useState<"motorbike" | "car">("motorbike");
+  const [bikeTaxDueDate, setBikeTaxDueDate] = useState("");
   const [bikeSeriesManual, setBikeSeriesManual] = useState("");
   const [bikeNickname, setBikeNickname] = useState("");
   const [bikeYear, setBikeYear] = useState("");
@@ -95,7 +97,7 @@ function GaragePage() {
       setLoadError(null);
       const [gar, brands] = await Promise.all([
         fetchMyGarage(),
-        fetchPublicMasterBrands().catch(() => []),
+        fetchPublicMasterBrands(vehicleType).catch(() => []),
       ]);
       setGarage(gar);
       setMasterBrands(brands);
@@ -106,7 +108,18 @@ function GaragePage() {
     } finally {
       setLoading(false);
     }
-  }, [setNotice]);
+  }, [setNotice, vehicleType]);
+
+  const handleSelectVehicleType = async (nextType: "motorbike" | "car") => {
+    setVehicleType(nextType);
+    setSelectedBrandId("");
+    setSelectedMasterBikeId("");
+    setMasterCatalog([]);
+    setBikeTransmission(nextType === "car" ? "automatic" : "matic");
+    setBikeCategory(nextType === "car" ? "sedan" : "scooter");
+    const brands = await fetchPublicMasterBrands(nextType).catch(() => []);
+    setMasterBrands(brands);
+  };
 
   const handleSelectCatalogBrand = async (brandIdStr: string) => {
     setSelectedBrandId(brandIdStr);
@@ -117,12 +130,12 @@ function GaragePage() {
     }
     setLoadingModels(true);
     try {
-      const models = await fetchMasterMotorcycles(Number(brandIdStr));
+      const models = await fetchMasterMotorcycles(Number(brandIdStr), vehicleType);
       setMasterCatalog(models);
     } catch (err) {
       setNotice({
         type: "error",
-        message: getErrorMessage(err, "Failed to load motorcycle models."),
+        message: getErrorMessage(err, "Failed to load vehicle models."),
       });
     } finally {
       setLoadingModels(false);
@@ -146,6 +159,7 @@ function GaragePage() {
     try {
       const masterId = selectedMasterBikeId ? Number(selectedMasterBikeId) : null;
       await addGarageMotorcycle({
+        vehicle_type: vehicleType,
         master_motorcycle_id: masterId,
         ...(!masterId && bikeBrandManual.trim() ? { brand_manual: bikeBrandManual.trim() } : {}),
         ...(!masterId && bikeSeriesManual.trim() ? { series_manual: bikeSeriesManual.trim() } : {}),
@@ -153,6 +167,7 @@ function GaragePage() {
         ...(bikeYear ? { manufacture_year: Number(bikeYear) } : {}),
         current_mileage: parseThousandsDot(bikeMileage),
         ...(bikePlate.trim() ? { plate_number: bikePlate.trim() } : {}),
+        ...(bikeTaxDueDate ? { tax_due_date: bikeTaxDueDate } : {}),
         transmission: bikeTransmission,
         category: bikeCategory,
         is_primary: bikePrimary,
@@ -167,6 +182,7 @@ function GaragePage() {
       setBikeNickname("");
       setBikeYear("");
       setBikePlate("");
+      setBikeTaxDueDate("");
       setBikeMileage("0");
       setBikePrimary(false);
 
@@ -566,12 +582,33 @@ function GaragePage() {
       <ModalShell
         open={showAddModal}
         onClose={() => setShowAddModal(false)}
-        title="Add Machine"
-        subtitle="Select from the REVV catalog or enter a custom motorcycle."
+        title={vehicleType === "car" ? "Add Car" : "Add Motorcycle"}
+        subtitle="Select from the REVV catalog or enter a custom vehicle."
         maxWidthClass="max-w-lg"
       >
         <form onSubmit={handleAddMotorcycle} className="space-y-4">
           <div className="space-y-3">
+            <div>
+              <label className="text-xs uppercase text-muted-foreground block mb-1">
+                Vehicle Type
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {(["motorbike", "car"] as const).map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => void handleSelectVehicleType(t)}
+                    className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${
+                      vehicleType === t
+                        ? "border-primary bg-primary/15 text-primary"
+                        : "border-border bg-secondary/30 text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {t === "car" ? "Car / 4-Wheel" : "Motorbike"}
+                  </button>
+                ))}
+              </div>
+            </div>
             <div>
               <label className="text-xs uppercase text-muted-foreground block mb-1">
                 1. Select Brand (Catalog or Custom)
@@ -764,6 +801,17 @@ function GaragePage() {
                 onChange={(e) => setBikePlate(e.target.value)}
                 placeholder="B 1234 REV"
                 className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none uppercase"
+              />
+            </div>
+            <div>
+              <label className="text-xs uppercase text-muted-foreground block mb-1">
+                Annual Tax / Reg Due (Private)
+              </label>
+              <input
+                type="date"
+                value={bikeTaxDueDate}
+                onChange={(e) => setBikeTaxDueDate(e.target.value)}
+                className="w-full rounded-lg border border-input bg-secondary/40 px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
               />
             </div>
           </div>

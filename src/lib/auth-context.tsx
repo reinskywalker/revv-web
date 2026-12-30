@@ -4,12 +4,14 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 import {
   checkUrlForAuthTokens,
   clearSavedSession,
+  extractJwtSub,
   fetchMyProfile,
   getSavedSession,
   logoutSession,
@@ -31,10 +33,25 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function hasFreshJwt(token: string | null): boolean {
+  if (!token) return false;
+  const parts = token.split(".");
+  if (parts.length !== 3 || !parts[1]) return false;
+  try {
+    const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+    const payload = JSON.parse(atob(padded)) as { exp?: number };
+    return typeof payload.exp === "number" && payload.exp * 1000 > Date.now() + 60_000;
+  } catch {
+    return false;
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<RiderProfile | null>(null);
   const [hasToken, setHasToken] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const lastFocusSyncAtRef = useRef(0);
 
   const refreshUser = useCallback(async (): Promise<RiderProfile | null> => {
     const session = getSavedSession();
@@ -98,11 +115,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Check if redirect contains tokens in query params
     checkUrlForAuthTokens();
 
-    const runSync = async () => {
+    const runSync = async (isFocusTrigger = false) => {
       const prevSession = getSavedSession();
+      if (isFocusTrigger) {
+        const now = Date.now();
+        if (now - lastFocusSyncAtRef.current < 30_000 && hasFreshJwt(prevSession.token)) {
+          return;
+        }
+        lastFocusSyncAtRef.current = now;
+      } else {
+        lastFocusSyncAtRef.current = Date.now();
+      }
+      const prevSub = extractJwtSub(prevSession.token);
       const ssoToken = await syncSsoSessionFromCookie();
       if (ssoToken) {
-        if (ssoToken !== prevSession.token) {
+        const nextSub = extractJwtSub(ssoToken);
+        if (prevSub && nextSub && prevSub !== nextSub) {
           invalidateCosmeticsCatalogCache();
         }
         setHasToken(true);
@@ -125,7 +153,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const handleVisibilityOrFocus = () => {
       if (document.visibilityState === "visible" && window.location.pathname !== "/login") {
-        void runSync();
+        void runSync(true);
       }
     };
     window.addEventListener("focus", handleVisibilityOrFocus);

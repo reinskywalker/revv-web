@@ -124,7 +124,7 @@ export function AdminCosmeticsPanel() {
         idr_override_amount: planIdrOverride.trim()
           ? Math.max(0, Number(planIdrOverride) || 0)
           : null,
-        google_play_sku: planGooglePlaySku.trim() || null,
+        google_play_sku: planGooglePlaySku.trim(),
         is_active: planIsActive,
         limits_json: planLimits,
       });
@@ -257,7 +257,7 @@ export function AdminCosmeticsPanel() {
         condition_target_code: conditionTargetCode.trim() || null,
         price_idr: priceIdr.trim() ? Number(priceIdr) : null,
         price_usd_cents: priceUsdCents.trim() ? Number(priceUsdCents) : null,
-        google_play_sku: googlePlaySku.trim() || null,
+        google_play_sku: googlePlaySku.trim(),
         is_animated: true,
         is_active: true,
         lottie_json: parsedLottie,

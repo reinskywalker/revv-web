@@ -73,11 +73,28 @@ function formatServiceCost(amount: number, rawCurrency?: string | null): string 
   })}`;
 }
 
+function normalizeCostInput(raw: string, rawCurrency?: string | null): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "0";
+  const code = (rawCurrency || "IDR").trim().toUpperCase() || "IDR";
+  if (ZERO_DECIMAL_CURRENCIES.has(code)) {
+    return String(parseThousandsDot(trimmed));
+  }
+  const normalized = /^\d{1,3}(\.\d{3})+$/.test(trimmed)
+    ? String(parseThousandsDot(trimmed))
+    : trimmed.replace(/,/g, "");
+  const num = Number(normalized);
+  return Number.isFinite(num) && num >= 0 ? String(num) : "0";
+}
+
 interface GarageMaintenancePanelProps {
   garageId: string;
   currentMileage: number;
   transmissionType?: string | null;
   masterComponents: MasterComponentItemPublic[];
+  initialComponents?: GarageComponentItem[];
+  initialLogs?: MaintenanceLogItem[];
+  onRefreshParent?: () => Promise<void>;
   onError: (msg: string) => void;
   onNotice: (msg: string) => void;
 }
@@ -87,12 +104,16 @@ export function GarageMaintenancePanel({
   currentMileage,
   transmissionType,
   masterComponents,
+  initialComponents,
+  initialLogs,
+  onRefreshParent,
   onError,
   onNotice,
 }: GarageMaintenancePanelProps) {
-  const [components, setComponents] = useState<GarageComponentItem[]>([]);
-  const [logs, setLogs] = useState<MaintenanceLogItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const hasParentSnapshot = initialComponents !== undefined && initialLogs !== undefined;
+  const [components, setComponents] = useState<GarageComponentItem[]>(initialComponents ?? []);
+  const [logs, setLogs] = useState<MaintenanceLogItem[]>(initialLogs ?? []);
+  const [loading, setLoading] = useState(!hasParentSnapshot);
   const [subTab, setSubTab] = useState<"wear" | "logs">("wear");
   const [showAddWear, setShowAddWear] = useState(false);
   const [showAddLog, setShowAddLog] = useState(false);
@@ -163,7 +184,16 @@ export function GarageMaintenancePanel({
     }
   }, [componentId, filteredMaster]);
 
+  useEffect(() => {
+    if (initialComponents !== undefined) setComponents(initialComponents);
+    if (initialLogs !== undefined) setLogs(initialLogs);
+  }, [initialComponents, initialLogs]);
+
   const loadData = useCallback(async () => {
+    if (onRefreshParent) {
+      await onRefreshParent();
+      return;
+    }
     setLoading(true);
     try {
       const [compList, logList] = await Promise.all([
@@ -177,11 +207,13 @@ export function GarageMaintenancePanel({
     } finally {
       setLoading(false);
     }
-  }, [garageId]);
+  }, [garageId, onRefreshParent]);
 
   useEffect(() => {
-    void loadData();
-  }, [loadData]);
+    if (!hasParentSnapshot) {
+      void loadData();
+    }
+  }, [hasParentSnapshot, loadData]);
 
   async function handleSaveComponent(e: React.FormEvent) {
     e.preventDefault();
@@ -228,7 +260,7 @@ export function GarageMaintenancePanel({
         mileage_at_service: parseThousandsDot(serviceMileage),
         ...(logIntervalKm ? { custom_interval_km: parseThousandsDot(logIntervalKm) } : {}),
         ...(logIntervalMonths ? { custom_interval_months: Number(logIntervalMonths) } : {}),
-        ...(cost.trim() ? { cost: cost.trim() } : {}),
+        ...(cost.trim() ? { cost: normalizeCostInput(cost, currency) } : {}),
         currency,
         ...(workshop.trim() ? { workshop_name: workshop.trim() } : {}),
         ...(notes.trim() ? { notes: notes.trim() } : {}),
@@ -986,7 +1018,7 @@ export function GarageMaintenancePanel({
                   ...(editLogIntervalMonths
                     ? { custom_interval_months: Number(editLogIntervalMonths) }
                     : {}),
-                  cost: editLogCost.trim() || "0",
+                  cost: normalizeCostInput(editLogCost, editLogCurrency),
                   currency: editLogCurrency,
                   workshop_name: editLogWorkshop.trim(),
                   notes: editLogNotes.trim(),

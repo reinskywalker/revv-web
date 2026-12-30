@@ -2,7 +2,7 @@ import type { ApiResponse, AuthTokens } from "./api-types";
 
 export const PLAY_STORE_URL =
   import.meta.env["VITE_PLAY_STORE_URL"]?.trim() ||
-  "https://play.google.com/store/apps/details?id=com.revv.revv_frontend";
+  "https://play.google.com/store/apps/details?id=com.asteradigilabs.revv";
 export const APP_STORE_URL =
   import.meta.env["VITE_APP_STORE_URL"]?.trim() || "https://apps.apple.com/search?term=REVV";
 
@@ -264,6 +264,20 @@ function extractTokenPair(rawTokens: unknown): { accessToken: string; refreshTok
 /**
  * Sign in with OTP via revv-backend /api/v1/auth/sign-in
  */
+export function extractJwtSub(token?: string | null): string | null {
+  if (!token) return null;
+  const parts = token.split(".");
+  if (parts.length !== 3 || !parts[1]) return null;
+  try {
+    const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+    const json = JSON.parse(atob(padded)) as { sub?: unknown };
+    return typeof json.sub === "string" && json.sub.trim() ? json.sub.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function signInWithOtp(
   identifier: string,
   otp: string,
@@ -333,9 +347,10 @@ export async function signInWithOtp(
     };
 
     if (typeof window !== "undefined" && tokens.access_token) {
+      const sub = extractJwtSub(tokens.access_token);
       localStorage.setItem("revv_access_token", tokens.access_token);
       localStorage.setItem("revv_refresh_token", tokens.refresh_token || "");
-      localStorage.setItem("revv_rider_id", cleanId);
+      localStorage.setItem("revv_rider_id", sub || cleanId);
     }
 
     return { tokens, identifier: cleanId };
@@ -488,6 +503,10 @@ async function performRefreshSession(allowCookieFallback = false): Promise<strin
     if (accessToken) {
       lastRefreshRejected = false;
       localStorage.setItem("revv_access_token", accessToken);
+      const sub = extractJwtSub(accessToken);
+      if (sub) {
+        localStorage.setItem("revv_rider_id", sub);
+      }
       if (refreshTokenNew) {
         localStorage.setItem("revv_refresh_token", refreshTokenNew);
       }
